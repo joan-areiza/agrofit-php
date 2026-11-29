@@ -1,332 +1,275 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agrofit | Gestión de Roles y Permisos</title>
-    <link rel="icon" type="image/png" href="../../../assets/img/sena-logo.png">
-
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <!-- Bootstrap Icons -->
+    <title>Agrofit | Modulo - Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../../assets/img/sena-logo.png">
 </head>
 
-<body class="bg-white text-success min-vh-100 d-flex flex-column">
+<body class="bg-white text-success">
 
-    <!-- Encabezado superior -->
-    <header class="navbar navbar-expand-lg navbar-dark bg-success sticky-top shadow-sm py-3">
-        <div class="container-fluid px-4">
-            <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="../../../index.php">
-                <img src="../../../assets/img/agrofit-logo.png" alt="Logo Agrofit" height="45">
-                <span class="fw-bold text-white">AGROFIT</span>
-            </a>
+    <!-- Barra superior: solo en celular/tablet, con el botón que abre el menú -->
+    <nav class="navbar navbar-dark bg-success d-lg-none shadow-sm">
+        <div class="container-fluid">
+            <button class="navbar-toggler border-white" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <span class="navbar-brand mb-0 h1 text-white fw-bold">AGROFIT</span>
+        </div>
+    </nav>
 
-            <div class="d-flex align-items-center gap-2">
+    <div class="d-flex vh-100 overflow-hidden">
+
+        <!-- ================= MENÚ LATERAL ================= -->
+        <aside class="offcanvas-lg offcanvas-start bg-success text-white flex-shrink-0" tabindex="-1" id="menuLateral"
+            aria-labelledby="tituloMenu">
+
+            <!-- Encabezado visible solo cuando el menú se abre en celular -->
+            <div class="offcanvas-header border-bottom border-white">
+                <h5 class="offcanvas-title text-white fw-bold" id="tituloMenu">AGROFIT</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                    data-bs-target="#menuLateral" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="offcanvas-body d-flex flex-column p-3 h-100">
+
+                <!-- Logo / nombre: solo en pantallas grandes -->
                 <a href="../dashboards/admin-dashboard.php"
-                    class="btn btn-outline-light rounded-pill px-3 fw-semibold">
-                    <i class="bi bi-arrow-left"></i> Volver al Panel
+                    class="d-none d-lg-flex align-items-center gap-2 mb-3 pb-3 text-white text-decoration-none border-bottom border-white">
+                    <i class="bi bi-box-seam fs-4 text-white"></i>
+                    <span class="fs-5 fw-semibold text-white">AGROFIT</span>
                 </a>
-                <button type="button" class="btn btn-light text-success rounded-pill px-4 fw-semibold"
-                    data-bs-toggle="modal" data-bs-target="#modalRol" id="btnAbrirNuevoRol">
-                    <i class="bi bi-plus-circle"></i> Nuevo Rol
-                </button>
-            </div>
-        </div>
-    </header>
 
-    <!-- Contenido principal -->
-    <main class="container-fluid flex-grow-1 px-4 py-4">
-        <!-- Encabezado de sección -->
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-3 border-bottom border-success">
-            <div>
-                <span class="badge bg-success text-white rounded-pill px-3 py-2 mb-2">
-                    <i class="bi bi-shield-lock"></i> Administración de Acceso
-                </span>
-                <h1 class="h2 fw-bold text-success mb-1">Gestión de Roles y Permisos</h1>
-                <p class="text-success mb-0">Configura los roles del sistema y define qué módulos puede consultar o administrar cada perfil.</p>
-            </div>
+                <ul class="nav nav-pills flex-column gap-1 mb-auto" id="listaMenu">
 
-            <!-- Buscador y filtro -->
-            <div class="d-flex flex-wrap gap-2">
-                <select id="filtroEstadoRol" class="form-select border-success text-success rounded-pill px-3" aria-label="Filtrar por estado">
-                    <option value="todos" selected>Todos los estados</option>
-                    <option value="Activo">Activos</option>
-                    <option value="Inactivo">Inactivos</option>
-                </select>
-                <input type="search" id="buscarRol" class="form-control border-success text-success rounded-pill px-3"
-                    placeholder="Buscar rol...">
-            </div>
-        </div>
+                    <!-- Opción simple (sin submenú) -->
+                    <li class="nav-item">
+                        <a class="nav-link bg-success text-white fw-semibold d-flex align-items-center gap-2"
+                            href="../dashboards/admin-dashboard.php">
+                            <i class="bi bi-house-door"></i> Inicio
+                        </a>
+                    </li>
 
-        <!-- Tarjetas resumen -->
-        <div class="row g-3 mb-4">
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card bg-white text-success border border-success rounded-4 p-3 shadow-sm h-100">
-                    <small class="fw-bold text-uppercase">Roles configurados</small>
-                    <span class="fs-2 fw-bold" id="totalRolesCount">4</span>
-                    <small class="text-success">Perfiles base de Agrofit</small>
+                    <!-- Opción con submenú: Gimnasio -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subGimnasio" role="button"
+                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subGimnasio">
+                            <i class="bi bi-people"></i> Gimnasio
+                            <i class="bi bi-chevron-down ms-auto"></i>
+                        </a>
+                        <div class="collapse" id="subGimnasio" data-bs-parent="#listaMenu">
+                            <ul class="nav flex-column gap-1 mt-1 ps-4">
+                                <li><a class="nav-link text-white small"
+                                        href="../gimnasio/equipment-management.php">Gestión de Máquinas</a></li>
+                                <li><a class="nav-link text-white small"
+                                        href="../gimnasio/schedule-management.php">Gestión de Horarios</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Opción con submenú: Programas -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subProgramas"
+                            role="button" data-bs-toggle="collapse" aria-expanded="false" aria-controls="subProgramas">
+                            <i class="bi bi-people"></i> Programas
+                            <i class="bi bi-chevron-down ms-auto"></i>
+                        </a>
+                        <div class="collapse" id="subProgramas" data-bs-parent="#listaMenu">
+                            <ul class="nav flex-column gap-1 mt-1 ps-4">
+                                <li><a class="nav-link text-white small"
+                                        href="../programas/program-management.php">Gestión de Programas</a></li>
+
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Opción con submenú: Usuarios -->
+                    <li class="nav-item">
+                        <a class="nav-link active bg-white text-success d-flex align-items-center gap-2" href="#subUsuarios" role="button"
+                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subUsuarios">
+                            <i class="bi bi-people"></i> Usuarios
+                            <i class="bi bi-chevron-down ms-auto"></i>
+                        </a>
+                        <div class="collapse" id="subUsuarios" data-bs-parent="#listaMenu">
+                            <ul class="nav flex-column gap-1 mt-1 ps-4">
+                                <li><a class="nav-link text-white small" href="../usuarios/user-management.php">Gestión
+                                        de Usuarios</a></li>
+                                <li><a class="nav-link text-white small" href="../usuarios/role-management.php">Gestión
+                                        de Roles</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Opción con submenú: Contacto -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subContacto" role="button"
+                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subContacto">
+                            <i class="bi bi-people"></i> Contacto
+                            <i class="bi bi-chevron-down ms-auto"></i>
+                        </a>
+                        <div class="collapse" id="subContacto" data-bs-parent="#listaMenu">
+                            <ul class="nav flex-column gap-1 mt-1 ps-4">
+                                <li><a class="nav-link text-white small"
+                                        href="../contacto/messages/admin-messages.php">Mensajes - Admin</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Opción con submenú: Reportes -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subReportes" role="button"
+                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subReportes">
+                            <i class="bi bi-bar-chart"></i> Reportes
+                            <i class="bi bi-chevron-down ms-auto"></i>
+                        </a>
+                        <div class="collapse" id="subReportes" data-bs-parent="#listaMenu">
+                            <ul class="nav flex-column gap-1 mt-1 ps-4">
+                                <li><a class="nav-link text-white small" href="#">Diario</a></li>
+                                <li><a class="nav-link text-white small" href="#">Mensual</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Opción con submenú: Configuración -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subConfig" role="button"
+                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subConfig">
+                            <i class="bi bi-gear"></i> Configuración
+                            <i class="bi bi-chevron-down ms-auto"></i>
+                        </a>
+                        <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
+                            <ul class="nav flex-column gap-1 mt-1 ps-4">
+                                <li><a class="nav-link text-white small" href="#">Áreas</a></li>
+                                <li><a class="nav-link text-white small" href="#">Cargos</a></li>
+                                <li><a class="nav-link text-white small" href="#">Centros</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Pie del menú: usuario y salir -->
+                <div class="border-top border-white pt-3 mt-3">
+                    <div class="d-flex align-items-center gap-2 mb-2 px-2 small text-white" role="button" tabindex="0"
+                        data-bs-toggle="modal" data-bs-target="#modalPerfil">
+                        <i class="bi bi-person-circle fs-5 text-white"></i>
+                        <?= htmlspecialchars($_SESSION['loginUsuSesion']) ?>
+                    </div>
+                    <!-- Ajusta la ruta a tu archivo de login -->
+                    <a class="nav-link text-white d-flex align-items-center gap-2"
+                        href="../../controlador/loginControl.php?opcion=salir" id="btnLogout">
+                        <i class="bi bi-box-arrow-right"></i> Salir
+                    </a>
                 </div>
             </div>
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card bg-white text-success border border-success rounded-4 p-3 shadow-sm h-100">
-                    <small class="fw-bold text-uppercase">Roles activos</small>
-                    <span class="fs-2 fw-bold" id="rolesActivosCount">4</span>
-                    <small class="text-success">Habilitados para iniciar sesión</small>
-                </div>
-            </div>
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card bg-white text-success border border-success rounded-4 p-3 shadow-sm h-100">
-                    <small class="fw-bold text-uppercase">Módulos controlados</small>
-                    <span class="fs-2 fw-bold">7</span>
-                    <small class="text-success">Inicio, Rutinas, Seguimiento, Gimnasio...</small>
-                </div>
-            </div>
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card bg-white text-success border border-success rounded-4 p-3 shadow-sm h-100">
-                    <small class="fw-bold text-uppercase">Rol principal</small>
-                    <span class="fs-4 fw-bold">Administrador</span>
-                    <small class="text-success">Acceso global al sistema</small>
-                </div>
-            </div>
-        </div>
+        </aside>
 
-        <!-- Tabla de roles -->
-        <div class="card bg-white text-success border border-success rounded-4 shadow-sm mb-4">
-            <div class="card-header bg-success text-white rounded-top-4 py-3 px-4 d-flex justify-content-between align-items-center">
-                <h2 class="h5 fw-bold mb-0"><i class="bi bi-list-check"></i> Listado de Roles</h2>
-                <span class="badge bg-white text-success rounded-pill px-3 py-1" id="contadorFilas">4 roles</span>
-            </div>
+        <!-- ================= CONTENIDO ================= -->
+        <main class="flex-grow-1 p-2 p-md-4 bg-white text-success overflow-auto h-100">
+            <h1 class="h3 fw-bold text-success">Contenido de la página</h1>
+            <p class="text-success">Aquí va el contenido de cada pantalla.</p>
+        </main>
+    </div>
 
-            <div class="table-responsive p-3">
-                <table class="table table-hover align-middle mb-0" id="tablaRoles">
-                    <thead class="table-light text-success border-success">
-                        <tr>
-                            <th>ID</th>
-                            <th>Nombre del Rol</th>
-                            <th>Descripción</th>
-                            <th>Módulos Habilitados</th>
-                            <th>Estado</th>
-                            <th class="text-end">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="cuerpoTablaRoles">
-                        <tr data-nombre="administrador" data-estado="Activo">
-                            <td class="fw-semibold">1</td>
-                            <td class="fw-bold">Administrador</td>
-                            <td>Supervisión global, usuarios, programas, maquinaria, horarios y mensajes.</td>
-                            <td>
-                                <span class="badge bg-success text-white rounded-pill">Inicio</span>
-                                <span class="badge bg-success text-white rounded-pill">Rutinas</span>
-                                <span class="badge bg-success text-white rounded-pill">Seguimiento</span>
-                                <span class="badge bg-success text-white rounded-pill">Gimnasio</span>
-                                <span class="badge bg-success text-white rounded-pill">Programas</span>
-                                <span class="badge bg-success text-white rounded-pill">Usuarios</span>
-                                <span class="badge bg-success text-white rounded-pill">Contacto</span>
-                            </td>
-                            <td><span class="badge bg-success text-white rounded-pill px-3">Activo</span></td>
-                            <td class="text-end">
-                                <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 btn-editar-rol"
-                                    data-id="1" data-nombre="Administrador"
-                                    data-descripcion="Supervisión global, usuarios, programas, maquinaria, horarios y mensajes."
-                                    data-estado="Activo"
-                                    data-modulos="inicio,rutinas,seguimiento,gimnasio,programas,usuarios,contacto">
-                                    <i class="bi bi-pencil"></i> Editar
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr data-nombre="entrenador" data-estado="Activo">
-                            <td class="fw-semibold">2</td>
-                            <td class="fw-bold">Entrenador</td>
-                            <td>Prescripción y control de rutinas, validación de asistencia, medidas y directorio.</td>
-                            <td>
-                                <span class="badge bg-success text-white rounded-pill">Inicio</span>
-                                <span class="badge bg-success text-white rounded-pill">Rutinas</span>
-                                <span class="badge bg-success text-white rounded-pill">Seguimiento</span>
-                                <span class="badge bg-success text-white rounded-pill">Contacto</span>
-                            </td>
-                            <td><span class="badge bg-success text-white rounded-pill px-3">Activo</span></td>
-                            <td class="text-end">
-                                <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 btn-editar-rol"
-                                    data-id="2" data-nombre="Entrenador"
-                                    data-descripcion="Prescripción y control de rutinas, validación de asistencia, medidas y directorio."
-                                    data-estado="Activo"
-                                    data-modulos="inicio,rutinas,seguimiento,contacto">
-                                    <i class="bi bi-pencil"></i> Editar
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr data-nombre="funcionario" data-estado="Activo">
-                            <td class="fw-semibold">3</td>
-                            <td class="fw-bold">Funcionario</td>
-                            <td>Control de ingreso, aforo, protocolo de higiene y apoyo en sala.</td>
-                            <td>
-                                <span class="badge bg-success text-white rounded-pill">Inicio</span>
-                                <span class="badge bg-success text-white rounded-pill">Seguimiento</span>
-                                <span class="badge bg-success text-white rounded-pill">Gimnasio</span>
-                                <span class="badge bg-success text-white rounded-pill">Contacto</span>
-                            </td>
-                            <td><span class="badge bg-success text-white rounded-pill px-3">Activo</span></td>
-                            <td class="text-end">
-                                <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 btn-editar-rol"
-                                    data-id="3" data-nombre="Funcionario"
-                                    data-descripcion="Control de ingreso, aforo, protocolo de higiene y apoyo en sala."
-                                    data-estado="Activo"
-                                    data-modulos="inicio,seguimiento,gimnasio,contacto">
-                                    <i class="bi bi-pencil"></i> Editar
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr data-nombre="aprendiz" data-estado="Activo">
-                            <td class="fw-semibold">4</td>
-                            <td class="fw-bold">Aprendiz</td>
-                            <td>Consulta de rutinas, semana de adaptación, progreso, asistencia, medidas y mensajes.</td>
-                            <td>
-                                <span class="badge bg-success text-white rounded-pill">Inicio</span>
-                                <span class="badge bg-success text-white rounded-pill">Rutinas</span>
-                                <span class="badge bg-success text-white rounded-pill">Seguimiento</span>
-                                <span class="badge bg-success text-white rounded-pill">Contacto</span>
-                            </td>
-                            <td><span class="badge bg-success text-white rounded-pill px-3">Activo</span></td>
-                            <td class="text-end">
-                                <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 btn-editar-rol"
-                                    data-id="4" data-nombre="Aprendiz"
-                                    data-descripcion="Consulta de rutinas, semana de adaptación, progreso, asistencia, medidas y mensajes."
-                                    data-estado="Activo"
-                                    data-modulos="inicio,rutinas,seguimiento,contacto">
-                                    <i class="bi bi-pencil"></i> Editar
-                                </button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </main>
-
-    <!-- Modal Crear / Editar Rol -->
-    <div class="modal fade" id="modalRol" tabindex="-1" aria-labelledby="modalRolLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content bg-white text-success border border-success rounded-4 shadow">
+    <!-- ============================================================ -->
+    <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
+    <!-- ============================================================ -->
+    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
-                    <h2 class="modal-title h5 fw-bold mb-0" id="modalRolLabel">Registrar Rol</h2>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    <div class="d-flex align-items-center gap-3">
+                        <div
+                            class="bg-white text-success rounded-circle d-flex align-items-center justify-content-center fs-4">
+                            <ion-icon name="person-outline"></ion-icon>
+                        </div>
+                        <div>
+                            <h2 class="modal-title h5 fw-bold text-white mb-0" id="modalPerfilLabel">Mi Perfil &amp;
+                                Datos de Contacto</h2>
+                            <p class="small text-white mb-0">Actualiza tus canales de bioseguridad</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Cerrar modal"></button>
                 </div>
 
-                <form id="formRol" method="POST" action="../../controlador/rolControl.php">
-                    <div class="modal-body p-4">
-                        <input type="hidden" id="rolId" name="id_rol">
-
-                        <div class="row g-3 mb-3">
-                            <div class="col-12 col-md-8">
-                                <label for="nombreRol" class="form-label fw-semibold">Nombre del Rol *</label>
-                                <input type="text" id="nombreRol" name="nombre_rol"
-                                    class="form-control border-success text-success"
-                                    placeholder="Ej. Coordinador" required>
-                            </div>
-                            <div class="col-12 col-md-4">
-                                <label for="estadoRol" class="form-label fw-semibold">Estado *</label>
-                                <select id="estadoRol" name="estado_rol" class="form-select border-success text-success" required>
-                                    <option value="Activo" selected>Activo</option>
-                                    <option value="Inactivo">Inactivo</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="mb-4">
-                            <label for="descripcionRol" class="form-label fw-semibold">Descripción *</label>
-                            <textarea id="descripcionRol" name="descripcion_rol" rows="2"
-                                class="form-control border-success text-success"
-                                placeholder="Describe las responsabilidades de este rol..." required></textarea>
-                        </div>
-
-                        <div>
-                            <label class="form-label fw-semibold d-block mb-2">Permisos por Módulo del Menú</label>
-                            <div class="row g-2 border border-success rounded-3 p-3">
-                                <div class="col-6 col-md-4">
-                                    <div class="form-check">
-                                        <input class="form-check-input border-success modulo-check" type="checkbox"
-                                            name="modulos[]" value="inicio" id="modInicio">
-                                        <label class="form-check-label fw-semibold" for="modInicio">Inicio</label>
-                                    </div>
-                                </div>
-                                <div class="col-6 col-md-4">
-                                    <div class="form-check">
-                                        <input class="form-check-input border-success modulo-check" type="checkbox"
-                                            name="modulos[]" value="rutinas" id="modRutinas">
-                                        <label class="form-check-label fw-semibold" for="modRutinas">Rutinas</label>
-                                    </div>
-                                </div>
-                                <div class="col-6 col-md-4">
-                                    <div class="form-check">
-                                        <input class="form-check-input border-success modulo-check" type="checkbox"
-                                            name="modulos[]" value="seguimiento" id="modSeguimiento">
-                                        <label class="form-check-label fw-semibold" for="modSeguimiento">Seguimiento</label>
-                                    </div>
-                                </div>
-                                <div class="col-6 col-md-4">
-                                    <div class="form-check">
-                                        <input class="form-check-input border-success modulo-check" type="checkbox"
-                                            name="modulos[]" value="gimnasio" id="modGimnasio">
-                                        <label class="form-check-label fw-semibold" for="modGimnasio">Gimnasio</label>
-                                    </div>
-                                </div>
-                                <div class="col-6 col-md-4">
-                                    <div class="form-check">
-                                        <input class="form-check-input border-success modulo-check" type="checkbox"
-                                            name="modulos[]" value="programas" id="modProgramas">
-                                        <label class="form-check-label fw-semibold" for="modProgramas">Programas</label>
-                                    </div>
-                                </div>
-                                <div class="col-6 col-md-4">
-                                    <div class="form-check">
-                                        <input class="form-check-input border-success modulo-check" type="checkbox"
-                                            name="modulos[]" value="usuarios" id="modUsuarios">
-                                        <label class="form-check-label fw-semibold" for="modUsuarios">Usuarios</label>
-                                    </div>
-                                </div>
-                                <div class="col-6 col-md-4">
-                                    <div class="form-check">
-                                        <input class="form-check-input border-success modulo-check" type="checkbox"
-                                            name="modulos[]" value="contacto" id="modContacto">
-                                        <label class="form-check-label fw-semibold" for="modContacto">Contacto</label>
-                                    </div>
-                                </div>
+                <div class="modal-body p-4">
+                    <div class="border border-success rounded-4 p-3 mb-4 d-flex flex-wrap align-items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+                            alt="Foto de perfil" class="rounded-circle object-fit-cover border border-success"
+                            width="72" height="72">
+                        <div class="flex-grow-1">
+                            <span class="d-block fw-bold text-success mb-2">Fotografía del Perfil</span>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button"
+                                    class="btn btn-outline-success rounded-pill px-3 py-1 fw-semibold">
+                                    <ion-icon name="camera-outline"></ion-icon> Cambiar Foto
+                                </button>
+                                <button type="button"
+                                    class="btn btn-success text-white rounded-pill px-3 py-1 fw-semibold">
+                                    <ion-icon name="trash-outline"></ion-icon> Quitar
+                                </button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="modal-footer border-top border-success">
-                        <button type="button" class="btn btn-outline-success rounded-pill px-4 fw-semibold"
-                            data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-success text-white rounded-pill px-4 fw-semibold">
-                            <i class="bi bi-check-lg"></i> Guardar Rol
-                        </button>
+                    <div class="row g-3 border border-success rounded-4 p-3 mb-4">
+                        <div class="col-12 col-sm-6">
+                            <span class="small fw-bold text-success d-block">NOMBRES Y APELLIDOS</span>
+                            <strong class="text-success"><?= htmlspecialchars($_SESSION['loginUsuSesion']) ?></strong>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <span class="small fw-bold text-success d-block">DOCUMENTO</span>
+                            <strong
+                                class="text-success"><?= htmlspecialchars($_SESSION['documentoUsuSesion']) ?></strong>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <span class="small fw-bold text-success d-block">ROL EN EL SISTEMA</span>
+                            <strong class="text-success"><?= htmlspecialchars($_SESSION['nombreRolSesion']) ?></strong>
+                        </div>
                     </div>
-                </form>
+
+                    <form id="formPerfil" class="mb-4">
+                        <div class="mb-3">
+                            <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
+                                Institucional *</label>
+                            <input type="email" id="correo" class="form-control border-success text-success">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
+                            <input type="tel" id="telefono" class="form-control border-success text-success">
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="modal-footer border-top border-success">
+                    <button type="button" class="btn btn-outline-success rounded-pill px-4 fw-semibold"
+                        data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" form="formPerfil"
+                        class="btn btn-success text-white rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-1">
+                        <ion-icon name="save-outline"></ion-icon> Guardar Cambios
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Pie de página -->
-    <footer class="bg-success text-white py-3 mt-auto">
-        <div class="container-fluid px-4 d-flex flex-wrap justify-content-between align-items-center small">
-            <span>&copy; 2026 AGROFIT • SENA</span>
-            <a href="https://www.sena.edu.co/" target="_blank" class="text-white text-decoration-none fw-semibold">www.sena.edu.co</a>
-        </div>
-    </footer>
 
-    <!-- Bootstrap JS & SweetAlert2 -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Librería de alertas SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
+    <script type="text/javascript" src="../../js/logout.js" defer></script>
+    <script type="text/javascript" src="../../js/reveal.js" defer></script>
 </body>
 
 </html>

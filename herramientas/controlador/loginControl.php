@@ -73,16 +73,28 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                     $query = "SELECT
                                 usu.id_usuario_pk,
                                 usu.correo_usuario,
+
                                 CONCAT(
                                     SUBSTRING_INDEX(TRIM(usu.nombres_usuario), ' ', 1),
                                     ' ',
                                     SUBSTRING_INDEX(TRIM(usu.apellidos_usuario), ' ', 1)
                                 ) AS usuLogueado,
+
+                                CONCAT(
+                                    usu.cod_tipo_documento_usuario_fk,
+                                    ' ',
+                                    usu.numero_documento_usuario
+                                ) AS documentoUsu,
+
                                 usu.clave_usuario,
                                 rl.nombre_rol,
                                 rl.id_rol_pk
+
                             FROM usuarios usu
-                            INNER JOIN roles rl ON rl.id_rol_pk = usu.id_rol_usuario_fk
+
+                            INNER JOIN roles rl
+                                ON rl.id_rol_pk = usu.id_rol_usuario_fk
+
                             WHERE usu.numero_documento_usuario = ?
                             AND usu.cod_tipo_documento_usuario_fk = ?
                             AND usu.clave_usuario = ?;";
@@ -95,6 +107,7 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         $_SESSION = array();
                         $_SESSION['idUsuarioSesion'] = $datos_fila['id_usuario_pk'];
                         $_SESSION['correoUsuSesion'] = $datos_fila['correo_usuario'];
+                        $_SESSION['documentoUsuSesion'] = $datos_fila['documentoUsu'];
                         $_SESSION['idrolSesion'] = $datos_fila['id_rol_pk'];
                         $_SESSION['nombreRolSesion'] = $datos_fila['nombre_rol'];
                         $_SESSION['loginUsuSesion'] = $datos_fila['usuLogueado'];

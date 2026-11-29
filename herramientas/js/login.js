@@ -1,5 +1,4 @@
 $(document).ready(function () {
-    
     $("#entrarBtn").click(function () {
         if ($("#login-document-type").val() == "") {
             Swal.fire({
@@ -9,18 +8,18 @@ $(document).ready(function () {
             $("#login-document-type").focus();
         } else {
             if ($("#login-num-document").val() == "") {
-            Swal.fire({
-                title: "Informe de Credenciales",
-                text: "Digite el número de documento."
-            });
-            $("#login-num-document").focus();
-            } else {
-                if ($("#login-password").val() == "") {
                 Swal.fire({
                     title: "Informe de Credenciales",
-                    text: "Digite la contraseña."
+                    text: "Digite el número de documento."
                 });
-                $("#login-password").focus();
+                $("#login-num-document").focus();
+            } else {
+                if ($("#login-password").val() == "") {
+                    Swal.fire({
+                        title: "Informe de Credenciales",
+                        text: "Digite la contraseña."
+                    });
+                    $("#login-password").focus();
                 } else {
                     $.ajax({
                         url: "herramientas/controlador/loginControl.php", 
@@ -44,7 +43,6 @@ $(document).ready(function () {
                                     title: "Informe de Credenciales",
                                     text: "Acceso permitido."
                                 });
-                                // Redirección adaptada a tu estructura PHP en vistas/dashboards/
                                 window.location.href = "herramientas/vistas/dashboards/learner-dashboard.php"; 
                             }
                         },

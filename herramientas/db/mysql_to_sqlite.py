@@ -1,6 +1,5 @@
 import re
 
-
 def mysql_to_sqlite(sql_script: str) -> str:
     # 1. Eliminar sentencias de base de datos MySQL
     sql_script = re.sub(

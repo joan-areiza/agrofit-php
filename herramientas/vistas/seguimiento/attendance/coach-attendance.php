@@ -1,469 +1,278 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agrofit | Modulo - Entrenador</title>
-    <link rel="icon" type="image/png" href="../../../public/assets/img/sena-logo.png">
-
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../../../assets/img/sena-logo.png">
 </head>
 
-<body class="bg-white text-success min-vh-100 d-flex flex-column">
+<body class="bg-white text-success">
 
-    <header class="navbar navbar-expand-lg navbar-dark bg-success sticky-top shadow-sm py-3">
-        <div class="container-fluid px-4">
-            <div class="d-flex align-items-center gap-3">
-                <a class="navbar-brand d-flex align-items-center m-0" href="../../../../src/features/dashboards/coach-dashboard/coach-dashboard.html">
-                    <img src="../../../public/assets/img/agrofit-logo.png" alt="Logo de la plataforma" class="logo-agrofit" height="50">
-                </a>
-
-                <div class="marca-barra-lateral d-flex align-items-center gap-2 text-white" id="btnPerfil" role="button" tabindex="0">
-                    <span class="icono-perfil d-inline-flex align-items-center justify-content-center bg-white text-success rounded-circle fs-5"
-                        >
-                        <ion-icon name="person"></ion-icon>
-                    </span>
-                    <span class="version-marca fw-semibold text-white">Juan Perez</span>
-                </div>
-            </div>
-
-            <button class="menu-movil navbar-toggler" id="menuMovil" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobile-menu"
-                aria-controls="mobile-menu" aria-label="Toggle navigation">
+    <!-- Barra superior: solo en celular/tablet, con el botón que abre el menú -->
+    <nav class="navbar navbar-dark bg-success d-lg-none shadow-sm">
+        <div class="container-fluid">
+            <button class="navbar-toggler border-white" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menú">
                 <span class="navbar-toggler-icon"></span>
             </button>
+            <span class="navbar-brand mb-0 h1 text-white fw-bold">AGROFIT</span>
+        </div>
+    </nav>
 
-            <div class="collapse navbar-collapse justify-content-end">
-                <div class="header-buttons d-flex gap-2">
-                    <button type="button" class="btn btn-outline-light rounded-pill px-4 fw-semibold" id="btnAbrirPerfilHeader">Mi Perfil</button>
-                    <a href="#" class="btn btn-light text-success rounded-pill px-4 fw-semibold btn-logout" id="btnLogout">Cerrar Sesión</a>
+    <div class="d-flex vh-100 overflow-hidden">
+
+        <!-- ================= MENÚ LATERAL ================= -->
+        <aside class="offcanvas-lg offcanvas-start bg-success text-white flex-shrink-0" tabindex="-1" id="menuLateral"
+            aria-labelledby="tituloMenu">
+
+            <!-- Encabezado visible solo cuando el menú se abre en celular -->
+            <div class="offcanvas-header border-bottom border-white">
+                <h5 class="offcanvas-title text-white fw-bold" id="tituloMenu">AGROFIT</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                    data-bs-target="#menuLateral" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="offcanvas-body d-flex flex-column p-3 h-100">
+
+                <!-- Logo / nombre: solo en pantallas grandes -->
+                <a href="../../dashboards/coach-dashboard.php"
+                    class="d-none d-lg-flex align-items-center gap-2 mb-3 pb-3 text-white text-decoration-none border-bottom border-white">
+                    <i class="bi bi-box-seam fs-4 text-white"></i>
+                    <span class="fs-5 fw-semibold text-white">AGROFIT</span>
+                </a>
+
+                <ul class="nav nav-pills flex-column gap-1 mb-auto" id="listaMenu">
+
+                    <!-- Opción simple (sin submenú) -->
+                    <li class="nav-item">
+                        <a class="nav-link bg-success text-white fw-semibold d-flex align-items-center gap-2"
+                            href="../../dashboards/coach-dashboard.php">
+                            <i class="bi bi-house-door"></i> Inicio
+                        </a>
+                    </li>
+
+                    <!-- Opción con submenú: Rutinas -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subRutinas" role="button"
+                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subRutinas">
+                            <i class="bi bi-people"></i> Rutinas
+                            <i class="bi bi-chevron-down ms-auto"></i>
+                        </a>
+                        <div class="collapse" id="subRutinas" data-bs-parent="#listaMenu">
+                            <ul class="nav flex-column gap-1 mt-1 ps-4">
+                                <li><a class="nav-link text-white small" href="../../rutinas/coach-routines.php">Mis
+                                        Rutinas - Entrenador</a></li>
+                                <li><a class="nav-link text-white small"
+                                        href="../../rutinas/routine-management.php">Gestión de Rutinas</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Opción con submenú: Seguimiento -->
+                    <li class="nav-item">
+                        <a class="nav-link active bg-white text-success d-flex align-items-center gap-2" href="#subSeguimiento"
+                            role="button" data-bs-toggle="collapse" aria-expanded="false"
+                            aria-controls="subSeguimiento">
+                            <i class="bi bi-people"></i> Seguimiento
+                            <i class="bi bi-chevron-down ms-auto"></i>
+                        </a>
+                        <div class="collapse" id="subSeguimiento" data-bs-parent="#listaMenu">
+                            <ul class="nav flex-column gap-1 mt-1 ps-4">
+                                <li><a class="nav-link text-white small"
+                                        href="../../seguimiento/attendance/coach-attendance.php">Asistencias -
+                                        Entrenador</a></li>
+                                <li><a class="nav-link text-white small"
+                                        href="../../seguimiento/measures/coach-measurements.php">Medidas -
+                                        Entrenador</a>
+                                </li>
+                                <li><a class="nav-link text-white small"
+                                        href="../../seguimiento/measures/coach-assessments.php">Directorio de
+                                        Aprendices</a></li>
+
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Opción con submenú: Contacto -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subContacto" role="button"
+                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subContacto">
+                            <i class="bi bi-people"></i> Contacto
+                            <i class="bi bi-chevron-down ms-auto"></i>
+                        </a>
+                        <div class="collapse" id="subContacto" data-bs-parent="#listaMenu">
+                            <ul class="nav flex-column gap-1 mt-1 ps-4">
+                                <li><a class="nav-link text-white small"
+                                        href="../../contacto/messages/coach-messages.php">Mensajes -
+                                        Entrenador</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Opción con submenú: Reportes -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subReportes" role="button"
+                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subReportes">
+                            <i class="bi bi-bar-chart"></i> Reportes
+                            <i class="bi bi-chevron-down ms-auto"></i>
+                        </a>
+                        <div class="collapse" id="subReportes" data-bs-parent="#listaMenu">
+                            <ul class="nav flex-column gap-1 mt-1 ps-4">
+                                <li><a class="nav-link text-white small" href="#">Diario</a></li>
+                                <li><a class="nav-link text-white small" href="#">Mensual</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Opción con submenú: Configuración -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subConfig" role="button"
+                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subConfig">
+                            <i class="bi bi-gear"></i> Configuración
+                            <i class="bi bi-chevron-down ms-auto"></i>
+                        </a>
+                        <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
+                            <ul class="nav flex-column gap-1 mt-1 ps-4">
+                                <li><a class="nav-link text-white small" href="#">Áreas</a></li>
+                                <li><a class="nav-link text-white small" href="#">Cargos</a></li>
+                                <li><a class="nav-link text-white small" href="#">Centros</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Pie del menú: usuario y salir -->
+                <div class="border-top border-white pt-3 mt-3">
+                    <div class="d-flex align-items-center gap-2 mb-2 px-2 small text-white" role="button" tabindex="0"
+                        data-bs-toggle="modal" data-bs-target="#modalPerfil">
+                        <i class="bi bi-person-circle fs-5 text-white"></i>
+                        <?= htmlspecialchars($_SESSION['loginUsuSesion']) ?>
+                    </div>
+                    <!-- Ajusta la ruta a tu archivo de login -->
+                    <a class="nav-link text-white d-flex align-items-center gap-2"
+                        href="../../../controlador/loginControl.php?opcion=salir" id="btnLogout">
+                        <i class="bi bi-box-arrow-right"></i> Salir
+                    </a>
                 </div>
             </div>
-        </div>
-    </header>
+        </aside>
 
-    <div class="superposicion d-none" id="superposicion"></div>
-
-    <div class="offcanvas offcanvas-end bg-success text-white" tabindex="-1" id="mobile-menu"
-        aria-labelledby="mobileMenuLabel">
-        <div class="offcanvas-header border-bottom border-white">
-            <h5 class="offcanvas-title fw-bold text-white" id="mobileMenuLabel">AGROFIT • ENTRENADOR</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
-        </div>
-        <div class="offcanvas-body d-flex flex-column justify-content-between py-4">
-            <nav class="nav-barra-lateral d-flex flex-column gap-2">
-                <div class="item-nav">
-                    <a href="../../../../src/features/dashboards/coach-dashboard/coach-dashboard.html" class="enlace-nav nav-link text-white fw-semibold rounded-pill px-3 py-2 d-flex align-items-center gap-2">
-                        <ion-icon name="home"></ion-icon> Inicio
-                    </a>
-                </div>
-
-                <div class="item-nav">
-                    <a href="../../../../src/features/routines/coach-routines/coach-routines.html" class="enlace-nav nav-link text-white fw-semibold rounded-pill px-3 py-2 d-flex align-items-center gap-2">
-                        <ion-icon name="clipboard"></ion-icon> Control de Rutinas
-                    </a>
-                </div>
-
-                <div class="item-nav">
-                    <a href="../../../../src/features/measurements/coach-assessments/coach-assessments.html" class="enlace-nav nav-link text-white fw-semibold rounded-pill px-3 py-2 d-flex align-items-center gap-2">
-                        <ion-icon name="person"></ion-icon> Consultar Aprendices
-                    </a>
-                </div>
-
-                <div class="item-nav">
-                    <a href="../../../../src/features/attendance/coach-attendance/coach-attendance.html" class="enlace-nav activo nav-link bg-white text-success fw-bold rounded-pill px-3 py-2 d-flex align-items-center gap-2">
-                        <ion-icon name="checkmark-circle"></ion-icon> Validar Asistencia
-                    </a>
-                </div>
-
-                <div class="item-nav">
-                    <a href="../../../../src/features/measurements/coach-measurements/coach-measurements.html" class="enlace-nav nav-link text-white fw-semibold rounded-pill px-3 py-2 d-flex align-items-center gap-2">
-                        <ion-icon name="clipboard"></ion-icon> Registrar Medidas
-                    </a>
-                </div>
-
-                <div class="item-nav">
-                    <a href="#" class="enlace-nav nav-link text-white fw-semibold rounded-pill px-3 py-2 d-flex align-items-center gap-2">
-                        <ion-icon name="mail-unread"></ion-icon> Mensajes
-                    </a>
-                </div>
-
-                <div class="item-nav mt-2 pt-2 border-top border-white">
-                    <a href="#" class="enlace-nav btn-logout nav-link text-white border border-white fw-semibold rounded-pill px-3 py-2 d-flex align-items-center gap-2" id="btnLogoutMobile">
-                        <ion-icon name="exit"></ion-icon> Cerrar Sesión
-                    </a>
-                </div>
-            </nav>
-
-            <footer class="pie-barra-lateral pt-3 border-top border-white small text-white">
-                <p class="mb-1">&copy; 2026 Todos los derechos reservados | <a href="https://www.sena.edu.co/" target="_blank" class="text-white fw-semibold text-decoration-none">SENA</a> -</p>
-                <a href="#" title="Pagina del SENA" target="_blank" class="text-white text-decoration-none">
-                    Términos &amp; Privacidad</a>
-            </footer>
-        </div>
-    </div>
-
-    <div class="container-fluid flex-grow-1 px-4 py-4">
-        <div class="row g-4">
-            <!-- Barra lateral: menú principal de navegación -->
-            <aside class="barra-lateral col-lg-3 col-xl-2 d-none d-lg-block" id="barraLateral">
-                <div class="bg-success text-white rounded-4 p-3 shadow-sm h-100 d-flex flex-column justify-content-between">
-                    <div>
-                        <div class="encabezado-barra-lateral pb-3 mb-3 border-bottom border-white">
-                            <div class="marca-barra-lateral d-flex align-items-center gap-2" role="button" tabindex="0">
-                                <div class="icono-perfil bg-white text-success rounded-circle d-flex align-items-center justify-content-center fs-5 flex-shrink-0"
-                                >
-                                    <ion-icon name="person"></ion-icon>
-                                </div>
-                                <div class="info-perfil-texto d-flex flex-column">
-                                    <span class="texto-marca small text-white fw-medium">Entrenador</span>
-                                    <span class="version-marca fw-semibold text-white">Juan Perez</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <nav class="nav-barra-lateral d-flex flex-column gap-2">
-                            <div class="item-nav">
-                                <a href="../../../../src/features/dashboards/coach-dashboard/coach-dashboard.html" class="enlace-nav nav-link text-white fw-semibold rounded-pill px-3 py-2 d-flex align-items-center gap-2">
-                                    <ion-icon name="home"></ion-icon> Inicio
-                                </a>
-                            </div>
-
-                            <div class="item-nav">
-                                <a href="../../../../src/features/routines/coach-routines/coach-routines.html" class="enlace-nav nav-link text-white fw-semibold rounded-pill px-3 py-2 d-flex align-items-center gap-2">
-                                    <ion-icon name="clipboard"></ion-icon> Control de Rutinas
-                                </a>
-                            </div>
-
-                            <div class="item-nav">
-                                <a href="../../../../src/features/measurements/coach-assessments/coach-assessments.html" class="enlace-nav nav-link text-white fw-semibold rounded-pill px-3 py-2 d-flex align-items-center gap-2">
-                                    <ion-icon name="person"></ion-icon> Consultar Aprendices
-                                </a>
-                            </div>
-
-                            <div class="item-nav">
-                                <a href="../../../../src/features/attendance/coach-attendance/coach-attendance.html" class="enlace-nav activo nav-link bg-white text-success fw-bold rounded-pill px-3 py-2 d-flex align-items-center gap-2">
-                                    <ion-icon name="checkmark-circle"></ion-icon> Validar Asistencia
-                                </a>
-                            </div>
-
-                            <div class="item-nav">
-                                <a href="../../../../src/features/measurements/coach-measurements/coach-measurements.html" class="enlace-nav nav-link text-white fw-semibold rounded-pill px-3 py-2 d-flex align-items-center gap-2">
-                                    <ion-icon name="clipboard"></ion-icon> Registrar Medidas
-                                </a>
-                            </div>
-
-                            <div class="item-nav">
-                                <a href="#" class="enlace-nav nav-link text-white fw-semibold rounded-pill px-3 py-2 d-flex align-items-center gap-2">
-                                    <ion-icon name="mail-unread"></ion-icon> Mensajes
-                                </a>
-                            </div>
-
-                            <!-- Cierre de sesión: redirige al login e invoca confirmación vía SweetAlert2 -->
-                            <div class="item-nav mt-2 pt-2 border-top border-white">
-                                <a href="#" class="enlace-nav btn-logout nav-link text-white border border-white fw-semibold rounded-pill px-3 py-2 d-flex align-items-center gap-2" id="btnLogoutSidebar">
-                                    <ion-icon name="exit"></ion-icon> Cerrar Sesión
-                                </a>
-                            </div>
-                        </nav>
-                    </div>
-
-                    <!-- Pie de la barra lateral: créditos institucionales -->
-                    <footer class="pie-barra-lateral pt-3 mt-4 border-top border-white small text-white">
-                        <p class="mb-1">&copy; 2026 Todos los derechos reservados | <a href="https://www.sena.edu.co/" target="_blank" class="text-white fw-semibold text-decoration-none">SENA</a> -</p>
-                        <a href="#" title="Pagina del SENA" target="_blank" class="text-white text-decoration-none">
-                            Términos &amp; Privacidad</a>
-                    </footer>
-                </div>
-            </aside>
-
-            <!-- Contenido principal: aquí se renderizan las secciones activas (Bienvenida, Semana de Adaptación, Ayuda, etc...) -->
-            <main class="principal-doc col-lg-9 col-xl-10">
-                <div class="contenido-doc">
-                    <!-- ============================================================ -->
-                    <!-- SECTION -->
-                    <!-- ============================================================ -->
-                    <section id="control-asistencias" class="modulo-asistencias bg-white text-success border border-success rounded-4 p-4 p-md-5 shadow-sm">
-                        <!-- Encabezado del Módulo -->
-                        <header class="encabezado-modulo mb-4 pb-3 border-bottom border-success">
-                            <span class="insignia-modulo badge bg-success text-white rounded-pill px-3 py-2 fw-bold mb-2 d-inline-block">SUPERVISIÓN TÉCNICA</span>
-                            <h1 class="titulo-modulo h2 fw-bold text-success mb-1">Control de Asistencias &amp; Evidencias en Video</h1>
-                            <p class="descripcion-modulo text-success mb-0">Revisa las peticiones enviadas por los aprendices al culminar sus
-                                entrenamientos en AGROFIT.</p>
-                        </header>
-
-                        <!-- Lista de Tarjetas / Solicitudes -->
-                        <div class="contenedor-solicitudes d-flex flex-column gap-3">
-
-                            <!-- Tarjeta 1: Aprobada -->
-                            <article class="tarjeta-solicitud card bg-white text-success border border-success rounded-4 p-3 p-md-4 shadow-sm">
-                                <div class="solicitud-info">
-                                    <div class="solicitud-cabecera d-flex align-items-center flex-wrap gap-2 mb-2">
-                                        <h3 class="nombre-aprendiz h6 fw-bold text-success m-0">Jairo Andrés Pérez Gómez <span class="ficha-aprendiz fw-semibold text-success">(Ficha
-                                                2694520)</span></h3>
-                                        <span class="estado-badge aprobado badge bg-success text-white rounded-pill px-3 py-1 fw-semibold">Aprobada</span>
-                                    </div>
-                                    <p class="detalle-rutina small text-success mb-1"><strong>Rutina:</strong> Acondicionamiento Integral ADSO - Fase A
-                                        • <strong>Fecha:</strong> 2026-08-18</p>
-                                    <p class="comentario-aprendiz small fst-italic text-success mb-0">"Entrenamiento completado sin molestias en hombros."</p>
-                                </div>
-                            </article>
-
-                            <!-- Tarjeta 2: Aprobada con Carrusel de Imágenes Real -->
-                            <article class="tarjeta-solicitud card bg-white text-success border border-success rounded-4 p-3 p-md-4 shadow-sm">
-                                <div class="solicitud-info">
-                                    <div class="solicitud-cabecera d-flex align-items-center flex-wrap gap-2 mb-2">
-                                        <h3 class="nombre-aprendiz h6 fw-bold text-success m-0">Jairo Andrés Pérez Gómez <span class="ficha-aprendiz fw-semibold text-success">(Ficha
-                                                2694520)</span></h3>
-                                        <span class="estado-badge aprobado badge bg-success text-white rounded-pill px-3 py-1 fw-semibold">Aprobada</span>
-                                    </div>
-                                    <p class="detalle-rutina small text-success mb-1"><strong>Rutina:</strong> Fuerza Inferior &amp; Tren Posterior - SENA
-                                        Fit • <strong>Fecha:</strong> 2026-08-19</p>
-                                    <p class="comentario-aprendiz small fst-italic text-success mb-3">"Completada serie de sentadilla y prensa."</p>
-
-                                    <!-- Carrusel de Evidencias -->
-                                    <div class="carrusel-evidencias position-relative d-flex align-items-center mt-2">
-                                        <button type="button" class="btn-carrusel prev btn btn-success text-white rounded-circle d-flex align-items-center justify-content-center position-absolute start-0 top-50 translate-middle-y ms-2 z-2 shadow-sm"
-                                        aria-label="Anterior">
-                                            <ion-icon name="chevron-back-outline"></ion-icon>
-                                        </button>
-                                        <div class="carrusel-pista-contenedor w-100 overflow-hidden rounded-3 border border-success">
-                                            <div class="carrusel-pista d-flex">
-                                                <div class="carrusel-item w-100 flex-shrink-0">
-                                                    <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=800&auto=format&fit=crop"
-                                                        alt="Evidencia Sentadilla libre" class="img-evidencia w-100 object-fit-cover d-block">
-                                                </div>
-                                                <div class="carrusel-item w-100 flex-shrink-0">
-                                                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop"
-                                                        alt="Evidencia Prensa de piernas" class="img-evidencia w-100 object-fit-cover d-block" >
-                                                </div>
-                                                <div class="carrusel-item w-100 flex-shrink-0">
-                                                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=800&auto=format&fit=crop"
-                                                        alt="Evidencia Peso muerto" class="img-evidencia w-100 object-fit-cover d-block">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <button type="button" class="btn-carrusel next btn btn-success text-white rounded-circle d-flex align-items-center justify-content-center position-absolute end-0 top-50 translate-middle-y me-2 z-2 shadow-sm"
-                                             aria-label="Siguiente">
-                                            <ion-icon name="chevron-forward-outline"></ion-icon>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Tarjeta 3: Pendiente -->
-                            <article class="tarjeta-solicitud con-acciones card bg-white text-success border border-success rounded-4 p-3 p-md-4 shadow-sm">
-                                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-3">
-                                    <div class="solicitud-info">
-                                        <div class="solicitud-cabecera d-flex align-items-center flex-wrap gap-2 mb-2">
-                                            <h3 class="nombre-aprendiz h6 fw-bold text-success m-0">Jairo Andrés Pérez Gómez <span class="ficha-aprendiz fw-semibold text-success">(Ficha
-                                                    2694520)</span></h3>
-                                            <span class="estado-badge pendiente badge bg-white text-success border border-success rounded-pill px-3 py-1 fw-semibold">Pendiente</span>
-                                        </div>
-                                        <p class="detalle-rutina small text-success mb-1"><strong>Rutina:</strong> Acondicionamiento Integral ADSO - Fase A
-                                            • <strong>Fecha:</strong> 2026-08-20</p>
-                                        <p class="comentario-aprendiz small fst-italic text-success mb-0">"Se adjuntó video de la última serie en press plano."</p>
-                                    </div>
-
-                                    <!-- Botones de Acción -->
-                                    <div class="solicitud-acciones d-flex flex-wrap align-items-center gap-2">
-                                        <button type="button" class="btn-accion btn-video btn btn-outline-success rounded-pill px-3 py-2 small fw-semibold d-inline-flex align-items-center gap-1">
-                                            <ion-icon name="videocam-outline"></ion-icon>
-                                            <span>Ver Video Evidencia</span>
-                                        </button>
-                                        <button type="button" class="btn-accion btn-aprobar btn btn-success text-white rounded-pill px-4 py-2 small fw-semibold d-inline-flex align-items-center gap-1">
-                                            <ion-icon name="checkmark-circle-outline"></ion-icon>
-                                            <span>Aprobar</span>
-                                        </button>
-                                        <button type="button" class="btn-accion btn-rechazar btn btn-outline-success rounded-pill px-3 py-2 small fw-semibold d-inline-flex align-items-center gap-1">
-                                            <ion-icon name="close-circle-outline"></ion-icon>
-                                            <span>Rechazar</span>
-                                        </button>
-                                    </div>
-                                </div>
-                            </article>
-
-                        </div>
-                    </section>
-                </div>
-            </main>
-        </div>
+        <!-- ================= CONTENIDO ================= -->
+        <main class="flex-grow-1 p-2 p-md-4 bg-white text-success overflow-auto h-100">
+            <h1 class="h3 fw-bold text-success">Contenido de la página</h1>
+            <p class="text-success">Aquí va el contenido de cada pantalla.</p>
+        </main>
     </div>
 
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal-overlay d-none" id="modalPerfilOverlay">
-        <div class="modal fade show d-block bg-dark bg-opacity-50" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-modal="true" role="dialog">
-            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-                <div class="modal-perfil-container modal-content bg-white text-success rounded-4 shadow border border-success">
-                    <!-- Encabezado del Modal -->
-                    <div class="modal-perfil-header modal-header bg-success text-white rounded-top-4">
-                        <div class="header-info d-flex align-items-center gap-3">
-                            <div class="header-icon bg-white text-success rounded-circle d-flex align-items-center justify-content-center fs-4 flex-shrink-0"
-                                >
-                                <ion-icon name="person-outline"></ion-icon>
-                            </div>
-                            <div>
-                                <h2 class="modal-title h5 fw-bold text-white mb-0" id="modalPerfilLabel">Mi Perfil &amp; Datos de Contacto</h2>
-                                <p class="small text-white mb-0">Actualiza tus canales de notificación y bioseguridad</p>
+    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
+                <div class="modal-header bg-success text-white rounded-top-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div
+                            class="bg-white text-success rounded-circle d-flex align-items-center justify-content-center fs-4">
+                            <ion-icon name="person-outline"></ion-icon>
+                        </div>
+                        <div>
+                            <h2 class="modal-title h5 fw-bold text-white mb-0" id="modalPerfilLabel">Mi Perfil &amp;
+                                Datos de Contacto</h2>
+                            <p class="small text-white mb-0">Actualiza tus canales de bioseguridad</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Cerrar modal"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <div class="border border-success rounded-4 p-3 mb-4 d-flex flex-wrap align-items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+                            alt="Foto de perfil" class="rounded-circle object-fit-cover border border-success"
+                            width="72" height="72">
+                        <div class="flex-grow-1">
+                            <span class="d-block fw-bold text-success mb-2">Fotografía del Perfil</span>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button"
+                                    class="btn btn-outline-success rounded-pill px-3 py-1 fw-semibold">
+                                    <ion-icon name="camera-outline"></ion-icon> Cambiar Foto
+                                </button>
+                                <button type="button"
+                                    class="btn btn-success text-white rounded-pill px-3 py-1 fw-semibold">
+                                    <ion-icon name="trash-outline"></ion-icon> Quitar
+                                </button>
                             </div>
                         </div>
-                        <button type="button" class="btn-close-modal btn-close btn-close-white" id="btnClosePerfil" aria-label="Cerrar modal"></button>
                     </div>
 
-                    <!-- Cuerpo del Modal -->
-                    <div class="modal-perfil-body modal-body p-4">
-
-                        <!-- Sección: Foto de Perfil -->
-                        <div class="card-seccion border border-success rounded-4 p-3 mb-4 d-flex flex-wrap align-items-center gap-3">
-                            <div class="avatar-preview flex-shrink-0">
-                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
-                                    alt="Foto de perfil" class="rounded-circle object-fit-cover border border-success" width="72" height="72">
-                            </div>
-                            <div class="avatar-actions flex-grow-1">
-                                <span class="seccion-label d-block fw-bold text-success mb-2">Fotografía del Perfil</span>
-                                <div class="button-group d-flex flex-wrap gap-2">
-                                    <button type="button" class="btn-secondary-outline btn btn-outline-success rounded-pill px-3 py-1 fw-semibold">
-                                        <ion-icon name="camera-outline"></ion-icon> Cambiar Foto
-                                    </button>
-                                    <button type="button" class="btn-danger-outline btn btn-success text-white rounded-pill px-3 py-1 fw-semibold">
-                                        <ion-icon name="trash-outline"></ion-icon> Quitar
-                                    </button>
-                                </div>
-                            </div>
+                    <div class="row g-3 border border-success rounded-4 p-3 mb-4">
+                        <div class="col-12 col-sm-6">
+                            <span class="small fw-bold text-success d-block">NOMBRES Y APELLIDOS</span>
+                            <strong class="text-success"><?= htmlspecialchars($_SESSION['loginUsuSesion']) ?></strong>
                         </div>
-
-                        <!-- Sección: Información Personal (Solo lectura) -->
-                        <div class="card-seccion grid-info row g-3 border border-success rounded-4 p-3 mb-4">
-                            <div class="col-12 col-sm-6">
-                                <div class="info-item">
-                                    <span class="info-label small fw-bold text-success d-block">NOMBRES Y APELLIDOS</span>
-                                    <strong class="info-value text-success">Jairo Andrés Pérez Gómez</strong>
-                                </div>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <div class="info-item">
-                                    <span class="info-label small fw-bold text-success d-block">DOCUMENTO</span>
-                                    <strong class="info-value text-success">CC 1002345678</strong>
-                                </div>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <div class="info-item">
-                                    <span class="info-label small fw-bold text-success d-block">FICHA DE FORMACIÓN</span>
-                                    <strong class="info-value highlight-green text-success">2694520</strong>
-                                </div>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <div class="info-item">
-                                    <span class="info-label small fw-bold text-success d-block">ROL EN EL SISTEMA</span>
-                                    <strong class="info-value text-success">Aprendiz</strong>
-                                </div>
-                            </div>
+                        <div class="col-12 col-sm-6">
+                            <span class="small fw-bold text-success d-block">DOCUMENTO</span>
+                            <strong
+                                class="text-success"><?= htmlspecialchars($_SESSION['documentoUsuSesion']) ?></strong>
                         </div>
-
-                        <!-- Sección: Formulario de Contacto -->
-                        <form id="formPerfil" class="form-perfil mb-4">
-                            <div class="form-group mb-3">
-                                <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico (Institucional o Personal) *</label>
-                                <div class="input-icon-wrapper input-group">
-                                    <span class="input-group-text bg-white text-success border-success">
-                                        <ion-icon name="mail-outline"></ion-icon>
-                                    </span>
-                                    <input type="email" id="correo" class="form-control border-success text-success" value="jairo.perez@misena.edu.co" required>
-                                </div>
-                            </div>
-
-                            <div class="form-group mb-3">
-                                <label for="telefono" class="form-label fw-semibold text-success">Teléfono Celular *</label>
-                                <div class="input-icon-wrapper input-group">
-                                    <span class="input-group-text bg-white text-success border-success">
-                                        <ion-icon name="call-outline"></ion-icon>
-                                    </span>
-                                    <input type="tel" id="telefono" class="form-control border-success text-success" value="3124567890" required>
-                                </div>
-                            </div>
-
-                            <div class="form-group mb-0">
-                                <label for="contactoEmergencia" class="form-label fw-semibold text-success">Contacto de Emergencia / Acudiente</label>
-                                <div class="input-icon-wrapper input-group">
-                                    <span class="input-group-text bg-white text-success border-success">
-                                        <ion-icon name="call-outline"></ion-icon>
-                                    </span>
-                                    <input type="tel" id="contactoEmergencia" class="form-control border-success text-success" value="3159876543">
-                                </div>
-                            </div>
-                        </form>
-
-                        <!-- Sección: Zona de Seguridad -->
-                        <div class="card-seccion zona-peligro border border-success rounded-4 p-3">
-                            <div class="peligro-header d-flex align-items-center gap-2 fw-bold text-success mb-1">
-                                <ion-icon name="warning-outline"></ion-icon>
-                                <strong>Zona de Seguridad de Cuenta</strong>
-                            </div>
-                            <p class="small text-success mb-2">Puedes radicar una solicitud formal para cancelar tu cuenta de AGROFIT y transferir tu historial
-                                lúdico.</p>
-                            <a href="#" class="link-eliminar small fw-bold text-success text-decoration-none">Solicitar eliminación permanente de mi cuenta</a>
+                        <div class="col-12 col-sm-6">
+                            <span class="small fw-bold text-success d-block">ROL EN EL SISTEMA</span>
+                            <strong class="text-success"><?= htmlspecialchars($_SESSION['nombreRolSesion']) ?></strong>
                         </div>
-
                     </div>
 
-                    <!-- Pie del Modal (Acciones) -->
-                    <div class="modal-perfil-footer modal-footer border-top border-success">
-                        <button type="button" class="btn-cancelar btn btn-outline-success rounded-pill px-4 fw-semibold" id="btnCancelPerfil">Cancelar</button>
-                        <button type="submit" form="formPerfil" class="btn-guardar btn btn-success text-white rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-1">
-                            <ion-icon name="save-outline"></ion-icon> Guardar Cambios
-                        </button>
+                    <form id="formPerfil" class="mb-4">
+                        <div class="mb-3">
+                            <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
+                                Institucional *</label>
+                            <input type="email" id="correo" class="form-control border-success text-success">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
+                            <input type="tel" id="telefono" class="form-control border-success text-success">
+                        </div>
+                    </form>
+
+                    <div class="border border-success rounded-4 p-3">
+                        <div class="d-flex align-items-center gap-2 fw-bold text-success mb-1">
+                            <ion-icon name="warning-outline"></ion-icon>
+                            <strong>Zona de Seguridad de Cuenta</strong>
+                        </div>
+                        <p class="small text-success mb-2">Puedes radicar una solicitud formal para cancelar tu cuenta
+                            de AGROFIT.</p>
+                        <a href="#" class="small fw-bold text-success text-decoration-none">Solicitar eliminación
+                            permanente de mi cuenta</a>
                     </div>
+                </div>
+
+                <div class="modal-footer border-top border-success">
+                    <button type="button" class="btn btn-outline-success rounded-pill px-4 fw-semibold"
+                        data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" form="formPerfil"
+                        class="btn btn-success text-white rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-1">
+                        <ion-icon name="save-outline"></ion-icon> Guardar Cambios
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <footer class="footer bg-success text-white py-5 mt-auto">
-        <div class="container">
-            <div class="row g-4 justify-content-between align-items-start">
-                <div class="col-12 col-md-6">
-                    <h4 class="h6 fw-bold text-uppercase text-white mb-3">También nos encontrarás en:</h4>
-                    <div class="icons d-flex flex-wrap gap-2 fs-4 mb-3 text-white">
-                        <ion-icon name="logo-facebook"></ion-icon>
-                        <ion-icon name="logo-linkedin"></ion-icon>
-                        <ion-icon name="logo-youtube"></ion-icon>
-                        <ion-icon name="logo-instagram"></ion-icon>
-                        <ion-icon name="logo-x"></ion-icon>
-                        <ion-icon name="logo-tiktok"></ion-icon>
-                    </div>
-                    <p class="mb-1 text-white">@SENAcomunica</p>
-                    <a href="https://www.sena.edu.co" title="Pagina del SENA" target="_blank"
-                        class="text-white fw-semibold text-decoration-none">www.sena.edu.co</a>
-                </div>
-
-                <div class="col-12 col-md-6 text-md-end">
-                    <p class="mb-2 text-white">&copy; 2026 Todos los derechos reservados | <a href="https://www.sena.edu.co/"
-                            target="_blank" class="text-white fw-semibold text-decoration-none">SENA</a>
-                        - Servicio Nacional de Aprendizaje.</p>
-                    <a href="#" title="Pagina del SENA" target="_blank"
-                        class="text-white fw-semibold text-decoration-none small">
-                        Términos &amp; Privacidad</a>
-                </div>
-            </div>
-        </div>
-    </footer>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
-
-    <!-- Librería de alertas (confirmaciones de cierre de sesión, ayuda, etc...) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Librería de alertas SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    <!-- ionicons -->
-    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+    <script type="text/javascript" src="../../../js/logout.js" defer></script>
+    <script type="text/javascript" src="../../../js/reveal.js" defer></script>
 </body>
 
 </html>
