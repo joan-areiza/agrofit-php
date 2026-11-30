@@ -150,9 +150,9 @@ session_start();
                         </a>
                         <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="#">Áreas</a></li>
-                                <li><a class="nav-link text-white small" href="#">Cargos</a></li>
-                                <li><a class="nav-link text-white small" href="#">Centros</a></li>
+                                <li><a class="nav-link text-white small" href="../configuracion/areas.php">Áreas</a></li>
+                                <li><a class="nav-link text-white small" href="../configuracion/cargos.php">Cargos</a></li>
+                                <li><a class="nav-link text-white small" href="../configuracion/centros.php">Centros</a></li>
                             </ul>
                         </div>
                     </li>
