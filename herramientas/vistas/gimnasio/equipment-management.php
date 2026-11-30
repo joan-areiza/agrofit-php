@@ -44,8 +44,7 @@ session_start();
                 <!-- Logo / nombre: solo en pantallas grandes -->
                 <a href="../dashboards/admin-dashboard.php"
                     class="d-none d-lg-flex align-items-center gap-2 mb-3 pb-3 text-white text-decoration-none border-bottom border-white">
-                    <i class="bi bi-box-seam fs-4 text-white"></i>
-                    <span class="fs-5 fw-semibold text-white">AGROFIT</span>
+                    <img src="../../../assets/img/agrofit-logo.png" alt="Logo de la plataforma">
                 </a>
 
                 <ul class="nav nav-pills flex-column gap-1 mb-auto" id="listaMenu">
@@ -60,8 +59,9 @@ session_start();
 
                     <!-- Opción con submenú: Gimnasio -->
                     <li class="nav-item">
-                        <a class="nav-link bg-white text-success d-flex align-items-center gap-2 active" href="#subGimnasio" role="button"
-                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subGimnasio">
+                        <a class="nav-link bg-white text-success d-flex align-items-center gap-2 active"
+                            href="#subGimnasio" role="button" data-bs-toggle="collapse" aria-expanded="false"
+                            aria-controls="subGimnasio">
                             <i class="bi bi-people"></i> Gimnasio
                             <i class="bi bi-chevron-down ms-auto"></i>
                         </a>
@@ -118,7 +118,11 @@ session_start();
                         <div class="collapse" id="subContacto" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
                                 <li><a class="nav-link text-white small"
-                                        href="../contacto/messages/admin-messages.php">Mensajes - Admin</a></li>
+                                        href="../contacto/messages/admin-messages.php">Mensajes - Admin</a>
+                                </li>
+                                <li><a class="nav-link text-white small"
+                                        href="../contacto/messages/admin-message-attention.php">Atención de Mensajes</a>
+                                </li>
                             </ul>
                         </div>
                     </li>
@@ -163,7 +167,7 @@ session_start();
                         <?= htmlspecialchars($_SESSION['loginUsuSesion']) ?>
                     </div>
                     <!-- Ajusta la ruta a tu archivo de login -->
-                    <a class="nav-link text-white d-flex align-items-center gap-2"
+                    <a class="btn btn-danger text-white d-flex align-items-center gap-2"
                         href="../../controlador/loginControl.php?opcion=salir" id="btnLogout">
                         <i class="bi bi-box-arrow-right"></i> Salir
                     </a>
@@ -173,17 +177,24 @@ session_start();
 
         <!-- ================= CONTENIDO ================= -->
         <main class="flex-grow-1 p-2 p-md-4 bg-white text-success overflow-auto h-100">
-            <div class="card shadow-sm mt-4">
+            <div class="card bg-white text-success border-success shadow-sm mt-4">
                 <div class="card-body">
                     <div class="row g-2 align-items-end">
-                        <div class="col-md-8">
-                            <label for="txtArea" class="form-label">Buscar máquina</label>
-                            <input type="text" class="form-control" id="txtArea" name="txtArea"
-                                placeholder="Escriba el código de inventario o nombre de la máquina"
-                                onkeydown="event.stopPropagation()">
+                        <div class="col-md-5">
+                            <label for="buscarMaquina" class="form-label fw-semibold text-success">Buscar
+                                máquina</label>
+                            <input type="search" class="form-control bg-white text-success border-success"
+                                id="buscarMaquina" name="buscarMaquina"
+                                placeholder="Código de inventario o nombre de la máquina..."
+                                title="Digite el código de inventario o nombre de la máquina que desea buscar">
+                        </div>
+                        <div class="col-md-3 d-grid">
+                            <button type="button" id="btnBuscarMaquina" class="btn btn-success text-white">
+                                Buscar
+                            </button>
                         </div>
                         <div class="col-md-4 d-grid">
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            <button type="button" class="btn btn-success text-white" data-bs-toggle="modal"
                                 data-bs-target="#modalMaquinas">
                                 Nueva máquina
                             </button>
@@ -191,57 +202,86 @@ session_start();
                     </div>
                 </div>
             </div>
-            <!--   inicio de modal gestion máquina -->
-            <div class="modal fade" id="modalMaquinas" tabindex="-1" aria-labelledby="modalAreaLabel" aria-hidden="true">
+
+            <!-- Inicio de modal gestion máquina -->
+            <div class="modal fade" id="modalMaquinas" tabindex="-1" aria-labelledby="modalMaquinasLabel"
+                aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="modalAreaLabel">Registrar máquina del gimnasio</h5>
+                    <div class="modal-content bg-white text-success border-success">
+                        <div class="modal-header bg-white text-success border-success">
+                            <h5 class="modal-title text-success" id="modalMaquinasLabel">Registrar máquina del gimnasio
+                            </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"
                                 aria-label="Cerrar"></button>
                         </div>
-                        <div class="modal-body">
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Fecha registro</label>
-                                <input type="date" id='fechaRegistroUsuario' name='fechaRegistroUsuario'
-                                    class="form-control" title='' style='cursor:pointer;'>
+                        <div class="modal-body bg-white text-success">
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="cod_inventario" class="form-label fw-semibold text-success">Código de
+                                        inventario</label>
+                                    <input type="text" id="cod_inventario" name="cod_inventario"
+                                        class="form-control bg-white text-success border-success"
+                                        placeholder="Ej. MQ-001" title="Digite el código de inventario de la máquina">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="nombre_maquina" class="form-label fw-semibold text-success">Nombre de la
+                                        máquina</label>
+                                    <input type="text" id="nombre_maquina" name="nombre_maquina"
+                                        class="form-control bg-white text-success border-success"
+                                        placeholder="Ej. Cinta de correr" title="Digite el nombre de la máquina">
+                                </div>
                             </div>
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Código de inventario</label>
-                                <input type="text" id='numeroIdentificacionUsuario' name='numeroIdentificacionUsuario'
-                                    class="form-control" title='' style='cursor:pointer;'>
+
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_tipo_maquina_fk" class="form-label fw-semibold text-success">Tipo de
+                                        máquina</label>
+                                    <select id="id_tipo_maquina_fk" name="id_tipo_maquina_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">Cardio</option>
+                                        <option value="2">Fuerza libre</option>
+                                        <option value="3">Máquina guiada</option>
+                                        <option value="4">Funcional</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_estado_maquina_fk" class="form-label fw-semibold text-success">Estado
+                                        de la
+                                        máquina</label>
+                                    <select id="id_estado_maquina_fk" name="id_estado_maquina_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">Disponible</option>
+                                        <option value="2">En Mantenimiento</option>
+                                        <option value="3">Fuera de Servicio</option>
+                                        <option value="4">Inactiva</option>
+                                    </select>
+                                </div>
                             </div>
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Tipo de máquina</label>
-                                <select id='idArea_FK' name='idArea_FK' class="form-control" title=''
-                                    style='cursor:pointer;'>
-                                    <option value='0'>Seleccioines:.</option>
-                                    <option value='1'>Cardio</option>
-                                    <option value='2'>Fuerza libre</option>
-                                    <option value='3'>Máquina guiada</option>
-                                    <option value='4'>Funcional</option>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Estado de la máquina</label>
-                                <select id='idArea_FK' name='idArea_FK' class="form-control" title=''
-                                    style='cursor:pointer;'>
-                                    <option value='0'>Seleccioines:.</option>
-                                    <option value='1'>En Mantenimiento</option>
-                                    <option value='2'>Fuera de Servicio</option>
-                                    <option value='3'>Inactiva</option>
-                                </select>
+
+                            <div class="mb-1">
+                                <label for="descripcion_maquina"
+                                    class="form-label fw-semibold text-success">Descripción</label>
+                                <textarea id="descripcion_maquina" name="descripcion_maquina" rows="2"
+                                    class="form-control bg-white text-success border-success"
+                                    placeholder="Descripción o notas de la máquina..."></textarea>
                             </div>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                            <button type="button" class="btn btn-success">Guardar</button>
+                        <div class="modal-footer bg-white text-success border-success">
+                            <button type="button" class="btn btn-danger text-white"
+                                data-bs-dismiss="modal">Cerrar</button>
+                            <button type="button" id="btnGuardarMaquina"
+                                class="btn btn-success text-white">Guardar</button>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <!--   cierre de modal gestion máquina -->
+            <!-- cierre de modal gestion máquina -->
         </main>
     </div>
 
@@ -303,19 +343,19 @@ session_start();
                         </div>
                     </div>
 
-                    <form id="formPerfil" class="mb-4">
-                        <div class="mb-3">
-                            <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
-                                Institucional *</label>
-                            <input type="email" id="correo" class="form-control border-success text-success">
-                        </div>
 
-                        <div class="mb-3">
-                            <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
-                            <input type="tel" id="telefono" class="form-control border-success text-success">
-                        </div>
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
+                            Institucional</label>
+                        <input type="email" id="correo" class="form-control border-success text-success">
+                    </div>
 
-                    </form>
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
+                        <input type="tel" id="telefono" class="form-control border-success text-success">
+                    </div>
+
+
                 </div>
 
                 <div class="modal-footer border-top border-success">

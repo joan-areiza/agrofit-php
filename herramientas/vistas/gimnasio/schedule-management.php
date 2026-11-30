@@ -44,8 +44,7 @@ session_start();
                 <!-- Logo / nombre: solo en pantallas grandes -->
                 <a href="../dashboards/admin-dashboard.php"
                     class="d-none d-lg-flex align-items-center gap-2 mb-3 pb-3 text-white text-decoration-none border-bottom border-white">
-                    <i class="bi bi-box-seam fs-4 text-white"></i>
-                    <span class="fs-5 fw-semibold text-white">AGROFIT</span>
+                    <img src="../../../assets/img/agrofit-logo.png" alt="Logo de la plataforma">
                 </a>
 
                 <ul class="nav nav-pills flex-column gap-1 mb-auto" id="listaMenu">
@@ -60,8 +59,9 @@ session_start();
 
                     <!-- Opción con submenú: Gimnasio -->
                     <li class="nav-item">
-                        <a class="nav-link bg-white text-success d-flex align-items-center gap-2 active" href="#subGimnasio" role="button"
-                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subGimnasio">
+                        <a class="nav-link bg-white text-success d-flex align-items-center gap-2 active"
+                            href="#subGimnasio" role="button" data-bs-toggle="collapse" aria-expanded="false"
+                            aria-controls="subGimnasio">
                             <i class="bi bi-people"></i> Gimnasio
                             <i class="bi bi-chevron-down ms-auto"></i>
                         </a>
@@ -118,7 +118,11 @@ session_start();
                         <div class="collapse" id="subContacto" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
                                 <li><a class="nav-link text-white small"
-                                        href="../contacto/messages/admin-messages.php">Mensajes - Admin</a></li>
+                                        href="../contacto/messages/admin-messages.php">Mensajes - Admin</a>
+                                </li>
+                                <li><a class="nav-link text-white small"
+                                        href="../contacto/messages/admin-message-attention.php">Atención de Mensajes</a>
+                                </li>
                             </ul>
                         </div>
                     </li>
@@ -163,7 +167,7 @@ session_start();
                         <?= htmlspecialchars($_SESSION['loginUsuSesion']) ?>
                     </div>
                     <!-- Ajusta la ruta a tu archivo de login -->
-                    <a class="nav-link text-white d-flex align-items-center gap-2"
+                    <a class="btn btn-danger text-white d-flex align-items-center gap-2"
                         href="../../controlador/loginControl.php?opcion=salir" id="btnLogout">
                         <i class="bi bi-box-arrow-right"></i> Salir
                     </a>
@@ -173,8 +177,119 @@ session_start();
 
         <!-- ================= CONTENIDO ================= -->
         <main class="flex-grow-1 p-2 p-md-4 bg-white text-success overflow-auto h-100">
-            <h1 class="h3 fw-bold text-success">Contenido de la página</h1>
-            <p class="text-success">Aquí va el contenido de cada pantalla.</p>
+            <div class="card bg-white text-success border-success shadow-sm mt-4">
+                <div class="card-body">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-5">
+                            <label for="buscarHorario" class="form-label fw-semibold text-success">Buscar
+                                horario</label>
+                            <input type="search" class="form-control bg-white text-success border-success"
+                                id="buscarHorario" name="buscarHorario"
+                                placeholder="Buscar por jornada, hora o entrenador..."
+                                title="Digite la jornada, hora o entrenador que desea buscar">
+                        </div>
+                        <div class="col-md-3 d-grid">
+                            <button type="button" id="btnBuscarHorario" class="btn btn-success text-white">
+                                Buscar
+                            </button>
+                        </div>
+                        <div class="col-md-4 d-grid">
+                            <button type="button" class="btn btn-success text-white" data-bs-toggle="modal"
+                                data-bs-target="#modalHorarios">
+                                Nuevo horario
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inicio de modal gestion horario -->
+            <div class="modal fade" id="modalHorarios" tabindex="-1" aria-labelledby="modalHorariosLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content bg-white text-success border-success">
+                        <div class="modal-header bg-white text-success border-success">
+                            <h5 class="modal-title text-success" id="modalHorariosLabel">Registrar horario</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body bg-white text-success">
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_jornada_horario_fk"
+                                        class="form-label fw-semibold text-success">Jornada</label>
+                                    <select id="id_jornada_horario_fk" name="id_jornada_horario_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">DIURNA</option>
+                                        <option value="2">TARDE</option>
+                                        <option value="3">NOCTURNA</option>
+                                        <option value="4">MIXTA</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="cupo_maximo_horario" class="form-label fw-semibold text-success">Cupo
+                                        máximo</label>
+                                    <input type="number" id="cupo_maximo_horario" name="cupo_maximo_horario"
+                                        class="form-control bg-white text-success border-success" placeholder="Ej. 25"
+                                        title="Digite el cupo máximo del horario">
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="hora_inicio_horario" class="form-label fw-semibold text-success">Hora de
+                                        inicio</label>
+                                    <input type="time" id="hora_inicio_horario" name="hora_inicio_horario"
+                                        class="form-control bg-white text-success border-success" style="cursor:text"
+                                        title="Digite la hora de inicio del horario">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="hora_fin_horario" class="form-label fw-semibold text-success">Hora de
+                                        fin</label>
+                                    <input type="time" id="hora_fin_horario" name="hora_fin_horario"
+                                        class="form-control bg-white text-success border-success" style="cursor:text"
+                                        title="Digite la hora de fin del horario">
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-1">
+                                    <label for="id_entrenador_horario_fk"
+                                        class="form-label fw-semibold text-success">Entrenador</label>
+                                    <select id="id_entrenador_horario_fk" name="id_entrenador_horario_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-1">
+                                    <label for="estado_horario"
+                                        class="form-label fw-semibold text-success">Estado</label>
+                                    <select id="estado_horario" name="estado_horario"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">Activo</option>
+                                        <option value="0">Inactivo</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer bg-white text-success border-success">
+                            <button type="button" class="btn btn-danger text-white"
+                                data-bs-dismiss="modal">Cerrar</button>
+                            <button type="button" id="btnGuardarHorario"
+                                class="btn btn-success text-white">Guardar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- cierre de modal gestion horario -->
         </main>
     </div>
 
@@ -236,19 +351,19 @@ session_start();
                         </div>
                     </div>
 
-                    <form id="formPerfil" class="mb-4">
-                        <div class="mb-3">
-                            <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
-                                Institucional *</label>
-                            <input type="email" id="correo" class="form-control border-success text-success">
-                        </div>
 
-                        <div class="mb-3">
-                            <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
-                            <input type="tel" id="telefono" class="form-control border-success text-success">
-                        </div>
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
+                            Institucional</label>
+                        <input type="email" id="correo" class="form-control border-success text-success">
+                    </div>
 
-                    </form>
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
+                        <input type="tel" id="telefono" class="form-control border-success text-success">
+                    </div>
+
+
                 </div>
 
                 <div class="modal-footer border-top border-success">

@@ -44,8 +44,7 @@ session_start();
                 <!-- Logo / nombre: solo en pantallas grandes -->
                 <a href="../../dashboards/coach-dashboard.php"
                     class="d-none d-lg-flex align-items-center gap-2 mb-3 pb-3 text-white text-decoration-none border-bottom border-white">
-                    <i class="bi bi-box-seam fs-4 text-white"></i>
-                    <span class="fs-5 fw-semibold text-white">AGROFIT</span>
+                    <img src="../../../../assets/img/agrofit-logo.png" alt="Logo de la plataforma">
                 </a>
 
                 <ul class="nav nav-pills flex-column gap-1 mb-auto" id="listaMenu">
@@ -70,6 +69,9 @@ session_start();
                                 <li><a class="nav-link text-white small" href="../../rutinas/coach-routines.php">Mis
                                         Rutinas - Entrenador</a></li>
                                 <li><a class="nav-link text-white small"
+                                        href="../../rutinas/coach-assign-routines.php">Asignación de
+                                        Rutinas</a></li>
+                                <li><a class="nav-link text-white small"
                                         href="../../rutinas/routine-management.php">Gestión de Rutinas</a></li>
                             </ul>
                         </div>
@@ -77,8 +79,8 @@ session_start();
 
                     <!-- Opción con submenú: Seguimiento -->
                     <li class="nav-item">
-                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subSeguimiento"
-                            role="button" data-bs-toggle="collapse" aria-expanded="false"
+                        <a class="nav-link active bg-white text-success d-flex align-items-center gap-2"
+                            href="#subSeguimiento" role="button" data-bs-toggle="collapse" aria-expanded="false"
                             aria-controls="subSeguimiento">
                             <i class="bi bi-people"></i> Seguimiento
                             <i class="bi bi-chevron-down ms-auto"></i>
@@ -228,18 +230,18 @@ session_start();
                         </div>
                     </div>
 
-                    <form id="formPerfil" class="mb-4">
-                        <div class="mb-3">
-                            <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
-                                Institucional *</label>
-                            <input type="email" id="correo" class="form-control border-success text-success">
-                        </div>
 
-                        <div class="mb-3">
-                            <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
-                            <input type="tel" id="telefono" class="form-control border-success text-success">
-                        </div>
-                    </form>
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
+                            Institucional</label>
+                        <input type="email" id="correo" class="form-control border-success text-success">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
+                        <input type="tel" id="telefono" class="form-control border-success text-success">
+                    </div>
+
 
                     <div class="border border-success rounded-4 p-3">
                         <div class="d-flex align-items-center gap-2 fw-bold text-success mb-1">

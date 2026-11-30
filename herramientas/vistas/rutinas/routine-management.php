@@ -44,8 +44,7 @@ session_start();
                 <!-- Logo / nombre: solo en pantallas grandes -->
                 <a href="../dashboards/coach-dashboard.php"
                     class="d-none d-lg-flex align-items-center gap-2 mb-3 pb-3 text-white text-decoration-none border-bottom border-white">
-                    <i class="bi bi-box-seam fs-4 text-white"></i>
-                    <span class="fs-5 fw-semibold text-white">AGROFIT</span>
+                    <img src="../../../assets/img/agrofit-logo.png" alt="Logo de la plataforma">
                 </a>
 
                 <ul class="nav nav-pills flex-column gap-1 mb-auto" id="listaMenu">
@@ -60,8 +59,9 @@ session_start();
 
                     <!-- Opción con submenú: Rutinas -->
                     <li class="nav-item">
-                        <a class="nav-link active bg-white text-success d-flex align-items-center gap-2" href="#subRutinas" role="button"
-                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subRutinas">
+                        <a class="nav-link active bg-white text-success d-flex align-items-center gap-2"
+                            href="#subRutinas" role="button" data-bs-toggle="collapse" aria-expanded="false"
+                            aria-controls="subRutinas">
                             <i class="bi bi-people"></i> Rutinas
                             <i class="bi bi-chevron-down ms-auto"></i>
                         </a>
@@ -69,6 +69,9 @@ session_start();
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
                                 <li><a class="nav-link text-white small" href="../rutinas/coach-routines.php">Mis
                                         Rutinas - Entrenador</a></li>
+                                <li><a class="nav-link text-white small"
+                                        href="../rutinas/coach-assign-routines.php">Asignación de
+                                        Rutinas</a></li>
                                 <li><a class="nav-link text-white small"
                                         href="../rutinas/routine-management.php">Gestión de Rutinas</a></li>
                             </ul>
@@ -154,7 +157,7 @@ session_start();
                         <?= htmlspecialchars($_SESSION['loginUsuSesion']) ?>
                     </div>
                     <!-- Ajusta la ruta a tu archivo de login -->
-                    <a class="nav-link text-white d-flex align-items-center gap-2"
+                    <a class="btn btn-danger text-white d-flex align-items-center gap-2"
                         href="../../controlador/loginControl.php?opcion=salir" id="btnLogout">
                         <i class="bi bi-box-arrow-right"></i> Salir
                     </a>
@@ -164,70 +167,145 @@ session_start();
 
         <!-- ================= CONTENIDO ================= -->
         <main class="flex-grow-1 p-2 p-md-4 bg-white text-success overflow-auto h-100">
-            <div class="card shadow-sm mt-4">
+            <div class="card bg-white text-success border-success shadow-sm mt-4">
                 <div class="card-body">
                     <div class="row g-2 align-items-end">
-                        <div class="col-md-8">
-                            <label for="txtArea" class="form-label">Rutinas</label>
-                            <!-- stopPropagation permite escribir aunque el body tenga onkeydown="return false" -->
-                            <input type="text" class="form-control" id="txtArea" name="txtArea"
-                                placeholder="Escriba el nombre del área" onkeydown="event.stopPropagation()">
+                        <div class="col-md-5">
+                            <label for="buscarRutina" class="form-label fw-semibold text-success">Buscar rutina</label>
+                            <input type="search" class="form-control bg-white text-success border-success"
+                                id="buscarRutina" name="buscarRutina" placeholder="Buscar por nombre de rutina..."
+                                title="Digite el nombre de la rutina que desea buscar">
+                        </div>
+                        <div class="col-md-3 d-grid">
+                            <button type="button" id="btnBuscarRutina" class="btn btn-success text-white">
+                                Buscar
+                            </button>
                         </div>
                         <div class="col-md-4 d-grid">
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            <button type="button" class="btn btn-success text-white" data-bs-toggle="modal"
                                 data-bs-target="#modalRutinas">
-                                Abrir modal
+                                Nueva rutina
                             </button>
                         </div>
                     </div>
                 </div>
             </div>
-            <!--   inicio de modal crear rutina -->
-            <div class="modal fade" id="modalRutinas" tabindex="-1" aria-labelledby="modalAreaLabel" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="modalAreaLabel">Rutina ingresada</h5>
+
+            <!-- Inicio de modal crear rutina y detalles -->
+            <div class="modal fade" id="modalRutinas" tabindex="-1" aria-labelledby="modalRutinasLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content bg-white text-success border-success">
+                        <div class="modal-header bg-white text-success border-success">
+                            <h5 class="modal-title text-success" id="modalRutinasLabel">Registrar rutina y detalle</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"
                                 aria-label="Cerrar"></button>
                         </div>
-                        <div class="modal-body">
+                        <div class="modal-body bg-white text-success">
                             <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Fecha registro</label>
-                                <input type="date" id='fechaRegistroUsuario' name='fechaRegistroUsuario'
-                                    class="form-control" title='' style='cursor:pointer;'>
+                                <label for="nombre_rutina" class="form-label fw-semibold text-success">Nombre de la
+                                    rutina</label>
+                                <input type="text" id="nombre_rutina" name="nombre_rutina"
+                                    class="form-control bg-white text-success border-success"
+                                    placeholder="Ej. Rutina de fuerza tren superior"
+                                    title="Digite el nombre de la rutina">
                             </div>
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Identificaciòn</label>
-                                <input type="text" id='numeroIdentificacionUsuario' name='numeroIdentificacionUsuario'
-                                    class="form-control" title='' style='cursor:pointer;'>
+
+                            <div class="row g-2">
+                                <div class="col-md-4 mb-3">
+                                    <label for="id_objetivo_rutina_fk"
+                                        class="form-label fw-semibold text-success">Objetivo</label>
+                                    <select id="id_objetivo_rutina_fk" name="id_objetivo_rutina_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">Hipertrofia</option>
+                                        <option value="2">Fuerza</option>
+                                        <option value="3">Resistencia</option>
+                                        <option value="4">Pérdida de grasa</option>
+                                        <option value="5">Rehabilitación</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <label for="id_nivel_rutina_fk"
+                                        class="form-label fw-semibold text-success">Nivel</label>
+                                    <select id="id_nivel_rutina_fk" name="id_nivel_rutina_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">Principiante</option>
+                                        <option value="2">Intermedio</option>
+                                        <option value="3">Avanzado</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <label for="id_estado_rutina_fk"
+                                        class="form-label fw-semibold text-success">Estado</label>
+                                    <select id="id_estado_rutina_fk" name="id_estado_rutina_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">ACTIVA</option>
+                                        <option value="2">INACTIVA</option>
+                                        <option value="3">BORRADOR</option>
+                                    </select>
+                                </div>
                             </div>
+
                             <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Nombres</label>
-                                <input type="text" id='nombresUsuario' name='nombresUsuario' class="form-control"
-                                    title='' style='cursor:pointer;' placeholder='Ingerse el nombre de usuario'>
-                            </div>
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Nombres</label>
-                                <select id='idArea_FK' name='idArea_FK' class="form-control" title=''
-                                    style='cursor:pointer;'>
-                                    <option value='0'>Seleccioines:.</option>
-                                    <option value='1'>Sistemas</option>
-                                    <option value='2'>Carnicos</option>
-                                    <option value='3'>Deportes</option>
-                                    <option value='4'>Lacteos</option>
-                                    <option value='5'>Especies menores</option>
+                                <label for="id_ejercicio_rutina_fk"
+                                    class="form-label fw-semibold text-success">Ejercicio</label>
+                                <select id="id_ejercicio_rutina_fk" name="id_ejercicio_rutina_fk"
+                                    class="form-select bg-white text-success border-success" style="cursor: pointer;">
+                                    <option value="">Seleccione...</option>
                                 </select>
                             </div>
+
+                            <div class="row g-2">
+                                <div class="col-md-3 mb-1">
+                                    <label for="series_rutina"
+                                        class="form-label fw-semibold text-success">Series</label>
+                                    <input type="number" id="series_rutina" name="series_rutina" 
+                                        class="form-control bg-white text-success border-success" placeholder="Ej. 4"
+                                        title="Digite el número de series">
+                                </div>
+
+                                <div class="col-md-3 mb-1">
+                                    <label for="repeticiones_rutina"
+                                        class="form-label fw-semibold text-success">Repeticiones</label>
+                                    <input type="number" id="repeticiones_rutina" name="repeticiones_rutina" 
+                                        class="form-control bg-white text-success border-success"
+                                        placeholder="Ej. 12" title="Digite el número de repeticiones">
+                                </div>
+
+                                <div class="col-md-3 mb-1">
+                                    <label for="carga_rutina" class="form-label fw-semibold text-success">Carga
+                                        (kg)</label>
+                                    <input type="number"  id="carga_rutina" name="carga_rutina"
+                                        class="form-control bg-white text-success border-success"
+                                        placeholder="Ej. 40.00" title="Digite la carga en kilogramos (opcional)">
+                                </div>
+
+                                <div class="col-md-3 mb-1">
+                                    <label for="descanso_segundos" class="form-label fw-semibold text-success">Descanso
+                                        (s)</label>
+                                    <input type="number" id="descanso_segundos" name="descanso_segundos"  class="form-control bg-white text-success border-success"
+                                        placeholder="Ej. 60" title="Digite el tiempo de descanso en segundos">
+                                </div>
+                            </div>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                            <button type="button" class="btn btn-success">Guardar</button>
+                        <div class="modal-footer bg-white text-success border-success">
+                            <button type="button" class="btn btn-danger text-white"
+                                data-bs-dismiss="modal">Cerrar</button>
+                            <button type="button" id="btnGuardarRutina"
+                                class="btn btn-success text-white">Guardar</button>
                         </div>
                     </div>
                 </div>
             </div>
-
+            <!-- cierre de modal crear rutina y detalles -->
         </main>
     </div>
 
@@ -289,18 +367,18 @@ session_start();
                         </div>
                     </div>
 
-                    <form id="formPerfil" class="mb-4">
-                        <div class="mb-3">
-                            <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
-                                Institucional *</label>
-                            <input type="email" id="correo" class="form-control border-success text-success">
-                        </div>
 
-                        <div class="mb-3">
-                            <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
-                            <input type="tel" id="telefono" class="form-control border-success text-success">
-                        </div>
-                    </form>
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
+                            Institucional</label>
+                        <input type="email" id="correo" class="form-control border-success text-success">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
+                        <input type="tel" id="telefono" class="form-control border-success text-success">
+                    </div>
+
 
                     <div class="border border-success rounded-4 p-3">
                         <div class="d-flex align-items-center gap-2 fw-bold text-success mb-1">

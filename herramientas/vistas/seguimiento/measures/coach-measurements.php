@@ -44,8 +44,7 @@ session_start();
                 <!-- Logo / nombre: solo en pantallas grandes -->
                 <a href="../../dashboards/coach-dashboard.php"
                     class="d-none d-lg-flex align-items-center gap-2 mb-3 pb-3 text-white text-decoration-none border-bottom border-white">
-                    <i class="bi bi-box-seam fs-4 text-white"></i>
-                    <span class="fs-5 fw-semibold text-white">AGROFIT</span>
+                    <img src="../../../../assets/img/agrofit-logo.png" alt="Logo de la plataforma">
                 </a>
 
                 <ul class="nav nav-pills flex-column gap-1 mb-auto" id="listaMenu">
@@ -70,6 +69,9 @@ session_start();
                                 <li><a class="nav-link text-white small" href="../../rutinas/coach-routines.php">Mis
                                         Rutinas - Entrenador</a></li>
                                 <li><a class="nav-link text-white small"
+                                        href="../../rutinas/coach-assign-routines.php">Asignación de
+                                        Rutinas</a></li>
+                                <li><a class="nav-link text-white small"
                                         href="../../rutinas/routine-management.php">Gestión de Rutinas</a></li>
                             </ul>
                         </div>
@@ -77,8 +79,8 @@ session_start();
 
                     <!-- Opción con submenú: Seguimiento -->
                     <li class="nav-item">
-                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subSeguimiento"
-                            role="button" data-bs-toggle="collapse" aria-expanded="false"
+                        <a class="nav-link active bg-white text-success d-flex align-items-center gap-2"
+                            href="#subSeguimiento" role="button" data-bs-toggle="collapse" aria-expanded="false"
                             aria-controls="subSeguimiento">
                             <i class="bi bi-people"></i> Seguimiento
                             <i class="bi bi-chevron-down ms-auto"></i>
@@ -155,7 +157,7 @@ session_start();
                         <?= htmlspecialchars($_SESSION['loginUsuSesion']) ?>
                     </div>
                     <!-- Ajusta la ruta a tu archivo de login -->
-                    <a class="nav-link text-white d-flex align-items-center gap-2"
+                    <a class="btn btn-danger text-white d-flex align-items-center gap-2"
                         href="../../../controlador/loginControl.php?opcion=salir" id="btnLogout">
                         <i class="bi bi-box-arrow-right"></i> Salir
                     </a>
@@ -165,8 +167,208 @@ session_start();
 
         <!-- ================= CONTENIDO ================= -->
         <main class="flex-grow-1 p-2 p-md-4 bg-white text-success overflow-auto h-100">
-            <h1 class="h3 fw-bold text-success">Contenido de la página</h1>
-            <p class="text-success">Aquí va el contenido de cada pantalla.</p>
+            <div class="card bg-white text-success border-success shadow-sm mt-4">
+                <div class="card-body">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-5">
+                            <label for="buscarEvaluacion" class="form-label fw-semibold text-success">Buscar evaluación
+                                física</label>
+                            <input type="search" class="form-control bg-white text-success border-success"
+                                id="buscarEvaluacion" name="buscarEvaluacion"
+                                placeholder="Buscar por usuario, entrenador o fecha..."
+                                title="Digite el nombre del usuario, entrenador o fecha de evaluación para buscar">
+                        </div>
+                        <div class="col-md-3 d-grid">
+                            <button type="button" id="btnBuscarEvaluacion" class="btn btn-success text-white">
+                                Buscar
+                            </button>
+                        </div>
+                        <div class="col-md-4 d-grid">
+                            <button type="button" class="btn btn-success text-white" data-bs-toggle="modal"
+                                data-bs-target="#modalEvaluacionesFisicas">
+                                Nueva evaluación
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inicio de modal gestion evaluacion fisica -->
+            <div class="modal fade" id="modalEvaluacionesFisicas" tabindex="-1"
+                aria-labelledby="modalEvaluacionesFisicasLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content bg-white text-success border-success">
+                        <div class="modal-header bg-white text-success border-success">
+                            <h5 class="modal-title text-success" id="modalEvaluacionesFisicasLabel">Registrar evaluación
+                                física</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body bg-white text-success">
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_usuario_evaluacion_fk" class="form-label fw-semibold text-success">Usuario</label>
+                                    <select id="id_usuario_evaluacion_fk" name="id_usuario_evaluacion_fk"
+                                        class="form-select bg-white text-success border-success" style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="fecha_evaluacion" class="form-label fw-semibold text-success">Fecha de evaluación</label>
+                                    <input type="datetime-local" id="fecha_evaluacion" name="fecha_evaluacion"
+                                        class="form-control bg-white text-success border-success" style="cursor:text;"
+                                        title="Seleccione la fecha y hora de la evaluación">
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-md-3 mb-3">
+                                    <label for="peso_evaluacion" class="form-label fw-semibold text-success">Peso
+                                        (kg)</label>
+                                    <input type="number" id="peso_evaluacion" name="peso_evaluacion"
+                                        class="form-control bg-white text-success border-success"
+                                        placeholder="Ej. 70.50" title="Digite el peso del usuario en kilogramos">
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label for="altura_evaluacion" class="form-label fw-semibold text-success">Altura
+                                        (m)</label>
+                                    <input type="number" id="altura_evaluacion" name="altura_evaluacion"
+                                        class="form-control bg-white text-success border-success" placeholder="Ej. 1.75"
+                                        title="Digite la altura del usuario en metros">
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label for="imc_evaluacion" class="form-label fw-semibold text-success">IMC</label>
+                                    <input type="number" id="imc_evaluacion" name="imc_evaluacion"
+                                        class="form-control bg-white text-success border-success"
+                                        placeholder="Ej. 23.02" title="Digite el índice de masa corporal del usuario">
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label for="id_complexion_fisica_evaluacion_fk"
+                                        class="form-label fw-semibold text-success">Complexión física</label>
+                                    <select id="id_complexion_fisica_evaluacion_fk"
+                                        name="id_complexion_fisica_evaluacion_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">Ectomorfo</option>
+                                        <option value="2">Mesomorfo</option>
+                                        <option value="3">Endomorfo</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="grasa_corporal_evaluacion"
+                                        class="form-label fw-semibold text-success">Grasa
+                                        corporal (%)</label>
+                                    <input type="number" id="grasa_corporal_evaluacion" name="grasa_corporal_evaluacion"
+                                        class="form-control bg-white text-success border-success"
+                                        placeholder="Ej. 18.50"
+                                        title="Digite el porcentaje de grasa corporal del usuario">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="grasa_muscular_evaluacion"
+                                        class="form-label fw-semibold text-success">Masa / grasa
+                                        muscular (%)</label>
+                                    <input type="number" id="grasa_muscular_evaluacion" name="grasa_muscular_evaluacion"
+                                        class="form-control bg-white text-success border-success"
+                                        placeholder="Ej. 38.20"
+                                        title="Digite el porcentaje de masa muscular del usuario">
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-md-3 mb-3">
+                                    <label for="presion_sistolica" class="form-label fw-semibold text-success">Presión
+                                        sistólica</label>
+                                    <input type="number" id="presion_sistolica" name="presion_sistolica"
+                                        class="form-control bg-white text-success border-success" placeholder="Ej. 120"
+                                        title="Digite la presión sistólica del usuario">
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label for="presion_diastolica" class="form-label fw-semibold text-success">Presión
+                                        diastólica</label>
+                                    <input type="number" id="presion_diastolica" name="presion_diastolica"
+                                        class="form-control bg-white text-success border-success" placeholder="Ej. 80"
+                                        title="Digite la presión diastólica del usuario">
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label for="medida_cintura" class="form-label fw-semibold text-success">Cintura
+                                        (cm)</label>
+                                    <input type="number" id="medida_cintura" name="medida_cintura"
+                                        class="form-control bg-white text-success border-success"
+                                        placeholder="Ej. 82.00" title="Digite la medida de la cintura del usuario">
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label for="medida_cadera" class="form-label fw-semibold text-success">Cadera
+                                        (cm)</label>
+                                    <input type="number" id="medida_cadera" name="medida_cadera"
+                                        class="form-control bg-white text-success border-success"
+                                        placeholder="Ej. 96.00" title="Digite la medida de la cadera del usuario">
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_nivel_actividad_fisica_evaluacion_fk"
+                                        class="form-label fw-semibold text-success">Nivel de actividad física</label>
+                                    <select id="id_nivel_actividad_fisica_evaluacion_fk"
+                                        name="id_nivel_actividad_fisica_evaluacion_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">Sedentario</option>
+                                        <option value="2">Ligero</option>
+                                        <option value="3">Moderado</option>
+                                        <option value="4">Intenso</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_antecedente_medico_evaluacion_fk"
+                                        class="form-label fw-semibold text-success">Antecedente médico</label>
+                                    <select id="id_antecedente_medico_evaluacion_fk"
+                                        name="id_antecedente_medico_evaluacion_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">Ninguno</option>
+                                        <option value="2">Hipertensión</option>
+                                        <option value="3">Diabetes tipo 2</option>
+                                        <option value="4">Asma</option>
+                                        <option value="5">Lesión articular previa</option>
+                                        <option value="6">Problemas cardíacos</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-1">
+                                <label for="observacion_evaluacion"
+                                    class="form-label fw-semibold text-success">Observación</label>
+                                <textarea id="observacion_evaluacion" name="observacion_evaluacion" rows="2"
+                                    class="form-control bg-white text-success border-success"
+                                    placeholder="Observaciones de la evaluación física..."></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer bg-white text-success border-success">
+                            <button type="button" class="btn btn-danger text-white"
+                                data-bs-dismiss="modal">Cerrar</button>
+                            <button type="button" id="btnGuardarEvaluacion"
+                                class="btn btn-success text-white">Guardar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- cierre de modal gestion evaluacion fisica -->
         </main>
     </div>
 
@@ -228,18 +430,18 @@ session_start();
                         </div>
                     </div>
 
-                    <form id="formPerfil" class="mb-4">
-                        <div class="mb-3">
-                            <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
-                                Institucional *</label>
-                            <input type="email" id="correo" class="form-control border-success text-success">
-                        </div>
 
-                        <div class="mb-3">
-                            <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
-                            <input type="tel" id="telefono" class="form-control border-success text-success">
-                        </div>
-                    </form>
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
+                            Institucional</label>
+                        <input type="email" id="correo" class="form-control border-success text-success">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
+                        <input type="tel" id="telefono" class="form-control border-success text-success">
+                    </div>
+
 
                     <div class="border border-success rounded-4 p-3">
                         <div class="d-flex align-items-center gap-2 fw-bold text-success mb-1">

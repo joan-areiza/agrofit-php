@@ -44,8 +44,7 @@ session_start();
                 <!-- Logo / nombre: solo en pantallas grandes -->
                 <a href="../dashboards/admin-dashboard.php"
                     class="d-none d-lg-flex align-items-center gap-2 mb-3 pb-3 text-white text-decoration-none border-bottom border-white">
-                    <i class="bi bi-box-seam fs-4 text-white"></i>
-                    <span class="fs-5 fw-semibold text-white">AGROFIT</span>
+                    <img src="../../../assets/img/agrofit-logo.png" alt="Logo de la plataforma">
                 </a>
 
                 <ul class="nav nav-pills flex-column gap-1 mb-auto" id="listaMenu">
@@ -77,8 +76,9 @@ session_start();
 
                     <!-- Opción con submenú: Programas -->
                     <li class="nav-item">
-                        <a class="nav-link active text-success bg-white d-flex align-items-center gap-2" href="#subProgramas"
-                            role="button" data-bs-toggle="collapse" aria-expanded="false" aria-controls="subProgramas">
+                        <a class="nav-link active text-success bg-white d-flex align-items-center gap-2"
+                            href="#subProgramas" role="button" data-bs-toggle="collapse" aria-expanded="false"
+                            aria-controls="subProgramas">
                             <i class="bi bi-people"></i> Programas
                             <i class="bi bi-chevron-down ms-auto"></i>
                         </a>
@@ -118,7 +118,11 @@ session_start();
                         <div class="collapse" id="subContacto" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
                                 <li><a class="nav-link text-white small"
-                                        href="../contacto/messages/admin-messages.php">Mensajes - Admin</a></li>
+                                        href="../contacto/messages/admin-messages.php">Mensajes - Admin</a>
+                                </li>
+                                <li><a class="nav-link text-white small"
+                                        href="../contacto/messages/admin-message-attention.php">Atención de Mensajes</a>
+                                </li>
                             </ul>
                         </div>
                     </li>
@@ -163,7 +167,7 @@ session_start();
                         <?= htmlspecialchars($_SESSION['loginUsuSesion']) ?>
                     </div>
                     <!-- Ajusta la ruta a tu archivo de login -->
-                    <a class="nav-link text-white d-flex align-items-center gap-2"
+                    <a class="btn btn-danger text-white d-flex align-items-center gap-2"
                         href="../../controlador/loginControl.php?opcion=salir" id="btnLogout">
                         <i class="bi bi-box-arrow-right"></i> Salir
                     </a>
@@ -173,67 +177,137 @@ session_start();
 
         <!-- ================= CONTENIDO ================= -->
         <main class="flex-grow-1 p-2 p-md-4 bg-white text-success overflow-auto h-100">
-            <div class="card shadow-sm mt-4">
+            <div class="card bg-white text-success border-success shadow-sm mt-4">
                 <div class="card-body">
                     <div class="row g-2 align-items-end">
-                        <div class="col-md-8">
-                            <label for="txtArea" class="form-label">Nombre del programa</label>
-                            <input type="text" class="form-control" id="txtArea" name="txtArea"
-                                placeholder="Escriba el nombre del programa" onkeydown="event.stopPropagation()">
+                        <div class="col-md-5">
+                            <label for="buscarPrograma" class="form-label fw-semibold text-success">Buscar
+                                programa</label>
+                            <input type="search" class="form-control bg-white text-success border-success"
+                                id="buscarPrograma" name="buscarPrograma"
+                                placeholder="Buscar por nombre del programa..."
+                                title="Digite el nombre del programa que desea buscar">
+                        </div>
+                        <div class="col-md-3 d-grid">
+                            <button type="button" id="btnBuscarPrograma" class="btn btn-success text-white">
+                                Buscar
+                            </button>
                         </div>
                         <div class="col-md-4 d-grid">
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            <button type="button" class="btn btn-success text-white" data-bs-toggle="modal"
                                 data-bs-target="#modalProgramas">
-                                Abrir modal
+                                Nuevo programa
                             </button>
                         </div>
                     </div>
                 </div>
             </div>
-            <!--   inicio de modal gestion programa -->
-            <div class="modal fade" id="modalProgramas" tabindex="-1" aria-labelledby="modalAreaLabel" aria-hidden="true">
+
+            <!-- Inicio de modal gestion programa -->
+            <div class="modal fade" id="modalProgramas" tabindex="-1" aria-labelledby="modalProgramasLabel"
+                aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="modalAreaLabel">Programas</h5>
+                    <div class="modal-content bg-white text-success border-success">
+                        <div class="modal-header bg-white text-success border-success">
+                            <h5 class="modal-title text-success" id="modalProgramasLabel">Registrar programa</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"
                                 aria-label="Cerrar"></button>
                         </div>
-                        <div class="modal-body">
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Fecha registro</label>
-                                <input type="date" id='fechaRegistroUsuario' name='fechaRegistroUsuario'
-                                    class="form-control" title='' style='cursor:pointer;'>
+                        <div class="modal-body bg-white text-success">
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="cod_programa" class="form-label fw-semibold text-success">Código del
+                                        programa</label>
+                                    <input type="text" id="cod_programa" name="cod_programa"
+                                        class="form-control bg-white text-success border-success"
+                                        placeholder="Ej. 228118" title="Digite el código del programa">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="duracion_programa" class="form-label fw-semibold text-success">Duración
+                                        (horas)</label>
+                                    <input type="number" id="duracion_programa" name="duracion_programa"
+                                        class="form-control bg-white text-success border-success" placeholder="Ej. 2640"
+                                        title="Digite la duración del programa en horas">
+                                </div>
                             </div>
+
                             <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Código del programa</label>
-                                <input type="text" id='numeroIdentificacionUsuario' name='numeroIdentificacionUsuario'
-                                    class="form-control" title='' style='cursor:pointer;'>
+                                <label for="nombre_programa" class="form-label fw-semibold text-success">Nombre del
+                                    programa</label>
+                                <input type="text" id="nombre_programa" name="nombre_programa"
+                                    class="form-control bg-white text-success border-success"
+                                    placeholder="Digite el nombre del programa" title="Digite el nombre del programa">
                             </div>
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Nombre del programa</label>
-                                <input type="text" id='nombresUsuario' name='nombresUsuario' class="form-control"
-                                    title='' style='cursor:pointer;' placeholder='Ingerse el nombre de usuario'>
+
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_nivel_formacion_programa_fk"
+                                        class="form-label fw-semibold text-success">Nivel de
+                                        formación</label>
+                                    <select id="id_nivel_formacion_programa_fk" name="id_nivel_formacion_programa_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">OPERARIO</option>
+                                        <option value="2">TÉCNICO</option>
+                                        <option value="3">TECNÓLOGO</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_requisito_programa_fk"
+                                        class="form-label fw-semibold text-success">Requisito</label>
+                                    <select id="id_requisito_programa_fk" name="id_requisito_programa_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">Básica primaria</option>
+                                        <option value="2">Básica secundaria</option>
+                                        <option value="3">Media académica</option>
+                                        <option value="4">Media técnica</option>
+                                    </select>
+                                </div>
                             </div>
-                            <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Nivel de formación</label>
-                                <select id='idArea_FK' name='idArea_FK' class="form-control" title=''
-                                    style='cursor:pointer;'>
-                                    <option value='0'>Seleccioines:.</option>
-                                    <option value='1'>OPERARIO</option>
-                                    <option value='2'>TÉCNICO</option>
-                                    <option value='3'>TECNÓLOGO</option>
-                                </select>
+
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-1">
+                                    <label for="id_centro_formacion_programa_fk"
+                                        class="form-label fw-semibold text-success">Centro de
+                                        formación</label>
+                                    <select id="id_centro_formacion_programa_fk" name="id_centro_formacion_programa_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">Centro Agropecuario</option>
+                                        <option value="2">Centro de Teleinformática y Producción Industrial</option>
+                                        <option value="3">Centro de Comercio y Servicios</option>
+                                        <option value="4">Centro de Biotecnología Industrial</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-1">
+                                    <label for="estado_programa"
+                                        class="form-label fw-semibold text-success">Estado</label>
+                                    <select id="estado_programa" name="estado_programa"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">Activo</option>
+                                        <option value="0">Inactivo</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                            <button type="button" class="btn btn-success">Guardar</button>
+                        <div class="modal-footer bg-white text-success border-success">
+                            <button type="button" class="btn btn-danger text-white"
+                                data-bs-dismiss="modal">Cerrar</button>
+                            <button type="button" id="btnGuardarPrograma"
+                                class="btn btn-success text-white">Guardar</button>
                         </div>
                     </div>
                 </div>
             </div>
-
         </main>
     </div>
 
@@ -295,19 +369,19 @@ session_start();
                         </div>
                     </div>
 
-                    <form id="formPerfil" class="mb-4">
-                        <div class="mb-3">
-                            <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
-                                Institucional *</label>
-                            <input type="email" id="correo" class="form-control border-success text-success">
-                        </div>
 
-                        <div class="mb-3">
-                            <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
-                            <input type="tel" id="telefono" class="form-control border-success text-success">
-                        </div>
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
+                            Institucional</label>
+                        <input type="email" id="correo" class="form-control border-success text-success">
+                    </div>
 
-                    </form>
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
+                        <input type="tel" id="telefono" class="form-control border-success text-success">
+                    </div>
+
+
                 </div>
 
                 <div class="modal-footer border-top border-success">

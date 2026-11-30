@@ -44,8 +44,7 @@ session_start();
                 <!-- Logo / nombre: solo en pantallas grandes -->
                 <a href="../dashboards/admin-dashboard.php"
                     class="d-none d-lg-flex align-items-center gap-2 mb-3 pb-3 text-white text-decoration-none border-bottom border-white">
-                    <i class="bi bi-box-seam fs-4 text-white"></i>
-                    <span class="fs-5 fw-semibold text-white">AGROFIT</span>
+                    <img src="../../../assets/img/agrofit-logo.png" alt="Logo de la plataforma">
                 </a>
 
                 <ul class="nav nav-pills flex-column gap-1 mb-auto" id="listaMenu">
@@ -93,8 +92,9 @@ session_start();
 
                     <!-- Opción con submenú: Usuarios -->
                     <li class="nav-item">
-                        <a class="nav-link active bg-white text-success d-flex align-items-center gap-2" href="#subUsuarios" role="button"
-                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subUsuarios">
+                        <a class="nav-link active bg-white text-success d-flex align-items-center gap-2"
+                            href="#subUsuarios" role="button" data-bs-toggle="collapse" aria-expanded="false"
+                            aria-controls="subUsuarios">
                             <i class="bi bi-people"></i> Usuarios
                             <i class="bi bi-chevron-down ms-auto"></i>
                         </a>
@@ -118,7 +118,11 @@ session_start();
                         <div class="collapse" id="subContacto" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
                                 <li><a class="nav-link text-white small"
-                                        href="../contacto/messages/admin-messages.php">Mensajes - Admin</a></li>
+                                        href="../contacto/messages/admin-messages.php">Mensajes - Admin</a>
+                                </li>
+                                <li><a class="nav-link text-white small"
+                                        href="../contacto/messages/admin-message-attention.php">Atención de Mensajes</a>
+                                </li>
                             </ul>
                         </div>
                     </li>
@@ -163,7 +167,7 @@ session_start();
                         <?= htmlspecialchars($_SESSION['loginUsuSesion']) ?>
                     </div>
                     <!-- Ajusta la ruta a tu archivo de login -->
-                    <a class="nav-link text-white d-flex align-items-center gap-2"
+                    <a class="btn btn-danger text-white d-flex align-items-center gap-2"
                         href="../../controlador/loginControl.php?opcion=salir" id="btnLogout">
                         <i class="bi bi-box-arrow-right"></i> Salir
                     </a>
@@ -173,8 +177,58 @@ session_start();
 
         <!-- ================= CONTENIDO ================= -->
         <main class="flex-grow-1 p-2 p-md-4 bg-white text-success overflow-auto h-100">
-            <h1 class="h3 fw-bold text-success">Contenido de la página</h1>
-            <p class="text-success">Aquí va el contenido de cada pantalla.</p>
+            <div class="card bg-white text-success border-success shadow-sm mt-4">
+                <div class="card-body">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-5">
+                            <label for="buscarRol" class="form-label fw-semibold text-success">Buscar rol</label>
+                            <input type="search" class="form-control bg-white text-success border-success"
+                                id="buscarRol" name="buscarRol" placeholder="Buscar por nombre del rol..."
+                                title="Digite el nombre del rol que desea buscar">
+                        </div>
+                        <div class="col-md-3 d-grid">
+                            <button type="button" id="btnBuscarRol" class="btn btn-success text-white">
+                                Buscar
+                            </button>
+                        </div>
+                        <div class="col-md-4 d-grid">
+                            <button type="button" class="btn btn-success text-white" data-bs-toggle="modal"
+                                data-bs-target="#modalRoles">
+                                Nuevo rol
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inicio de modal gestion rol -->
+            <div class="modal fade" id="modalRoles" tabindex="-1" aria-labelledby="modalRolesLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content bg-white text-success border-success">
+                        <div class="modal-header bg-white text-success border-success">
+                            <h5 class="modal-title text-success" id="modalRolesLabel">Registrar rol</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body bg-white text-success">
+                            <div class="mb-1">
+                                <label for="nombre_rol" class="form-label fw-semibold text-success">Nombre del
+                                    rol</label>
+                                <input type="text" id="nombre_rol" name="nombre_rol"
+                                    class="form-control bg-white text-success border-success"
+                                    placeholder="Ej. ADMINISTRADOR, FUNCIONARIO, ENTRENADOR o APRENDIZ"
+                                    title="Digite el nombre del rol que desea registrar">
+                            </div>
+                        </div>
+                        <div class="modal-footer bg-white text-success border-success">
+                            <button type="button" class="btn btn-danger text-white"
+                                data-bs-dismiss="modal">Cerrar</button>
+                            <button type="button" id="btnGuardarRol" class="btn btn-success text-white">Guardar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- cierre de modal gestion rol -->
         </main>
     </div>
 
@@ -236,19 +290,19 @@ session_start();
                         </div>
                     </div>
 
-                    <form id="formPerfil" class="mb-4">
-                        <div class="mb-3">
-                            <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
-                                Institucional *</label>
-                            <input type="email" id="correo" class="form-control border-success text-success">
-                        </div>
 
-                        <div class="mb-3">
-                            <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
-                            <input type="tel" id="telefono" class="form-control border-success text-success">
-                        </div>
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
+                            Institucional</label>
+                        <input type="email" id="correo" class="form-control border-success text-success">
+                    </div>
 
-                    </form>
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label fw-semibold text-success">Teléfono</label>
+                        <input type="tel" id="telefono" class="form-control border-success text-success">
+                    </div>
+
+
                 </div>
 
                 <div class="modal-footer border-top border-success">
