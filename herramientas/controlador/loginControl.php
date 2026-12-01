@@ -70,31 +70,15 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         break;
                     }
                     $estado = '0';
-                    $query = "SELECT
-                                usu.id_usuario_pk,
-                                usu.correo_usuario,
-
-                                CONCAT(
-                                    SUBSTRING_INDEX(TRIM(usu.nombres_usuario), ' ', 1),
-                                    ' ',
-                                    SUBSTRING_INDEX(TRIM(usu.apellidos_usuario), ' ', 1)
-                                ) AS usuLogueado,
-
-                                CONCAT(
-                                    usu.cod_tipo_documento_usuario_fk,
-                                    ' ',
-                                    usu.numero_documento_usuario
-                                ) AS documentoUsu,
-
-                                usu.clave_usuario,
-                                rl.nombre_rol,
-                                rl.id_rol_pk
-
+                    $query = "SELECT usu.id_usuario_pk, usu.correo_usuario, 
+                            CONCAT( SUBSTRING_INDEX(TRIM(usu.nombres_usuario), ' ', 1),
+                            ' ', SUBSTRING_INDEX(TRIM(usu.apellidos_usuario), ' ', 1)) AS usuLogueado,
+                            CONCAT(usu.cod_tipo_documento_usuario_fk, ' ',usu.numero_documento_usuario) AS documentoUsu,usu.clave_usuario, rl.nombre_rol, rl.id_rol_pk, 
+                            cf.cod_centro 
                             FROM usuarios usu
-
-                            INNER JOIN roles rl
-                                ON rl.id_rol_pk = usu.id_rol_usuario_fk
-
+                            INNER JOIN roles rl  ON rl.id_rol_pk = usu.id_rol_usuario_fk
+                            INNER JOIN areas ars ON usu.id_area_usuario_fk = ars.idArea
+                            INNER JOIN centros_formacion cf ON ars.codCentro_FK = cf.cod_centro
                             WHERE usu.numero_documento_usuario = ?
                             AND usu.cod_tipo_documento_usuario_fk = ?
                             AND usu.clave_usuario = ?;";
@@ -111,11 +95,12 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         $_SESSION['idrolSesion'] = $datos_fila['id_rol_pk'];
                         $_SESSION['nombreRolSesion'] = $datos_fila['nombre_rol'];
                         $_SESSION['loginUsuSesion'] = $datos_fila['usuLogueado'];
+                        $_SESSION['cod_centroSesion'] = $datos_fila['cod_centro'];
                         $estado = '1';
                     }
                     echo $estado;
                     $resultQuery->close();
-                    break;
+                break;
                 case 'activarUsuario':
                     echo "<br>Dentro de nueva clave.";
                     break;

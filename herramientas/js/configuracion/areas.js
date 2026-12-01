@@ -21,13 +21,13 @@ $(document).ready(function () {
                     var estado = String(response).trim();
                     if (estado === "0") {
                         Swal.fire({
-                            title: "Informe..",
-                            text: "El area no existe."
-                        });
+                            title: "Mensaje del Sistema",
+                            text: "Reistro realizado con exito.."
+                            });
                     }
                     if (estado === "1") {
                         Swal.fire({
-                            title: "Informe de Credenciales",
+                            title: "Mensaje del Sistema",
                             text: "El area ya existe."
                         });
                     }

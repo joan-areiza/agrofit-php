@@ -68,6 +68,7 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         break;
                     }
                     $estado = '0';
+                    $codCentro = $_SESSION['cod_centroSesion'];
                     $query = "SELECT nombreArea 
                                 FROM areas
                                 WHERE nombreArea = ?";
@@ -75,19 +76,17 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                     $resultQuery->bind_param("s", $txtArea);
                     $resultQuery->execute();
                     $vector = $resultQuery->get_result();
-                    while ($datos_fila = $vector->fetch_assoc()) {
-                        $estado = '1';
-                    }
+                    while ($datos_fila = $vector->fetch_assoc()) {    $estado = '1';     }
                     if ($estado == '0') {
-                        $query = "INSERT INTO areas (nombreArea) VALUES (?)";
+                        $query = "INSERT INTO areas (nombreArea, codCentro_FK) VALUES (?, ?)";
                         $resultQuery = $conexion->prepare($query);
-                        $resultQuery->bind_param("s", $txtArea);
+                        $resultQuery->bind_param("ss", $txtArea, $codCentro);
                         $resultQuery->execute();
                         $vector = $resultQuery->get_result();
                     }
                     echo $estado;
                     $resultQuery->close();
-                    break;
+                break;
                 default:
                     echo "<br>Error de selección";
                     break;
