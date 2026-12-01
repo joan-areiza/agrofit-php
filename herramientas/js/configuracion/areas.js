@@ -1,5 +1,5 @@
 $(document).ready(function () {
-    
+
     $("#btnGuardarArea").click(function () {
         if ($("#txtArea").val() == "") {
             Swal.fire({
@@ -10,7 +10,8 @@ $(document).ready(function () {
         } else {
             /*alert("Todo listo para enviar el formulario.")*/
             $.ajax({
-                url: "../../controlador/areasControl.php", 
+                /* Ajustar la ruta según la organización de carpetas del proyecto*/
+                url: "../../controlador/configuracion/areasControl.php",
                 type: "POST",
                 data: {
                     opcion: "cargarAreas",
@@ -28,7 +29,7 @@ $(document).ready(function () {
                         Swal.fire({
                             title: "Informe de Credenciales",
                             text: "El area ya existe."
-                        });                        
+                        });
                     }
                 },
                 error: function (xhr) {

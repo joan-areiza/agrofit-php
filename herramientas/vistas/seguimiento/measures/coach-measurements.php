@@ -132,7 +132,7 @@ session_start();
                         </div>
                     </li>
 
-                    <!-- Opción con submenú: Configuración -->
+
                     <li class="nav-item">
                         <a class="nav-link text-white d-flex align-items-center gap-2" href="#subConfig" role="button"
                             data-bs-toggle="collapse" aria-expanded="false" aria-controls="subConfig">
@@ -141,9 +141,12 @@ session_start();
                         </a>
                         <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="../../configuracion/areas.php">Áreas</a></li>
-                                <li><a class="nav-link text-white small" href="../../configuracion/cargos.php">Cargos</a></li>
-                                <li><a class="nav-link text-white small" href="../../configuracion/centros.php">Centros</a></li>
+                                <li><a class="nav-link text-white small" href="../../configuracion/areas.php">Áreas</a>
+                                </li>
+                                <li><a class="nav-link text-white small"
+                                        href="../../configuracion/cargos.php">Cargos</a></li>
+                                <li><a class="nav-link text-white small"
+                                        href="../../configuracion/centros.php">Centros</a></li>
                             </ul>
                         </div>
                     </li>
@@ -207,15 +210,18 @@ session_start();
                         <div class="modal-body bg-white text-success">
                             <div class="row g-2">
                                 <div class="col-md-6 mb-3">
-                                    <label for="id_usuario_evaluacion_fk" class="form-label fw-semibold text-success">Usuario</label>
+                                    <label for="id_usuario_evaluacion_fk"
+                                        class="form-label fw-semibold text-success">Usuario</label>
                                     <select id="id_usuario_evaluacion_fk" name="id_usuario_evaluacion_fk"
-                                        class="form-select bg-white text-success border-success" style="cursor: pointer;">
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
                                         <option value="">Seleccione...</option>
                                     </select>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
-                                    <label for="fecha_evaluacion" class="form-label fw-semibold text-success">Fecha de evaluación</label>
+                                    <label for="fecha_evaluacion" class="form-label fw-semibold text-success">Fecha de
+                                        evaluación</label>
                                     <input type="datetime-local" id="fecha_evaluacion" name="fecha_evaluacion"
                                         class="form-control bg-white text-success border-success" style="cursor:text;"
                                         title="Seleccione la fecha y hora de la evaluación">

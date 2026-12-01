@@ -44,7 +44,8 @@ def init_db():
 	CREATE TABLE IF NOT EXISTS `roles` (
 		`id_rol_pk` int(11) NOT NULL AUTO_INCREMENT,
 		`nombre_rol` varchar(100) NOT NULL,
-		PRIMARY KEY (`id_rol_pk`)
+		PRIMARY KEY (`id_rol_pk`),
+		UNIQUE KEY `uk_nombre_rol` (`nombre_rol`)
 	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
 	CREATE TABLE IF NOT EXISTS `hospitales` (
@@ -202,20 +203,42 @@ def init_db():
 		CONSTRAINT `cod_departamento_municipio_fk` FOREIGN KEY (`cod_departamento_municipio_fk`) REFERENCES `departamentos` (`cod_departamento_pk`) ON UPDATE CASCADE
 	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
+	CREATE TABLE IF NOT EXISTS `regionales` (
+		`idRegional` int(11) NOT NULL AUTO_INCREMENT,
+		`nombreRegional` varchar(150) NOT NULL,
+		`direccionRegional` varchar(300) NOT NULL,
+		`telefonoRegional` varchar(20) DEFAULT NULL,
+		`correoRegional` varchar(500) DEFAULT NULL,
+		PRIMARY KEY (`idRegional`),
+		KEY `nombreRegional` (`nombreRegional`)
+	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
 	CREATE TABLE IF NOT EXISTS `centros_formacion` (
 		`id_centro_pk` int(11) NOT NULL AUTO_INCREMENT,
 		`cod_centro` char(6) NOT NULL,
 		`nombre_centro` varchar(100) NOT NULL,
-		`direccion_centro` varchar(150) NOT NULL,
+		`direccion_centro` varchar(150) DEFAULT NULL,
+		`telefono_centro` varchar(15) DEFAULT NULL,
 		`dias_permitidos` int(2) NOT NULL,
 		`cod_municipio_centro_fk` char(6) NOT NULL,
+		`id_regional_fk` int(11) NOT NULL,
 		PRIMARY KEY (`id_centro_pk`),
-        UNIQUE KEY `cod_centro` (`cod_centro`),
+		UNIQUE KEY `cod_centro` (`cod_centro`),
 		KEY `cod_municipio_centro_fk` (`cod_municipio_centro_fk`),
-		CONSTRAINT `cod_municipio_centro_fk` FOREIGN KEY (`cod_municipio_centro_fk`) REFERENCES `municipios` (`cod_municipio_pk`) ON UPDATE CASCADE
+		KEY `id_regional_fk` (`id_regional_fk`),
+		CONSTRAINT `cod_municipio_centro_fk` FOREIGN KEY (`cod_municipio_centro_fk`) REFERENCES `municipios` (`cod_municipio_pk`) ON UPDATE CASCADE,
+		CONSTRAINT `id_regional_fk` FOREIGN KEY (`id_regional_fk`) REFERENCES `regionales` (`idRegional`) ON UPDATE CASCADE
 	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
+	CREATE TABLE IF NOT EXISTS `areas` (
+		`idArea` int(11) NOT NULL AUTO_INCREMENT,
+		`nombreArea` varchar(150) NOT NULL,
+		`codCentro_FK` char(6) DEFAULT NULL,
+		PRIMARY KEY (`idArea`),
+		UNIQUE KEY `uk_nombre_area` (`nombreArea`),
+		KEY `codCentro_FK` (`codCentro_FK`),
+		CONSTRAINT `fk_area_centros_formacion` FOREIGN KEY (`codCentro_FK`) REFERENCES `centros_formacion` (`cod_centro`) ON UPDATE CASCADE ON DELETE NO ACTION
+	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
 	CREATE TABLE IF NOT EXISTS `sedes` (
 		`id_sede_pk` int(11) NOT NULL AUTO_INCREMENT,
@@ -227,7 +250,6 @@ def init_db():
 		CONSTRAINT `id_centro_sede_fk` FOREIGN KEY (`id_centro_sede_fk`) REFERENCES `centros_formacion` (`id_centro_pk`) ON UPDATE CASCADE
 	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
-
 	CREATE TABLE IF NOT EXISTS `dependencias_funcionario` (
 		`id_dependencia_funcionario_pk` int(11) NOT NULL AUTO_INCREMENT,
 		`nombre_dependencia_funcionario` varchar(100) NOT NULL,
@@ -237,7 +259,28 @@ def init_db():
 		CONSTRAINT `id_centro_dependencia_fk` FOREIGN KEY (`id_centro_dependencia_fk`) REFERENCES `centros_formacion` (`id_centro_pk`) ON DELETE NO ACTION ON UPDATE CASCADE
 	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
+	CREATE TABLE IF NOT EXISTS `cargos` (
+		`idCargo` int(11) NOT NULL AUTO_INCREMENT,
+		`nombreCargo` varchar(200) NOT NULL,
+		PRIMARY KEY (`idCargo`),
+		KEY `nombreCargo` (`nombreCargo`)
+	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
+	CREATE TABLE IF NOT EXISTS `centro_cargos` (
+		`id_centro_cargo_pk` int(11) NOT NULL AUTO_INCREMENT,
+		`id_centro_fk` int(11) NOT NULL,
+		`id_cargo_fk` int(11) NOT NULL,
+		PRIMARY KEY (`id_centro_cargo_pk`),
+		UNIQUE KEY `uq_centro_cargo` (`id_centro_fk`, `id_cargo_fk`),
+		KEY `idx_centro_cargo_cargo` (`id_cargo_fk`),
+		CONSTRAINT `fk_centro_cargos_centro`
+			FOREIGN KEY (`id_centro_fk`) REFERENCES `centros_formacion` (`id_centro_pk`)
+			ON UPDATE CASCADE ON DELETE RESTRICT,
+		CONSTRAINT `fk_centro_cargos_cargo`
+			FOREIGN KEY (`id_cargo_fk`) REFERENCES `cargos` (`idCargo`)
+			ON UPDATE CASCADE ON DELETE RESTRICT
+	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
+    
 	CREATE TABLE IF NOT EXISTS `usuarios` (
 		`id_usuario_pk` int(11) NOT NULL AUTO_INCREMENT,
 		`numero_documento_usuario` varchar(11) NOT NULL,
@@ -258,7 +301,10 @@ def init_db():
 		`foto_usuario` blob DEFAULT NULL,
 		`fecha_registro_usuario` datetime NOT NULL,
 		`estado_usuario` tinyint(1) NOT NULL,
+		`discapacidad_usuario` varchar(150) DEFAULT NULL,
 		`id_rol_usuario_fk` int(11) NOT NULL,
+		`id_cargo_usuario_fk` int(11) NOT NULL,
+		`id_area_usuario_fk` int(11) NOT NULL,
 		`cod_hospital_usuario_fk` char(6) NOT NULL,
 		`cod_eps_usuario_fk` char(6) NOT NULL,
 		PRIMARY KEY (`id_usuario_pk`, `numero_documento_usuario`),
@@ -270,6 +316,8 @@ def init_db():
 		KEY `cod_departamento_usuario_fk` (`cod_departamento_usuario_fk`),
 		KEY `cod_municipio_usuario_fk` (`cod_municipio_usuario_fk`),
 		KEY `id_rol_usuario_fk` (`id_rol_usuario_fk`),
+		KEY `id_cargo_usuario_fk` (`id_cargo_usuario_fk`),
+		KEY `id_area_usuario_fk` (`id_area_usuario_fk`),
 		KEY `cod_hospital_usuario_fk` (`cod_hospital_usuario_fk`),
 		KEY `cod_eps_usuario_fk` (`cod_eps_usuario_fk`),
 		CONSTRAINT `cod_departamento_usuario_fk` FOREIGN KEY (`cod_departamento_usuario_fk`) REFERENCES `departamentos` (`cod_departamento_pk`) ON UPDATE CASCADE,
@@ -279,10 +327,44 @@ def init_db():
 		CONSTRAINT `cod_tipo_sangre_usuario_fk` FOREIGN KEY (`cod_tipo_sangre_usuario_fk`) REFERENCES `tipos_sangre` (`cod_tipo_sangre_pk`) ON UPDATE CASCADE,
 		CONSTRAINT `cod_eps_usuario_fk` FOREIGN KEY (`cod_eps_usuario_fk`) REFERENCES `eps` (`cod_eps_pk`) ON DELETE NO ACTION ON UPDATE CASCADE,
 		CONSTRAINT `id_estado_civil_usuario_fk` FOREIGN KEY (`id_estado_civil_usuario_fk`) REFERENCES `estados_civil` (`id_estado_civil_pk`) ON UPDATE CASCADE,
-		CONSTRAINT `cod_hospital_usuario_fk` FOREIGN KEY (`cod_hospital_usuario_fk`) REFERENCES `hospitales` (`cod_hospital_pk`) ON DELETE NO ACTION ON UPDATE CASCADE,
-		CONSTRAINT `id_rol_usuario_fk` FOREIGN KEY (`id_rol_usuario_fk`) REFERENCES `roles` (`id_rol_pk`) ON DELETE NO ACTION ON UPDATE CASCADE
+		CONSTRAINT `id_rol_usuario_fk` FOREIGN KEY (`id_rol_usuario_fk`) REFERENCES `roles` (`id_rol_pk`) ON DELETE NO ACTION ON UPDATE CASCADE,
+		CONSTRAINT `id_cargo_usuario_fk` FOREIGN KEY (`id_cargo_usuario_fk`) REFERENCES `cargos` (`idCargo`) ON DELETE NO ACTION ON UPDATE CASCADE,
+		CONSTRAINT `id_area_usuario_fk` FOREIGN KEY (`id_area_usuario_fk`) REFERENCES `areas` (`idArea`) ON DELETE NO ACTION ON UPDATE CASCADE,
+		CONSTRAINT `cod_hospital_usuario_fk` FOREIGN KEY (`cod_hospital_usuario_fk`) REFERENCES `hospitales` (`cod_hospital_pk`) ON DELETE NO ACTION ON UPDATE CASCADE
 	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
-
+    
+	CREATE TABLE IF NOT EXISTS `mensajes` (
+		`id_mensaje_pk` int(11) NOT NULL AUTO_INCREMENT,
+		`id_remitente_fk` int(11) NOT NULL,
+		`id_destinatario_fk` int(11) NOT NULL,
+		`asunto` varchar(150) NOT NULL,
+		`cuerpo_mensaje` text NOT NULL,
+		`fecha_envio` datetime NOT NULL,
+		`fecha_lectura` datetime DEFAULT NULL,
+		`eliminado_remitente` tinyint(1) NOT NULL DEFAULT 0,
+		`eliminado_destinatario` tinyint(1) NOT NULL DEFAULT 0,
+		PRIMARY KEY (`id_mensaje_pk`),
+		KEY `id_remitente_fk` (`id_remitente_fk`),
+		KEY `id_destinatario_fk` (`id_destinatario_fk`),
+		CONSTRAINT `fk_mensaje_remitente` FOREIGN KEY (`id_remitente_fk`) REFERENCES `usuarios` (`id_usuario_pk`) ON UPDATE CASCADE,
+		CONSTRAINT `fk_mensaje_destinatario` FOREIGN KEY (`id_destinatario_fk`) REFERENCES `usuarios` (`id_usuario_pk`) ON UPDATE CASCADE
+	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
+    
+	CREATE TABLE IF NOT EXISTS `rol_centro` (
+		`id_rol_centro_pk` int(11) NOT NULL AUTO_INCREMENT,
+		`id_rol_fk` int(11) NOT NULL,
+		`id_centro_fk` int(11) NOT NULL,
+		PRIMARY KEY (`id_rol_centro_pk`),
+		UNIQUE KEY `uq_rol_centro` (`id_rol_fk`, `id_centro_fk`),
+		KEY `idx_urc_rol` (`id_rol_fk`),
+		KEY `idx_urc_centro` (`id_centro_fk`),
+		CONSTRAINT `fk_urc_rol`
+			FOREIGN KEY (`id_rol_fk`) REFERENCES `roles` (`id_rol_pk`)
+			ON UPDATE CASCADE ON DELETE RESTRICT,
+		CONSTRAINT `fk_urc_centro`
+			FOREIGN KEY (`id_centro_fk`) REFERENCES `centros_formacion` (`id_centro_pk`)
+			ON UPDATE CASCADE ON DELETE RESTRICT
+	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
 	CREATE TABLE IF NOT EXISTS `estados_contacto` (
 		`id_estado_contacto_pk` INT(11) NOT NULL AUTO_INCREMENT,
@@ -302,19 +384,6 @@ def init_db():
 		KEY `id_estado_contacto_fk` (`id_estado_contacto_fk`),
 		CONSTRAINT `id_estado_contacto_fk` FOREIGN KEY (`id_estado_contacto_fk`) REFERENCES `estados_contacto` (`id_estado_contacto_pk`) ON UPDATE CASCADE ON DELETE NO ACTION
 	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
-
-	CREATE TABLE IF NOT EXISTS `atencion_mensajes` (
-        `id_atencion_mensajes_pk` INT(11) NOT NULL AUTO_INCREMENT,
-        `id_mensaje_fk` INT(11) NOT NULL,
-        `id_administrador_fk` INT(11) NOT NULL,
-        `observacion` TEXT DEFAULT NULL,
-        `id_estado_fk` INT(11) NOT NULL,
-        `fecha` DATETIME NOT NULL,
-		PRIMARY KEY (`id_atencion_mensajes_pk`),
-        CONSTRAINT `id_administrador_fk` FOREIGN KEY (`id_administrador_fk`) REFERENCES `administradores` (`id_administrador_pk`) ON UPDATE CASCADE ON DELETE CASCADE,
-        CONSTRAINT `id_estado_fk` FOREIGN KEY (`id_estado_fk`) REFERENCES `estados_contacto` (`id_estado_contacto_pk`) ON UPDATE CASCADE ON DELETE CASCADE,
-        CONSTRAINT `id_mensaje_fk` FOREIGN KEY (`id_mensaje_fk`) REFERENCES `mensajes_contacto` (`id_mensaje_pk`) ON UPDATE CASCADE ON DELETE CASCADE
-    ) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
     
 	CREATE TABLE IF NOT EXISTS `entrenadores` (
 		`id_entrenador_pk` int(11) NOT NULL AUTO_INCREMENT,
@@ -341,6 +410,18 @@ def init_db():
 		CONSTRAINT `id_usuario_administrador_fk` FOREIGN KEY (`id_usuario_administrador_fk`) REFERENCES `usuarios` (`id_usuario_pk`) ON UPDATE CASCADE
 	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
+	CREATE TABLE IF NOT EXISTS `atencion_mensajes_contacto` (
+        `id_atencion_mensajes_contacto_pk` INT(11) NOT NULL AUTO_INCREMENT,
+        `id_mensaje_fk` INT(11) NOT NULL,
+        `id_administrador_fk` INT(11) NOT NULL,
+        `observacion` TEXT DEFAULT NULL,
+        `id_estado_fk` INT(11) NOT NULL,
+        `fecha` DATETIME NOT NULL,
+		PRIMARY KEY (`id_atencion_mensajes_contacto_pk`),
+        CONSTRAINT `id_administrador_fk` FOREIGN KEY (`id_administrador_fk`) REFERENCES `administradores` (`id_administrador_pk`) ON UPDATE CASCADE ON DELETE CASCADE,
+        CONSTRAINT `id_estado_fk` FOREIGN KEY (`id_estado_fk`) REFERENCES `estados_contacto` (`id_estado_contacto_pk`) ON UPDATE CASCADE ON DELETE CASCADE,
+        CONSTRAINT `id_mensaje_fk` FOREIGN KEY (`id_mensaje_fk`) REFERENCES `mensajes_contacto` (`id_mensaje_pk`) ON UPDATE CASCADE ON DELETE CASCADE
+    ) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
 	CREATE TABLE IF NOT EXISTS `funcionarios` (
 		`id_funcionario_pk` int(11) NOT NULL AUTO_INCREMENT,
@@ -355,7 +436,6 @@ def init_db():
 		CONSTRAINT `id_estado_funcionario_fk` FOREIGN KEY (`id_estado_funcionario_fk`) REFERENCES `estados_funcionario` (`id_estado_funcionario_pk`) ON DELETE NO ACTION ON UPDATE CASCADE,
 		CONSTRAINT `id_usuario_funcionario_fk` FOREIGN KEY (`id_usuario_funcionario_fk`) REFERENCES `usuarios` (`id_usuario_pk`) ON UPDATE CASCADE
 	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
-
 
 	CREATE TABLE IF NOT EXISTS `programas_formacion` (
 		`id_programa_pk` int(11) NOT NULL AUTO_INCREMENT,
@@ -558,18 +638,32 @@ def init_db():
 
 	CREATE TABLE IF NOT EXISTS `asistencias` (
 		`id_asistencia_pk` int(11) NOT NULL AUTO_INCREMENT,
-		`id_aprendiz_asistencia_fk` int(11) NOT NULL,
-		`id_entrenador_asistencia_fk` int(11) NOT NULL,
+		`id_usuario_asistencia_fk` int(11) NOT NULL,
 		`id_rutina_asistencia_fk` int(11) NOT NULL,
+		`id_horario_asistencia_fk` int(11) NOT NULL,
 		`fecha_asistencia` datetime NOT NULL,
 		`estado_asistencia` tinyint(1) NOT NULL,
 		PRIMARY KEY (`id_asistencia_pk`),
-		KEY `id_aprendiz_asistencia_fk` (`id_aprendiz_asistencia_fk`),
-		KEY `id_entrenador_asistencia_fk` (`id_entrenador_asistencia_fk`),
+		KEY `id_usuario_asistencia_fk` (`id_usuario_asistencia_fk`),
+		KEY `id_horario_asistencia_fk` (`id_horario_asistencia_fk`),
 		KEY `id_rutina_asistencia_fk` (`id_rutina_asistencia_fk`),
-		CONSTRAINT `id_aprendiz_asistencia_fk` FOREIGN KEY (`id_aprendiz_asistencia_fk`) REFERENCES `aprendices` (`id_aprendiz_pk`) ON UPDATE CASCADE,
-		CONSTRAINT `id_entrenador_asistencia_fk` FOREIGN KEY (`id_entrenador_asistencia_fk`) REFERENCES `entrenadores` (`id_entrenador_pk`) ON UPDATE CASCADE,
+		CONSTRAINT `id_usuario_asistencia_fk` FOREIGN KEY (`id_usuario_asistencia_fk`) REFERENCES `usuarios` (`id_usuario_pk`) ON UPDATE CASCADE,
+		CONSTRAINT `fk_horario_asistencia` FOREIGN KEY (`id_horario_asistencia_fk`) REFERENCES `horarios` (`id_horario_pk`) ON UPDATE CASCADE,
 		CONSTRAINT `id_rutina_asistencia_fk` FOREIGN KEY (`id_rutina_asistencia_fk`) REFERENCES `rutinas` (`id_rutina_pk`) ON DELETE NO ACTION ON UPDATE CASCADE
+	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
+
+	CREATE TABLE IF NOT EXISTS `aprobaciones_asistencia` (
+		`id_aprobacion_asistencia_pk` int(11) NOT NULL AUTO_INCREMENT,
+		`id_asistencia_fk` int(11) NOT NULL,
+		`id_entrenador_aprobador_fk` int(11) NOT NULL,
+		`fecha_aprobacion` datetime NOT NULL,
+		`estado_aprobacion` tinyint(1) NOT NULL,
+		`observacion` varchar(255) DEFAULT NULL,
+		PRIMARY KEY (`id_aprobacion_asistencia_pk`),
+		UNIQUE KEY `uk_aprobacion_asistencia` (`id_asistencia_fk`),
+		KEY `id_entrenador_aprobador_fk` (`id_entrenador_aprobador_fk`),
+		CONSTRAINT `fk_aprobacion_asistencia` FOREIGN KEY (`id_asistencia_fk`) REFERENCES `asistencias` (`id_asistencia_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
+		CONSTRAINT `fk_aprobacion_entrenador` FOREIGN KEY (`id_entrenador_aprobador_fk`) REFERENCES `entrenadores` (`id_entrenador_pk`) ON UPDATE CASCADE
 	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
 	CREATE TABLE IF NOT EXISTS `evaluaciones_fisicas` (
@@ -629,7 +723,7 @@ def init_db():
 		CONSTRAINT `id_evaluacion_fisica_fk` FOREIGN KEY (`id_evaluacion_fisica_fk`) REFERENCES `evaluaciones_fisicas` (`id_evaluacion_fisica_pk`) ON DELETE NO ACTION ON UPDATE CASCADE
 	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 
-	INSERT OR IGNORE INTO `regiones` (`id_region_pk`, `nombre_region`) VALUES
+	INSERT IGNORE INTO `regiones` (`id_region_pk`, `nombre_region`) VALUES
 		(1, 'Región Caribe'),
 		(2, 'Región Centro Oriente'),
 		(3, 'Región Centro Sur'),
@@ -637,11 +731,11 @@ def init_db():
 		(5, 'Región Llano'),
 		(6, 'Región Pacífico');
 
-	INSERT OR IGNORE INTO `sexos` (`cod_sexo_pk`, `nombre_sexo`) VALUES
+	INSERT IGNORE INTO `sexos` (`cod_sexo_pk`, `nombre_sexo`) VALUES
 		('M', 'Masculino'),
 		('F', 'Femenino');
 
-	INSERT OR IGNORE INTO `tipos_documento` (`cod_tipo_documento_pk`, `nombre_tipo_documento`) VALUES
+	INSERT IGNORE INTO `tipos_documento` (`cod_tipo_documento_pk`, `nombre_tipo_documento`) VALUES
 		('CC', 'Cédula de Ciudadanía'),
 		('CE', 'Cédula de Extranjería'),
 		('PA', 'Pasaporte'),
@@ -649,7 +743,7 @@ def init_db():
 		('PPT', 'Permiso por Protección Temporal'),
 		('PEP', 'Permiso Especial de Permanencia');
 
-	INSERT OR IGNORE INTO `tipos_sangre` (`cod_tipo_sangre_pk`, `nombre_tipo_sangre`) VALUES
+	INSERT IGNORE INTO `tipos_sangre` (`cod_tipo_sangre_pk`, `nombre_tipo_sangre`) VALUES
 		('A+', 'A Positivo'),
 		('A-', 'A Negativo'),
 		('B+', 'B Positivo'),
@@ -659,20 +753,20 @@ def init_db():
 		('O+', 'O Positivo'),
 		('O-', 'O Negativo');
 
-	INSERT OR IGNORE INTO `estados_civil` (`id_estado_civil_pk`, `nombre_estado_civil`) VALUES
+	INSERT IGNORE INTO `estados_civil` (`id_estado_civil_pk`, `nombre_estado_civil`) VALUES
 		(1, 'Soltero(a)'),
 		(2, 'Casado(a)'),
 		(3, 'Viudo(a)'),
 		(4, 'Unión libre'),
 		(5, 'Divorciado(a)');
 
-	INSERT OR IGNORE INTO `roles` (`id_rol_pk`, `nombre_rol`) VALUES
+	INSERT IGNORE INTO `roles` (`id_rol_pk`, `nombre_rol`) VALUES
 		(1, 'APRENDIZ'),
 		(2, 'ENTRENADOR'),
 		(3, 'FUNCIONARIO'),
 		(4, 'ADMINISTRADOR');
 
-	INSERT OR IGNORE INTO `hospitales` (`cod_hospital_pk`, `nombre_hospital`, `direccion_hospital`) VALUES
+	INSERT IGNORE INTO `hospitales` (`cod_hospital_pk`, `nombre_hospital`, `direccion_hospital`) VALUES
 		('HOS001', 'Hospital Universitario San José E.S.E.', 'Calle 5 # 12-70 Popayán'),
 		('HOS002', 'Hospital Susana López de Valencia E.S.E.', 'Carrera 6 # 10N-50 Popayán'),
 		('HOS003', 'Clínica La Estancia S.A.', 'Calle 4 # 9-45 Popayán'),
@@ -686,7 +780,7 @@ def init_db():
 		('HOS011', 'Hospital San Francisco de Asís', 'Calle 15 # 8-20 Santander de Quilichao'),
 		('HOS012', 'Hospital Nivel II Silvia', 'Carrera 3 # 4-10 Silvia');
 
-	INSERT OR IGNORE INTO `eps` (`cod_eps_pk`, `nombre_eps`, `telefono_eps`, `direccion_eps`) VALUES
+	INSERT IGNORE INTO `eps` (`cod_eps_pk`, `nombre_eps`, `telefono_eps`, `direccion_eps`) VALUES
 		('EPS001', 'Nueva EPS', '01800095400', 'Calle 100 # 19A-50 Bogotá'),
 		('EPS002', 'Sanitas', '6017442000', 'Carrera 7 # 72-41 Bogotá'),
 		('EPS003', 'Sura EPS', '6014058000', 'Calle 49 # 63-80 Medellín'),
@@ -697,12 +791,12 @@ def init_db():
 		('EPS008', 'Emssanar', '6025142000', 'Calle 5 # 38-45 Cali'),
 		('EPS009', 'Coordinación Misional', '6025540000', 'Carrera 39 # 5A-95 Cali');
 
-	INSERT OR IGNORE INTO `niveles_administrador` (`id_nivel_administrador_pk`, `nombre_nivel_administrador`) VALUES
+	INSERT IGNORE INTO `niveles_administrador` (`id_nivel_administrador_pk`, `nombre_nivel_administrador`) VALUES
 		(1, 'Super Administrador'),
 		(2, 'Administrador de Centro'),
 		(3, 'Administrador de Sede');
 
-	INSERT OR IGNORE INTO `especialidades_entrenador` (`id_especialidad_entrenador_pk`, `nombre_especialidad_entrenador`) VALUES
+	INSERT IGNORE INTO `especialidades_entrenador` (`id_especialidad_entrenador_pk`, `nombre_especialidad_entrenador`) VALUES
 		(1, 'Entrenamiento Deportivo'),
 		(2, 'Cultura Física y Deporte'),
 		(3, 'Fisioterapia Deportiva'),
@@ -713,7 +807,7 @@ def init_db():
 		(8, 'Gimnasia y Aeróbicos'),
 		(9, 'Preparación Física General');
 
-	INSERT OR IGNORE INTO `estados_aprendiz` (`id_estado_aprendiz_pk`, `nombre_estado_aprendiz`) VALUES
+	INSERT IGNORE INTO `estados_aprendiz` (`id_estado_aprendiz_pk`, `nombre_estado_aprendiz`) VALUES
 		(1, 'Aplazado'),
 		(2, 'En formación'),
 		(3, 'Condicionado'),
@@ -725,53 +819,53 @@ def init_db():
 		(9, 'Por certificar'),
 		(10, 'Certificado');
 
-	INSERT OR IGNORE INTO `estados_funcionario` (`id_estado_funcionario_pk`, `nombre_estado_funcionario`) VALUES
+	INSERT IGNORE INTO `estados_funcionario` (`id_estado_funcionario_pk`, `nombre_estado_funcionario`) VALUES
 		(1, 'Activo'),
 		(2, 'Inactivo'),
 		(3, 'Vacaciones'),
 		(4, 'Licencia'),
 		(5, 'Retirado');
 
-	INSERT OR IGNORE INTO `estados_rutina` (`id_estado_rutina_pk`, `nombre_estado_rutina`) VALUES
+	INSERT IGNORE INTO `estados_rutina` (`id_estado_rutina_pk`, `nombre_estado_rutina`) VALUES
 		(1, 'ACTIVA'),
 		(2, 'INACTIVA'),
 		(3, 'BORRADOR');
 
-	INSERT OR IGNORE INTO `jornadas` (`id_jornada_pk`, `nombre_jornada`, `estado_jornada`) VALUES
+	INSERT IGNORE INTO `jornadas` (`id_jornada_pk`, `nombre_jornada`, `estado_jornada`) VALUES
 		(1, 'DIURNA', 1),
 		(2, 'TARDE', 1),
 		(3, 'NOCTURNA', 1),
 		(4, 'MIXTA', 1);
 
-	INSERT OR IGNORE INTO `modalidades` (`id_modalidad_pk`, `nombre_modalidad`) VALUES
+	INSERT IGNORE INTO `modalidades` (`id_modalidad_pk`, `nombre_modalidad`) VALUES
 		(1, 'PRESENCIAL'),
 		(2, 'VIRTUAL'),
 		(3, 'MIXTA');
 
-	INSERT OR IGNORE INTO `niveles_actividad_fisica` (`id_nivel_actividad_fisica_pk`, `nombre_nivel_actividad_fisica`) VALUES
+	INSERT IGNORE INTO `niveles_actividad_fisica` (`id_nivel_actividad_fisica_pk`, `nombre_nivel_actividad_fisica`) VALUES
 		(1, 'Sedentario'),
 		(2, 'Ligero'),
 		(3, 'Moderado'),
 		(4, 'Intenso');
 
-	INSERT OR IGNORE INTO `niveles_formacion_programa` (`id_niveles_formacion_programa_pk`, `nombre_nivel_formacion_programa`) VALUES
+	INSERT IGNORE INTO `niveles_formacion_programa` (`id_niveles_formacion_programa_pk`, `nombre_nivel_formacion_programa`) VALUES
 		(1, 'OPERARIO'),
 		(2, 'TÉCNICO'),
 		(3, 'TECNÓLOGO');
 
-	INSERT OR IGNORE INTO `niveles_rutina` (`id_nivel_rutina_pk`, `nombre_nivel_rutina`) VALUES
+	INSERT IGNORE INTO `niveles_rutina` (`id_nivel_rutina_pk`, `nombre_nivel_rutina`) VALUES
 		(1, 'Principiante'),
 		(2, 'Intermedio'),
 		(3, 'Avanzado');
 
-	INSERT OR IGNORE INTO `objetivos_rutina` (`id_objetivo_rutina_pk`, `nombre_objetivo_rutina`, `descripcion_objetivo`) VALUES
+	INSERT IGNORE INTO `objetivos_rutina` (`id_objetivo_rutina_pk`, `nombre_objetivo_rutina`, `descripcion_objetivo`) VALUES
 		(1, 'Hipertrofia', 'Aumento de masa muscular'),
 		(2, 'Fuerza', 'Incremento de fuerza máxima'),
 		(3, 'Resistencia', 'Mejora de la capacidad aeróbica y muscular'),
 		(4, 'Pérdida de grasa', 'Reducción de porcentaje de grasa corporal'),
 		(5, 'Rehabilitación', 'Recuperación funcional post-lesión');
 
-	INSERT OR IGNORE INTO `partes_cuerpo` (`id_parte_cuerpo_pk`, `nombre_parte_cuerpo`, `descripcion_parte_cuerpo`) VALUES
+	INSERT IGNORE INTO `partes_cuerpo` (`id_parte_cuerpo_pk`, `nombre_parte_cuerpo`, `descripcion_parte_cuerpo`) VALUES
 		(1, 'Tren superior', 'Músculos de pecho, espalda, hombros y brazos'),
 		(2, 'Tren inferior', 'Músculos de piernas y glúteos'),
 		(3, 'Core', 'Músculos abdominales y lumbares'),
@@ -780,24 +874,24 @@ def init_db():
 		(6, 'Espalda', 'Dorsales, trapecio y erectores'),
 		(7, 'Pecho', 'Pectoral mayor y menor');
 
-	INSERT OR IGNORE INTO `requisitos_programa` (`id_requisito_programa_pk`, `nombre_requisito_programa`) VALUES
+	INSERT IGNORE INTO `requisitos_programa` (`id_requisito_programa_pk`, `nombre_requisito_programa`) VALUES
 		(1, 'Básica primaria'),
 		(2, 'Básica secundaria'),
 		(3, 'Media académica'),
 		(4, 'Media técnica');
 
-	INSERT OR IGNORE INTO `tipos_maquina` (`id_tipo_maquina_pk`, `nombre_tipo_maquina`) VALUES
+	INSERT IGNORE INTO `tipos_maquina` (`id_tipo_maquina_pk`, `nombre_tipo_maquina`) VALUES
 		(1, 'Cardio'),
 		(2, 'Fuerza libre'),
 		(3, 'Máquina guiada'),
 		(4, 'Funcional');
 
-	INSERT OR IGNORE INTO `tipos_participacion_musculo` (`id_tipo_participacion_musculo_pk`, `nombre_tipo_participacion_musculo`) VALUES
+	INSERT IGNORE INTO `tipos_participacion_musculo` (`id_tipo_participacion_musculo_pk`, `nombre_tipo_participacion_musculo`) VALUES
 		(1, 'Principal'),
 		(2, 'Secundario'),
 		(3, 'Estabilizador');
 
-	INSERT OR IGNORE INTO `antecedentes_medicos` (`id_antecedente_medico_pk`, `nombre_antecedente_medico`) VALUES
+	INSERT IGNORE INTO `antecedentes_medicos` (`id_antecedente_medico_pk`, `nombre_antecedente_medico`) VALUES
 		(1, 'Ninguno'),
 		(2, 'Hipertensión'),
 		(3, 'Diabetes tipo 2'),
@@ -805,12 +899,12 @@ def init_db():
 		(5, 'Lesión articular previa'),
 		(6, 'Problemas cardíacos');
 
-	INSERT OR IGNORE INTO `complexiones_fisicas` (`id_complexion_fisica_pk`, `nombre_complexion_fisica`) VALUES
+	INSERT IGNORE INTO `complexiones_fisicas` (`id_complexion_fisica_pk`, `nombre_complexion_fisica`) VALUES
 		(1, 'Ectomorfo'),
 		(2, 'Mesomorfo'),
 		(3, 'Endomorfo');
 
-	INSERT OR IGNORE INTO `departamentos` (`cod_departamento_pk`, `nombre_departamento`, `id_region_departamento_fk`) VALUES
+	INSERT IGNORE INTO `departamentos` (`cod_departamento_pk`, `nombre_departamento`, `id_region_departamento_fk`) VALUES
 		('000005', 'Antioquia', 4),
 		('000008', 'Atlántico', 1),
 		('000011', 'Bogotá D.C.', 2),
@@ -845,7 +939,7 @@ def init_db():
 		('000097', 'Vaupés', 5),
 		('000099', 'Vichada', 5);
 
-	INSERT OR IGNORE INTO `municipios` (`cod_municipio_pk`, `nombre_municipio`, `cod_departamento_municipio_fk`) VALUES
+	INSERT IGNORE INTO `municipios` (`cod_municipio_pk`, `nombre_municipio`, `cod_departamento_municipio_fk`) VALUES
 		('005001', 'Medellín', '000005'),
 		('005002', 'Abejorral', '000005'),
 		('005004', 'Abriaquí', '000005'),
@@ -1969,14 +2063,113 @@ def init_db():
 		('099524', 'La Primavera', '000099'),
 		('099624', 'Santa Rosalía', '000099'),
 		('099773', 'Cumaribo', '000099');
+    
+    INSERT IGNORE INTO `regionales` (`idRegional`, `nombreRegional`, `direccionRegional`, `telefonoRegional`, `correoRegional`) VALUES
+		(1, 'Regional Antioquia', 'Calle 51 No. 57-70', '311007639', '311007639@hotmail.com'),
+		(2, 'Regional Atlántico', 'Carrera 20 No. 28-163', '304874131', '304874131@hotmail.com'),
+		(3, 'Regional Distrito Capital', 'Carrera 43 No. 42-40 Piso 11', '314768735', '314768735@hotmail.com'),
+		(4, 'Regional Bolívar', 'Ternera Km 1 Vía Turbaco', '310715968', '310715968@hotmail.com'),
+		(5, 'Regional Boyacá', 'Carrera 12 No. 55A-51', '308082814', '308082814@hotmail.com'),
+		(6, 'Regional Caldas', 'Kilómetro 10 Vía al Magdalena', '312569325', '312569325@hotmail.com'),
+		(7, 'Regional Caquetá', 'Kilómetro 3 Vía Aeropuerto', '306283973', '306283973@hotmail.com'),
+		(8, 'Regional Cauca', 'Carrera 19 No. 36-68', '306589071', '306589071@hotmail.com'),
+		(9, 'Regional Cesar', 'Calle 4 No. 2-80', '300695499', '300695499@hotmail.com'),
+		(10, 'Regional Córdoba', 'Carrera 19 entre calles 14 y 15', '309126143', '309126143@hotmail.com'),
+		(11, 'Regional Cundinamarca', 'Carrera 1 No. 28-71', '309332849', '309332849@hotmail.com'),
+		(12, 'Regional Chocó', 'Avenida Circunvalar, calles 24 y 27', '300901058', '300901058@hotmail.com'),
+		(13, 'Regional Huila', 'Diagonal 45D No. 19-72', '314501621', '314501621@hotmail.com'),
+		(14, 'Regional La Guajira', 'Carrera 13 No. 65-10', '313207497', '313207497@hotmail.com'),
+		(15, 'Regional Magdalena', 'Transversal 6ª No. 29A-03 Vía al Coco', '314679587', '314679587@hotmail.com'),
+		(16, 'Regional Meta', 'Carrera 24 No. 7-10', '315715291', '315715291@hotmail.com'),
+		(17, 'Regional Nariño', 'Carrera 5 No. 16-16', '303682646', '303682646@hotmail.com'),
+		(18, 'Regional Norte de Santander', 'Calle 21 Avenida Aeropuerto esquina', '311879241', '311879241@hotmail.com'),
+		(19, 'Regional Quindío', 'Calle 29 No. 13-127 Barrio Bavaria', '309212884', '309212884@hotmail.com'),
+		(20, 'Regional Risaralda', 'Km 1 Vía Acacías', '312554304', '312554304@hotmail.com'),
+		(21, 'Regional Santander', 'Calle 22 No. 11 Este-05 Vía a Oriente', '307469431', '307469431@hotmail.com'),
+		(22, 'Regional Sucre', 'Calle 2N Avenidas 4 y 5 Pescadero', '311018256', '311018256@hotmail.com'),
+		(23, 'Regional Tolima', 'Carrera 23A No. 25-06 B. 20 de Julio', '302945036', '302945036@hotmail.com'),
+		(24, 'Regional Valle del Cauca', 'Avenida Centenario 42N-02', '311971705', '311971705@hotmail.com'),
+		(25, 'Regional Amazonas', 'Carrera 8ª No. 26-79', '305534140', '305534140@hotmail.com'),
+		(26, 'Regional Arauca', 'Avenida Francisco Newball', '308675421', '308675421@hotmail.com'),
+		(27, 'Regional Casanare', 'Calle 16 No. 27-37', '301509856', '301509856@hotmail.com'),
+		(28, 'Regional Guainía', 'Calle 25B No. 31-260', '312193995', '312193995@hotmail.com'),
+		(29, 'Regional Guaviare', 'Transversal 1ª No. 42-44', '308468138', '308468138@hotmail.com'),
+		(30, 'Regional Putumayo', 'Calle 52 No. 2 Bis-15', '304496829', '304496829@hotmail.com'),
+		(31, 'Regional San Andrés', 'Avenida 15 No. 6-176 Barrio San José', '309951759', '309951759@hotmail.com'),
+		(32, 'Regional Vaupés', 'Carrera 10 No. 15-71 Barrio La Primavera', '304889004', '304889004@hotmail.com'),
+		(33, 'Regional Vichada', 'Calle 12 No. 10-60 Centro', '303410390', '303410390@hotmail.com');
 
-	INSERT OR IGNORE INTO `centros_formacion` (`id_centro_pk`, `cod_centro`, `nombre_centro`, `direccion_centro`, `dias_permitidos`, `cod_municipio_centro_fk`) VALUES
-		(1, '910301', 'Centro Agropecuario', 'Vereda Las Guacas Km 7 vía al sur', 5, '019001'),
-		(2, '910302', 'Centro de Teleinformática y Producción Industrial', 'Calle 4 # 5-30', 5, '019001'),
-		(3, '910303', 'Centro de Comercio y Servicios', 'Carrera 9 # 25N-15', 5, '019001'),
-		(4, '910304', 'Centro de Biotecnología Industrial', 'Calle 15 # 8-20', 5, '019698');
+	INSERT IGNORE INTO `centros_formacion` (`id_centro_pk`, `cod_centro`, `nombre_centro`, `direccion_centro`, `dias_permitidos`, `cod_municipio_centro_fk`, `id_regional_fk`) VALUES
+		(1, '9103', 'Centro para el Desarrollo Agroecológico y Agroindustrial', '', 5, '019001', 5),
+		(2, '9105', 'Centro Internacional Náutico, Fluvial y Portuario', '', 5, '019001', 5),
+		(3, '9111', 'Centro Minero', '', 5, '019001', 6),
+		(4, '9113', 'Centro Agropecuario', '', 5, '019001', 10),
+		(5, '9114', 'Centro Biotecnológico del Caribe', '', 5, '019001', 11),
+		(6, '9116', 'Centro de Formación Agroindustrial', '', 5, '019001', 18),
+		(7, '9119', 'Centro de Formación para el Desarrollo Rural y Minero', '', 5, '019001', 23),
+		(8, '9121', 'Centro Atención Sector Agropecuario', '', 5, '019001', 26),
+		(9, '9122', 'Centro Atención Sector Agropecuario', '', 5, '019001', 28),
+		(10, '9124', 'Centro Agropecuario de Buga', '', 5, '019001', 31),
+		(11, '9201', 'Centro del Diseño y Manufactura del Cuero', '', 5, '019001', 2),
+		(12, '9202', 'Centro de Formación en Diseño, Confección y Moda', '', 5, '019001', 2),
+		(13, '9205', 'Centro Tecnológico del Mobiliario', '', 5, '019001', 2),
+		(14, '9207', 'Centro Nacional Colombo Alemán', '', 5, '019001', 4),
+		(15, '9209', 'Centro de Tecnologías para la Construcción y la Madera', '', 5, '019001', 15),
+		(16, '9210', 'Centro de Electricidad, Electrónica y Telecomunicaciones', '', 5, '019001', 15),
+		(17, '9211', 'Centro de Gestión Industrial', '', 5, '019001', 15),
+		(18, '9212', 'Centro de Manufactura en Textil y Cuero', '', 5, '019001', 15),
+		(19, '9218', 'Centro para la Industria Petroquímica', '', 5, '019001', 6),
+		(20, '9219', 'Centro de Automatización Industrial', '', 5, '019001', 7),
+		(21, '9220', 'Centro de Procesos Industriales y Construcción', '', 5, '019001', 7),
+		(22, '9221', 'Centro de Teleinformática y Producción Industrial', '', 5, '019001', 11),
+		(23, '9222', 'Centro Industrial y de Energías Alternativas', '', 5, '019001', 20),
+		(24, '9223', 'Centro de Diseño e Innovación Tecnológica Industrial', '', 5, '019001', 27),
+		(25, '9225', 'Centro Industrial del Diseño y la Manufactura', '', 5, '019001', 28),
+		(26, '9227', 'Centro de Electricidad y Automatización Industrial - CEAI', '', 5, '019001', 31),
+		(27, '9230', 'Centro Nacional de Asistencia Técnica a la Industria - ASTIN', '', 5, '019001', 31),
+		(28, '9232', 'Centro Industrial y de Desarrollo Empresarial de Soacha', '', 5, '019001', 14),
+		(29, '9301', 'Centro de Comercio', '', 5, '019001', 2),
+		(30, '9305', 'Centro de Gestión Administrativa y Fortalecimiento Empresarial', '', 5, '019001', 7),
+		(31, '9310', 'Centro de Comercio y Servicios', '', 5, '019001', 30),
+		(32, '9402', 'Centro de Servicios y Gestión Empresarial', '', 5, '019001', 2),
+		(33, '9405', 'Centro de Servicios Financieros', '', 5, '019001', 15),
+		(34, '9406', 'Centro Nacional de Hotelería, Turismo y Alimentos', '', 5, '019001', 15),
+		(35, '9501', 'Complejo Tecnológico para la Gestión Agroempresarial', '', 5, '019001', 2),
+		(36, '9503', 'Centro de la Innovación, la Agroindustria y la Aviación', '', 5, '019001', 2),
+		(37, '9504', 'Complejo Tecnológico Agroindustrial, Pecuario y Turístico', '', 5, '019001', 2),
+		(38, '9508', 'Centro de Formación en Actividad Física y Cultura', '', 5, '019001', 15),
+		(39, '9511', 'Centro de la Tecnología del Diseño y la Productividad Empresarial', '', 5, '019001', 13),
+		(40, '9513', 'Centro de Desarrollo Agroempresarial', '', 5, '019001', 14),
+		(41, '9516', 'Centro Tecnológico de la Amazonía', '', 5, '019001', 9),
+		(42, '9518', 'Centro Agroforestal y Acuícola Arapaima', '', 5, '019001', 25),
+		(43, '9522', 'Centro de Recursos Naturales, Industria y Biodiversidad', '', 5, '019001', 14),
+		(44, '9523', 'Centro de Comercio, Industria y Turismo de Córdoba', '', 5, '019001', 15),
+		(45, '9525', 'Centro Agroempresarial y Desarrollo Pecuario del Huila', '', 5, '019001', 18),
+		(46, '9527', 'Centro de la Industria, la Empresa y los Servicios', '', 5, '019001', 19),
+		(47, '9529', 'Centro de Logística y Promoción Ecoturística del Magdalena', '', 5, '019001', 21),
+		(48, '9530', 'Centro de Gestión y Desarrollo Agroindustrial de Arauca', '', 5, '019001', 4),
+		(49, '9532', 'Centro de Industria y Servicios del Meta', '', 5, '019001', 22),
+		(50, '9536', 'Centro Internacional de Producción Limpia - Lope', '', 5, '019001', 22),
+		(51, '9538', 'Centro de Comercio y Turismo', '', 5, '019001', 25),
+		(52, '9542', 'Centro de la Innovación, la Tecnología y los Servicios', '', 5, '019001', 30),
+		(53, '9543', 'Centro de Tecnologías Agroindustriales', '', 5, '019001', 31),
+		(54, '9544', 'Centro de Biotecnología Industrial', '', 5, '019001', 31),
+		(55, '9545', 'Centro Agroempresarial y Turístico de los Andes', '', 5, '019001', 28),
+		(56, '9546', 'Centro de Gestión Agroempresarial del Oriente', '', 5, '019001', 28),
+		(57, '9547', 'Centro Ambiental y Ecoturístico del Nororiente Amazónico', '', 5, '019001', 17),
+		(58, '9548', 'Centro Agropecuario y de Servicios Ambientales "Jiri-Jirimo"', '', 5, '019001', 33);
+        
+    INSERT IGNORE INTO `areas` (`idArea`, `nombreArea`, `codCentro_FK`) VALUES
+		(1, 'Agroindustria y alimentos', '9113'),
+		(2, 'Transversal', '9113'),
+		(3, 'Pecuaria', '9113'),
+		(4, 'Agrícola', '9113'),
+		(5, 'Gestión agropecuaria', '9113'),
+		(6, 'Construcción rural', '9113'),
+		(7, 'Minería', '9113'),
+		(8, 'Sistemas', '9113');
 
-	INSERT OR IGNORE INTO `sedes` (`id_sede_pk`, `nombre_sede`, `direccion_sede`, `id_centro_sede_fk`) VALUES
+	INSERT IGNORE INTO `sedes` (`id_sede_pk`, `nombre_sede`, `direccion_sede`, `id_centro_sede_fk`) VALUES
 		(1, 'Sede Principal Agropecuario', 'Vereda Las Guacas', 1),
 		(2, 'Sede Urbanización', 'Calle 5 # 10-20', 1),
 		(3, 'Sede Teleinformática', 'Calle 4 # 5-30', 2),
@@ -1984,7 +2177,7 @@ def init_db():
 		(5, 'Sede Biotecnología', 'Calle 15 # 8-20', 4),
 		(6, 'Sede Prácticas Campo', 'Finca Experimental SENA', 1);
 
-	INSERT OR IGNORE INTO `dependencias_funcionario` (`id_dependencia_funcionario_pk`, `nombre_dependencia_funcionario`, `id_centro_dependencia_fk`) VALUES
+	INSERT IGNORE INTO `dependencias_funcionario` (`id_dependencia_funcionario_pk`, `nombre_dependencia_funcionario`, `id_centro_dependencia_fk`) VALUES
 		(1, 'Coordinación de Formación Profesional', 1),
 		(2, 'Coordinación Académica', 1),
 		(3, 'Gestión Administrativa', 1),
@@ -1993,33 +2186,108 @@ def init_db():
 		(6, 'Control Interno', 1),
 		(7, 'Coordinación Misional', 1);
 
-	INSERT OR IGNORE INTO `usuarios` (
-		`id_usuario_pk`, `numero_documento_usuario`, `cod_tipo_documento_usuario_fk`, `correo_usuario`, 
-		`telefono_usuario`, `telefono_emergencia_usuario`, `clave_usuario`, `nombres_usuario`, 
-		`apellidos_usuario`, `cod_sexo_usuario_fk`, `cod_tipo_sangre_usuario_fk`, `fecha_nacimiento_usuario`, 
-		`id_estado_civil_usuario_fk`, `cod_departamento_usuario_fk`, `cod_municipio_usuario_fk`, `direccion_usuario`, 
-		`foto_usuario`, `fecha_registro_usuario`, `estado_usuario`, `id_rol_usuario_fk`, 
-		`cod_hospital_usuario_fk`, `cod_eps_usuario_fk`
-	) VALUES 
-	(1, '1061987654', 'TI', 'santiago.gomez@soy.sena.edu.co', '3124567890', '3159876543', '781f7e88d2ae418f37d1a19436875f75d082b8b6a41be74e02b6ccf4e5b04c16', 'Santiago', 'Gómez López', 'M', 'O+', '2009-05-14', 1, '000019', '019001', 'Calle 5 # 10-25 Barrio Centro', NULL, '2026-02-10', 1, 1, 'HOS001', 'EPS001'),
-	(2, '1061234567', 'CC', 'carlos.mendoza@sena.edu.co', '3101234567', '3117654321', '781f7e88d2ae418f37d1a19436875f75d082b8b6a41be74e02b6ccf4e5b04c16', 'Carlos Alberto', 'Mendoza Rodríguez', 'M', 'A+', '1995-11-20', 2, '000019', '019001', 'Carrera 9 # 18N-42 Barrio Valencia', NULL, '2026-01-15', 1, 2, 'HOS002', 'EPS002'),
-	(3, '25289012', 'CC', 'marta.perez@sena.edu.co', '3189012345', '3201239876', '781f7e88d2ae418f37d1a19436875f75d082b8b6a41be74e02b6ccf4e5b04c16', 'Marta Elena', 'Pérez Quintero', 'F', 'B+', '1974-08-03', 2, '000019', '019001', 'Calle 25N # 6A-12 Barrio La Estancia', NULL, '2026-01-10', 1, 3, 'HOS003', 'EPS003'),
-	(4, '1061876543', 'CC', 'andres.vargas@sena.edu.co', '3176543210', '3165432109', '781f7e88d2ae418f37d1a19436875f75d082b8b6a41be74e02b6ccf4e5b04c16', 'Andrés Felipe', 'Vargas Muñoz', 'M', 'O-', '2002-03-28', 1, '000019', '019001', 'Carrera 6 # 12N-30 Barrio Caldas', NULL, '2026-01-05', 1, 4, 'HOS001', 'EPS001');
+        INSERT INTO `cargos` (`idCargo`, `nombreCargo`) VALUES
+		(1, 'Miembro del Consejo Directivo Nacional'),
+		(2, 'Director(a) General'),
+		(3, 'Asesor(a) de la Dirección General'),
+		(4, 'Secretario(a) General'),
+		(5, 'Director(a) de Área – Formación Profesional'),
+		(6, 'Director(a) de Área – Empleo y Trabajo'),
+		(7, 'Director(a) de Área – SNFT'),
+		(8, 'Director(a) de Área – Planeación'),
+		(9, 'Director(a) Administrativo(a) y Financiero(a)'),
+		(10, 'Director(a) Jurídico(a)'),
+		(11, 'Director(a) de Promoción y Relaciones Corporativas'),
+		(12, 'Jefe de Oficina de Control Interno'),
+		(13, 'Jefe de Oficina de Control Interno Disciplinario'),
+		(14, 'Jefe de Oficina de Comunicaciones'),
+		(15, 'Jefe de Oficina de Sistemas'),
+		(16, 'Coordinador(a) de Grupo Nacional'),
+		(17, 'Profesional / Técnico / Asistencial de Dirección General'),
+		(18, 'Director(a) Regional'),
+		(19, 'Miembro del Consejo Regional'),
+		(20, 'Coordinador(a) Administrativo(a) Regional'),
+		(21, 'Coordinador(a) de Formación Profesional Regional'),
+		(22, 'Coordinador(a) de Relaciones Corporativas'),
+		(23, 'Coordinador(a) de la APE'),
+		(24, 'Coordinador(a) Regional de Talento Humano'),
+		(25, 'Coordinador(a) de Servicio Médico'),
+		(26, 'Profesional / Técnico / Asistencial Regional'),
+		(27, 'Subdirector(a) de Centro'),
+		(28, 'Coordinador(a) Académico(a)'),
+		(29, 'Coordinador(a) de Formación Profesional / Misional'),
+		(30, 'Coordinador(a) Administrativo(a) y Financiero(a) del Centro'),
+		(31, 'Instructor(a) de planta'),
+		(32, 'Instructor(a) contratista'),
+		(33, 'Profesional / Técnico de Registro'),
+		(34, 'Profesional de Bienestar / Psicólogo(a)'),
+		(35, 'Profesional de Contratación, Presupuesto o Talento Humano'),
+		(36, 'Almacenista'),
+		(37, 'Secretaria / Oficinista / Auxiliar'),
+		(38, 'Aseo, mantenimiento, campo, cocina, conductor'),
+		(39, 'Líder / Dinamizador(a) SENNOVA'),
+		(40, 'Gestor(a) / Experto(a) Tecnoparque'),
+		(41, 'Facilitador(a) Tecnoacademia'),
+		(42, 'Gestor(a) / Asesor(a) de Emprendimiento'),
+		(43, 'Orientador(a) / Gestor(a) de Empleo'),
+		(44, 'Evaluador(a) de Competencias'),
+		(45, 'Profesional de Relaciones Corporativas'),
+		(46, 'Instructor(a) / Profesional AGROSENA'),
+		(47, 'Instructor(a) / Líder de Bilingüismo'),
+		(48, 'Instructor(a) de Articulación'),
+		(49, 'Profesional / Instructor ENI'),
+		(50, 'Metodólogo(a) / Normalizador(a) / Diseñador(a) curricular'),
+		(51, 'Aprendiz'),
+		(52, 'Vocero(a) de ficha'),
+		(53, 'Representante de aprendices'),
+		(54, 'Monitor(a)'),
+		(55, 'Comité de Evaluación y Seguimiento'),
+		(56, 'Comité Técnico de Centro');    
+    
+	INSERT IGNORE INTO `centro_cargos` (`id_centro_fk`, `id_cargo_fk`) VALUES
+		(4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7),
+		(4, 8), (4, 9), (4, 10), (4, 11), (4, 12), (4, 13), (4, 14),
+		(4, 15), (4, 16), (4, 17), (4, 18), (4, 19), (4, 20), (4, 21),
+		(4, 22), (4, 23), (4, 24), (4, 25), (4, 26), (4, 27), (4, 28),
+		(4, 29), (4, 30), (4, 31), (4, 32), (4, 33), (4, 34), (4, 35),
+		(4, 36), (4, 37), (4, 38), (4, 39), (4, 40), (4, 41), (4, 42),
+		(4, 43), (4, 44), (4, 45), (4, 46), (4, 47), (4, 48), (4, 49),
+		(4, 50), (4, 51), (4, 52), (4, 53), (4, 54), (4, 55), (4, 56);
+
+	INSERT IGNORE INTO `usuarios` (
+			`id_usuario_pk`, `numero_documento_usuario`, `cod_tipo_documento_usuario_fk`, `correo_usuario`, 
+			`telefono_usuario`, `telefono_emergencia_usuario`, `clave_usuario`, `nombres_usuario`, 
+			`apellidos_usuario`, `cod_sexo_usuario_fk`, `cod_tipo_sangre_usuario_fk`, `fecha_nacimiento_usuario`, 
+			`id_estado_civil_usuario_fk`, `cod_departamento_usuario_fk`, `cod_municipio_usuario_fk`, `direccion_usuario`, 
+			`foto_usuario`, `fecha_registro_usuario`, `estado_usuario`, `id_rol_usuario_fk`, 
+			`id_cargo_usuario_fk`, `id_area_usuario_fk`,
+			`cod_hospital_usuario_fk`, `cod_eps_usuario_fk`
+		) VALUES 
+		(1, '1061987654', 'TI', 'santiago.gomez@soy.sena.edu.co', '3124567890', '3159876543', '781f7e88d2ae418f37d1a19436875f75d082b8b6a41be74e02b6ccf4e5b04c16', 'Santiago', 'Gómez López', 'M', 'O+', '2009-05-14', 1, '000019', '019001', 'Calle 5 # 10-25 Barrio Centro', NULL, '2026-02-10', 1, 1, 51, 8, 'HOS001', 'EPS001'),
+		(2, '1061234567', 'CC', 'carlos.mendoza@sena.edu.co', '3101234567', '3117654321', '781f7e88d2ae418f37d1a19436875f75d082b8b6a41be74e02b6ccf4e5b04c16', 'Carlos Alberto', 'Mendoza Rodríguez', 'M', 'A+', '1995-11-20', 2, '000019', '019001', 'Carrera 9 # 18N-42 Barrio Valencia', NULL, '2026-01-15', 1, 2, 31, 8, 'HOS002', 'EPS002'),
+		(3, '25289012', 'CC', 'marta.perez@sena.edu.co', '3189012345', '3201239876', '781f7e88d2ae418f37d1a19436875f75d082b8b6a41be74e02b6ccf4e5b04c16', 'Marta Elena', 'Pérez Quintero', 'F', 'B+', '1974-08-03', 2, '000019', '019001', 'Calle 25N # 6A-12 Barrio La Estancia', NULL, '2026-01-10', 1, 3, 28, 5, 'HOS003', 'EPS003'),
+		(4, '1061876543', 'CC', 'andres.vargas@sena.edu.co', '3176543210', '3165432109', '781f7e88d2ae418f37d1a19436875f75d082b8b6a41be74e02b6ccf4e5b04c16', 'Andrés Felipe', 'Vargas Muñoz', 'M', 'O-', '2002-03-28', 1, '000019', '019001', 'Carrera 6 # 12N-30 Barrio Caldas', NULL, '2026-01-05', 1, 4, 15, 8, 'HOS001', 'EPS001');
         
-	INSERT OR IGNORE INTO `estados_contacto` (`id_estado_contacto_pk`, `nombre_estado`) VALUES
+	INSERT IGNORE INTO `rol_centro` ( `id_rol_fk`, `id_centro_fk`) VALUES
+	(1, 4), 
+	(2, 4), 
+	(3, 4), 
+	(4, 4); 
+    
+	INSERT IGNORE INTO `estados_contacto` (`id_estado_contacto_pk`, `nombre_estado`) VALUES
 	(1, 'Pendiente'),
 	(2, 'En proceso'),
 	(3, 'Respondido'),
 	(4, 'Archivado'),
 	(5, 'Spam');
 
-	INSERT OR IGNORE INTO `entrenadores` (`id_entrenador_pk`, `id_usuario_entrenador_fk`, `id_especialidad_entrenador_fk`, `estado_entrenador`) VALUES (1, 2, 1, 1);
+	INSERT IGNORE INTO `entrenadores` (`id_entrenador_pk`, `id_usuario_entrenador_fk`, `id_especialidad_entrenador_fk`, `estado_entrenador`) VALUES (1, 2, 1, 1);
         
-	INSERT OR IGNORE INTO `administradores` (`id_administrador_pk`, `id_usuario_administrador_fk`, `id_nivel_acceso_administrador_fk`, `estado_administrador`) VALUES (1, 4, 1, 1);
+	INSERT IGNORE INTO `administradores` (`id_administrador_pk`, `id_usuario_administrador_fk`, `id_nivel_acceso_administrador_fk`, `estado_administrador`) VALUES (1, 4, 1, 1);
 
-	INSERT OR IGNORE INTO `funcionarios` (`id_funcionario_pk`, `id_usuario_funcionario_fk`, `id_dependencia_funcionario_fk`, `id_estado_funcionario_fk`) VALUES (1, 3, 1, 1);
+	INSERT IGNORE INTO `funcionarios` (`id_funcionario_pk`, `id_usuario_funcionario_fk`, `id_dependencia_funcionario_fk`, `id_estado_funcionario_fk`) VALUES (1, 3, 1, 1);
 
-	INSERT OR IGNORE INTO `programas_formacion` (`id_programa_pk`, `cod_programa`, `nombre_programa`, `id_requisito_programa_fk`, `duracion_programa`, `id_centro_formacion_programa_fk`, `id_nivel_formacion_programa_fk`, `estado_programa`) VALUES
+	INSERT IGNORE INTO `programas_formacion` (`id_programa_pk`, `cod_programa`, `nombre_programa`, `id_requisito_programa_fk`, `duracion_programa`, `id_centro_formacion_programa_fk`, `id_nivel_formacion_programa_fk`, `estado_programa`) VALUES
 		(1, '112005', 'GESTIÓN DEL TALENTO HUMANO', 2, 18, 1, 2, 1),
 		(2, '121523', 'COORDINACION DE PROCESOS LOGISTICOS', 2, 12, 2, 2, 1),
 		(3, '123102', 'GESTION CONTABLE Y FINANCIERA', 4, 30, 1, 2, 1),
@@ -2073,7 +2341,7 @@ def init_db():
 		(51, '961520', 'PROCESOS DE PANADERIA', 4, 6, 1, 3, 1),
 		(52, '961521', 'PRODUCCION DE LECHES HIGIENIZADAS', 4, 30, 1, 2, 1);
 
-    INSERT OR IGNORE INTO `fichas_formacion` (
+    INSERT IGNORE INTO `fichas_formacion` (
 		`id_ficha_formacion_pk`, `numero_ficha`, `id_programa_ficha_fk`, `id_jornada_ficha_fk`, 
 		`id_sede_ficha_fk`, `fecha_inicio_ficha`, `fecha_fin_ficha`, `estado_ficha`, 
 		`id_modalidad_ficha_fk`, `id_instructor_lider_ficha_fk`
@@ -2083,7 +2351,7 @@ def init_db():
 	(3, '2671236', 3, 1, 1, '2026-02-10', '2028-02-10', 1, 1, 1),
 	(4, '2671237', 4, 3, 3, '2026-03-01', '2027-09-01', 1, 2, 1);
         
-	INSERT OR IGNORE INTO `fichas_usuarios` (
+	INSERT IGNORE INTO `fichas_usuarios` (
 		`id_ficha_usuario_pk`, `id_ficha_fk`, `id_usuario_ficha_fk`, `fecha_inscripcion`
 	) VALUES 
 	(1, 1, 1, '2026-02-10'),
@@ -2091,16 +2359,16 @@ def init_db():
 	(3, 3, 3, '2026-01-10'),
 	(4, 4, 1, '2026-02-12');
 
-	INSERT OR IGNORE INTO `aprendices` 
+	INSERT IGNORE INTO `aprendices` 
 	(`id_aprendiz_pk`, `id_usuario_aprendiz_fk`, `id_estado_aprendiz_fk`) 
 	VALUES (1, 1, 1);
-	INSERT OR IGNORE INTO `estados_maquina` (`id_estado_maquina_pk`, `nombre_estado_maquina`) VALUES 
+	INSERT IGNORE INTO `estados_maquina` (`id_estado_maquina_pk`, `nombre_estado_maquina`) VALUES 
 		(1, 'Disponible'),
 		(2, 'En Mantenimiento'),
 		(3, 'Fuera de Servicio'),
 		(4, 'Inactiva');
         
-	INSERT OR IGNORE INTO `maquinas` (`id_maquina_pk`, `cod_inventario`, `nombre_maquina`, `id_estado_maquina_fk`, `id_tipo_maquina_fk`, `descripcion_maquina`) VALUES
+	INSERT IGNORE INTO `maquinas` (`id_maquina_pk`, `cod_inventario`, `nombre_maquina`, `id_estado_maquina_fk`, `id_tipo_maquina_fk`, `descripcion_maquina`) VALUES
 		(1, 'MQ-001', 'Cinta de correr', 1, 1, 'Cardio de bajo impacto'),
 		(2, 'MQ-002', 'Bicicleta estática', 1, 1, 'Cardio sentado'),
 		(3, 'MQ-003', 'Elíptica', 1, 1, 'Cardio de cuerpo completo'),
@@ -2120,7 +2388,7 @@ def init_db():
 		(17, 'MQ-017', 'TRX', 1, 4, 'Entrenamiento en suspensión'),
 		(18, 'MQ-018', 'Kettlebell 16kg', 1, 4, 'Peso libre funcional');
 
-	INSERT OR IGNORE INTO `musculos` (`id_musculo_pk`, `nombre_musculo`, `decripcion_musculo`, `id_parte_cuerpo_musculo_fk`) VALUES
+	INSERT IGNORE INTO `musculos` (`id_musculo_pk`, `nombre_musculo`, `decripcion_musculo`, `id_parte_cuerpo_musculo_fk`) VALUES
 		(1, 'Pectoral mayor', 'Músculo principal del pecho', 7),
 		(2, 'Dorsal ancho', 'Músculo grande de la espalda', 6),
 		(3, 'Deltoides', 'Músculo del hombro', 4),
@@ -2159,7 +2427,7 @@ def init_db():
 	(20, 'Remo invertido TRX', 'Remo en suspensión', 'https://youtube.com/trxremo', 17, 2),
 	(21, 'Swing con kettlebell', 'Balanceo de kettlebell', 'https://youtube.com/swing', 18, 9);
 
-	INSERT OR IGNORE INTO `ejercicios_musculo` (`id_ejercicio_musculo_pk`, `id_ejercicio_fk`, `id_musculo_fk`, `id_tipo_participacion_musculo_fk`) VALUES
+	INSERT IGNORE INTO `ejercicios_musculo` (`id_ejercicio_musculo_pk`, `id_ejercicio_fk`, `id_musculo_fk`, `id_tipo_participacion_musculo_fk`) VALUES
 		(1, 1, 1, 1),
 		(2, 1, 5, 2),
 		(3, 1, 3, 2),
@@ -2195,13 +2463,13 @@ def init_db():
 		(33, 19, 9, 2),
 		(34, 20, 2, 1);
         
-    INSERT OR IGNORE INTO `estados_asignacion` (`id_estado_asignacion_pk`, `nombre_estado_asignacion`) VALUES 
+    INSERT IGNORE INTO `estados_asignacion` (`id_estado_asignacion_pk`, `nombre_estado_asignacion`) VALUES 
 		(1, 'Asignada'),
 		(2, 'Pendiente'),
 		(3, 'Completada'),
 		(4, 'Cancelada');
         
-    INSERT OR IGNORE INTO `estados_seguimiento` (`id_estado_seguimiento_pk`, `nombre_estado_seguimiento`) VALUES 
+    INSERT IGNORE INTO `estados_seguimiento` (`id_estado_seguimiento_pk`, `nombre_estado_seguimiento`) VALUES 
 		(1, 'Activo'),
 		(2, 'En Pausa'),
 		(3, 'Finalizado'),

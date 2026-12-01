@@ -131,21 +131,8 @@ session_start();
                         </div>
                     </li>
 
-                    <!-- Opción con submenú: Configuración -->
-                    <li class="nav-item">
-                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subConfig" role="button"
-                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subConfig">
-                            <i class="bi bi-gear"></i> Configuración
-                            <i class="bi bi-chevron-down ms-auto"></i>
-                        </a>
-                        <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
-                            <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="../configuracion/areas.php">Áreas</a></li>
-                                <li><a class="nav-link text-white small" href="../configuracion/cargos.php">Cargos</a></li>
-                                <li><a class="nav-link text-white small" href="../configuracion/centros.php">Centros</a></li>
-                            </ul>
-                        </div>
-                    </li>
+
+
                 </ul>
 
                 <!-- Pie del menú: usuario y salir -->
@@ -246,7 +233,7 @@ session_start();
                             Emergencia / Acudiente</label>
                         <input type="tel" id="contactoEmergencia" class="form-control border-success text-success">
                     </div>
-                    
+
 
                     <div class="border border-success rounded-4 p-3">
                         <div class="d-flex align-items-center gap-2 fw-bold text-success mb-1">

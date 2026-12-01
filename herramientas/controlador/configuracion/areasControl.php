@@ -42,10 +42,12 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
     }
     function redirigirInicio(): void
     {
-        header('Location: ../../index.php');
+        /* Ajustar la ruta según la organización de carpetas del proyecto */
+        header('Location: ../../../index.php');
         exit;
     }
-    include('../include/conex.php');
+    /* Ajustar la ruta según la organización de carpetas del proyecto */
+    include('../../include/conex.php');
     ini_set('session.cookie_httponly', 1);
     ini_set('session.use_strict_mode', 1);
     ini_set('session.cookie_secure', 1);
@@ -67,23 +69,23 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                     }
                     $estado = '0';
                     $query = "SELECT nombreArea 
-                                FROM area
+                                FROM areas
                                 WHERE nombreArea = ?";
                     $resultQuery = $conexion->prepare($query);
                     $resultQuery->bind_param("s", $txtArea);
                     $resultQuery->execute();
-                    $vector = $resultQuery->get_result();                    
+                    $vector = $resultQuery->get_result();
                     while ($datos_fila = $vector->fetch_assoc()) {
                         $estado = '1';
-                    }           
-                    if($estado=='0')   {
-                    /*$query = "";*/
-                    $resultQuery = $conexion->prepare($query);
-                    $resultQuery->bind_param("s", $txtArea);
-                    $resultQuery->execute();
-                    $vector = $resultQuery->get_result();     
-                    } 
-                    echo $estado;   
+                    }
+                    if ($estado == '0') {
+                        $query = "INSERT INTO areas (nombreArea) VALUES (?)";
+                        $resultQuery = $conexion->prepare($query);
+                        $resultQuery->bind_param("s", $txtArea);
+                        $resultQuery->execute();
+                        $vector = $resultQuery->get_result();
+                    }
+                    echo $estado;
                     $resultQuery->close();
                     break;
                 default:

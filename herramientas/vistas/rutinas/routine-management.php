@@ -132,21 +132,8 @@ session_start();
                         </div>
                     </li>
 
-                    <!-- Opción con submenú: Configuración -->
-                    <li class="nav-item">
-                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subConfig" role="button"
-                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subConfig">
-                            <i class="bi bi-gear"></i> Configuración
-                            <i class="bi bi-chevron-down ms-auto"></i>
-                        </a>
-                        <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
-                            <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="../configuracion/areas.php">Áreas</a></li>
-                                <li><a class="nav-link text-white small" href="../configuracion/cargos.php">Cargos</a></li>
-                                <li><a class="nav-link text-white small" href="../configuracion/centros.php">Centros</a></li>
-                            </ul>
-                        </div>
-                    </li>
+
+
                 </ul>
 
                 <!-- Pie del menú: usuario y salir -->
@@ -267,7 +254,7 @@ session_start();
                                 <div class="col-md-3 mb-1">
                                     <label for="series_rutina"
                                         class="form-label fw-semibold text-success">Series</label>
-                                    <input type="number" id="series_rutina" name="series_rutina" 
+                                    <input type="number" id="series_rutina" name="series_rutina"
                                         class="form-control bg-white text-success border-success" placeholder="Ej. 4"
                                         title="Digite el número de series">
                                 </div>
@@ -275,15 +262,15 @@ session_start();
                                 <div class="col-md-3 mb-1">
                                     <label for="repeticiones_rutina"
                                         class="form-label fw-semibold text-success">Repeticiones</label>
-                                    <input type="number" id="repeticiones_rutina" name="repeticiones_rutina" 
-                                        class="form-control bg-white text-success border-success"
-                                        placeholder="Ej. 12" title="Digite el número de repeticiones">
+                                    <input type="number" id="repeticiones_rutina" name="repeticiones_rutina"
+                                        class="form-control bg-white text-success border-success" placeholder="Ej. 12"
+                                        title="Digite el número de repeticiones">
                                 </div>
 
                                 <div class="col-md-3 mb-1">
                                     <label for="carga_rutina" class="form-label fw-semibold text-success">Carga
                                         (kg)</label>
-                                    <input type="number"  id="carga_rutina" name="carga_rutina"
+                                    <input type="number" id="carga_rutina" name="carga_rutina"
                                         class="form-control bg-white text-success border-success"
                                         placeholder="Ej. 40.00" title="Digite la carga en kilogramos (opcional)">
                                 </div>
@@ -291,8 +278,9 @@ session_start();
                                 <div class="col-md-3 mb-1">
                                     <label for="descanso_segundos" class="form-label fw-semibold text-success">Descanso
                                         (s)</label>
-                                    <input type="number" id="descanso_segundos" name="descanso_segundos"  class="form-control bg-white text-success border-success"
-                                        placeholder="Ej. 60" title="Digite el tiempo de descanso en segundos">
+                                    <input type="number" id="descanso_segundos" name="descanso_segundos"
+                                        class="form-control bg-white text-success border-success" placeholder="Ej. 60"
+                                        title="Digite el tiempo de descanso en segundos">
                                 </div>
                             </div>
                         </div>

@@ -68,7 +68,8 @@ session_start();
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
                                 <li><a class="nav-link text-white small" href="../../rutinas/coach-routines.php">Mis
                                         Rutinas - Entrenador</a></li>
-                                <li><a class="nav-link text-white small" href="../../rutinas/coach-assign-routines.php">Asignación de
+                                <li><a class="nav-link text-white small"
+                                        href="../../rutinas/coach-assign-routines.php">Asignación de
                                         Rutinas</a></li>
                                 <li><a class="nav-link text-white small"
                                         href="../../rutinas/routine-management.php">Gestión de Rutinas</a></li>
@@ -132,7 +133,7 @@ session_start();
                         </div>
                     </li>
 
-                    <!-- Opción con submenú: Configuración -->
+
                     <li class="nav-item">
                         <a class="nav-link text-white d-flex align-items-center gap-2" href="#subConfig" role="button"
                             data-bs-toggle="collapse" aria-expanded="false" aria-controls="subConfig">
@@ -141,9 +142,12 @@ session_start();
                         </a>
                         <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="../../configuracion/areas.php">Áreas</a></li>
-                                <li><a class="nav-link text-white small" href="../../configuracion/cargos.php">Cargos</a></li>
-                                <li><a class="nav-link text-white small" href="../../configuracion/centros.php">Centros</a></li>
+                                <li><a class="nav-link text-white small" href="../../configuracion/areas.php">Áreas</a>
+                                </li>
+                                <li><a class="nav-link text-white small"
+                                        href="../../configuracion/cargos.php">Cargos</a></li>
+                                <li><a class="nav-link text-white small"
+                                        href="../../configuracion/centros.php">Centros</a></li>
                             </ul>
                         </div>
                     </li>

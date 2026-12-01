@@ -135,7 +135,7 @@ session_start();
                         </div>
                     </li>
 
-                    <!-- Opción con submenú: Configuración -->
+
                     <li class="nav-item">
                         <a class="nav-link text-white d-flex align-items-center gap-2" href="#subConfig" role="button"
                             data-bs-toggle="collapse" aria-expanded="false" aria-controls="subConfig">
@@ -144,9 +144,12 @@ session_start();
                         </a>
                         <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="../../configuracion/areas.php">Áreas</a></li>
-                                <li><a class="nav-link text-white small" href="../../configuracion/cargos.php">Cargos</a></li>
-                                <li><a class="nav-link text-white small" href="../../configuracion/centros.php">Centros</a></li>
+                                <li><a class="nav-link text-white small" href="../../configuracion/areas.php">Áreas</a>
+                                </li>
+                                <li><a class="nav-link text-white small"
+                                        href="../../configuracion/cargos.php">Cargos</a></li>
+                                <li><a class="nav-link text-white small"
+                                        href="../../configuracion/centros.php">Centros</a></li>
                             </ul>
                         </div>
                     </li>
@@ -178,7 +181,8 @@ session_start();
                                 asistencia</label>
                             <input type="search" class="form-control bg-white text-success border-success"
                                 id="buscarAsistencia" name="buscarAsistencia"
-                                placeholder="Buscar por aprendiz, entrenador, rutina o fecha..." title="Digite el nombre del aprendiz, entrenador, rutina o fecha para buscar la asistencia">
+                                placeholder="Buscar por aprendiz, entrenador, rutina o fecha..."
+                                title="Digite el nombre del aprendiz, entrenador, rutina o fecha para buscar la asistencia">
                         </div>
                         <div class="col-md-3 d-grid">
                             <button type="button" id="btnBuscarAsistencia" class="btn btn-success text-white">
@@ -230,7 +234,8 @@ session_start();
                                     <label for="fecha_asistencia" class="form-label fw-semibold text-success">Fecha y
                                         hora</label>
                                     <input type="datetime-local" id="fecha_asistencia" name="fecha_asistencia"
-                                        class="form-control bg-white text-success border-success" style="cursor:text;" title="Seleccione la fecha y hora de la asistencia">
+                                        class="form-control bg-white text-success border-success" style="cursor:text;"
+                                        title="Seleccione la fecha y hora de la asistencia">
                                 </div>
 
                                 <div class="col-md-6 mb-1">
@@ -321,7 +326,8 @@ session_start();
                     <div class="mb-3">
                         <label for="correo" class="form-label fw-semibold text-success">Correo Electrónico
                             Institucional</label>
-                        <input type="email" id="correo" class="form-control border-success text-success" title="Digite el correo electrónico institucional del usuario">
+                        <input type="email" id="correo" class="form-control border-success text-success"
+                            title="Digite el correo electrónico institucional del usuario">
                     </div>
 
                     <div class="mb-3">

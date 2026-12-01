@@ -59,7 +59,7 @@ def mysql_to_sqlite(sql_script: str) -> str:
 
     # 7. INSERT OR IGNORE
     sql_script = re.sub(
-        r"INSERT INTO",
+        r"INSERT\s+(?:OR\s+IGNORE\s+|IGNORE\s+)?INTO",
         "INSERT OR IGNORE INTO",
         sql_script,
         flags=re.IGNORECASE,
