@@ -200,9 +200,9 @@ session_start();
             </div>
 
             <!-- Inicio de modal registro asistencia -->
-            <div class="modal fade" id="modalAsistencias" tabindex="-1" aria-labelledby="modalAsistenciasLabel"
-                aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
+            <div class="modal fade" data-bs-backdrop="static" id="modalAsistencias" tabindex="-1"
+                aria-labelledby="modalAsistenciasLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                     <div class="modal-content bg-white text-success border-success">
                         <div class="modal-header bg-white text-success border-success">
                             <h5 class="modal-title text-success" id="modalAsistenciasLabel">Registrar asistencia</h5>
@@ -210,15 +210,6 @@ session_start();
                                 aria-label="Cerrar"></button>
                         </div>
                         <div class="modal-body bg-white text-success">
-
-                            <div class="mb-3">
-                                <label for="id_entrenador_asistencia_fk"
-                                    class="form-label fw-semibold text-success">Entrenador</label>
-                                <select id="id_entrenador_asistencia_fk" name="id_entrenador_asistencia_fk"
-                                    class="form-select bg-white text-success border-success" style="cursor: pointer;">
-                                    <option value="">Seleccione...</option>
-                                </select>
-                            </div>
 
                             <div class="mb-3">
                                 <label for="id_rutina_asistencia_fk"
@@ -229,26 +220,13 @@ session_start();
                                 </select>
                             </div>
 
-                            <div class="row g-2">
-                                <div class="col-md-6 mb-1">
-                                    <label for="fecha_asistencia" class="form-label fw-semibold text-success">Fecha y
-                                        hora</label>
-                                    <input type="datetime-local" id="fecha_asistencia" name="fecha_asistencia"
-                                        class="form-control bg-white text-success border-success" style="cursor:text;"
-                                        title="Seleccione la fecha y hora de la asistencia">
-                                </div>
-
-                                <div class="col-md-6 mb-1">
-                                    <label for="estado_asistencia" class="form-label fw-semibold text-success">Estado de
-                                        asistencia</label>
-                                    <select id="estado_asistencia" name="estado_asistencia"
-                                        class="form-select bg-white text-success border-success"
-                                        style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
-                                        <option value="1">Asistió</option>
-                                        <option value="0">No asistió</option>
-                                    </select>
-                                </div>
+                            <div class="mb-3">
+                                <label for="id_horario_asistencia_fk"
+                                    class="form-label fw-semibold text-success">Horario</label>
+                                <select id="id_horario_asistencia_fk" name="id_horario_asistencia_fk"
+                                    class="form-select bg-white text-success border-success" style="cursor: pointer;">
+                                    <option value="">Seleccione...</option>
+                                </select>
                             </div>
                         </div>
                         <div class="modal-footer bg-white text-success border-success">
@@ -267,7 +245,8 @@ session_start();
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
@@ -369,7 +348,9 @@ session_start();
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Librería de alertas SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="../../../js/seguimiento/attendance/staff-attendance.js" defer></script>
     <script type="text/javascript" src="../../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../../js/reveal.js" defer></script>
 </body>

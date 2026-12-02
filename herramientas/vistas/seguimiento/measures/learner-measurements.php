@@ -134,24 +134,6 @@ session_start();
                         </div>
                     </li>
 
-
-                    <li class="nav-item">
-                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subConfig" role="button"
-                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subConfig">
-                            <i class="bi bi-gear"></i> Configuración
-                            <i class="bi bi-chevron-down ms-auto"></i>
-                        </a>
-                        <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
-                            <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="../../configuracion/areas.php">Áreas</a>
-                                </li>
-                                <li><a class="nav-link text-white small"
-                                        href="../../configuracion/cargos.php">Cargos</a></li>
-                                <li><a class="nav-link text-white small"
-                                        href="../../configuracion/centros.php">Centros</a></li>
-                            </ul>
-                        </div>
-                    </li>
                 </ul>
 
                 <!-- Pie del menú: usuario y salir -->
@@ -180,7 +162,8 @@ session_start();
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
@@ -283,7 +266,9 @@ session_start();
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Librería de alertas SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="../../../js/seguimiento/measures/learner-measurements.js" defer></script>
     <script type="text/javascript" src="../../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../../js/reveal.js" defer></script>
 </body>

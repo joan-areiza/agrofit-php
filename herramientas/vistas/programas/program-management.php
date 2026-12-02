@@ -151,9 +151,12 @@ session_start();
                         </a>
                         <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="../configuracion/areas.php">Áreas</a></li>
-                                <li><a class="nav-link text-white small" href="../configuracion/cargos.php">Cargos</a></li>
-                                <li><a class="nav-link text-white small" href="../configuracion/centros.php">Centros</a></li>
+                                <li><a class="nav-link text-white small" href="../configuracion/areas.php">Áreas</a>
+                                </li>
+                                <li><a class="nav-link text-white small" href="../configuracion/cargos.php">Cargos</a>
+                                </li>
+                                <li><a class="nav-link text-white small" href="../configuracion/centros.php">Centros</a>
+                                </li>
                             </ul>
                         </div>
                     </li>
@@ -205,9 +208,9 @@ session_start();
             </div>
 
             <!-- Inicio de modal gestion programa -->
-            <div class="modal fade" id="modalProgramas" tabindex="-1" aria-labelledby="modalProgramasLabel"
-                aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
+            <div class="modal fade" data-bs-backdrop="static" id="modalProgramas" tabindex="-1"
+                aria-labelledby="modalProgramasLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                     <div class="modal-content bg-white text-success border-success">
                         <div class="modal-header bg-white text-success border-success">
                             <h5 class="modal-title text-success" id="modalProgramasLabel">Registrar programa</h5>
@@ -272,7 +275,7 @@ session_start();
                             </div>
 
                             <div class="row g-2">
-                                <div class="col-md-6 mb-1">
+                                <div class="col-md-12 mb-1">
                                     <label for="id_centro_formacion_programa_fk"
                                         class="form-label fw-semibold text-success">Centro de
                                         formación</label>
@@ -284,18 +287,6 @@ session_start();
                                         <option value="2">Centro de Teleinformática y Producción Industrial</option>
                                         <option value="3">Centro de Comercio y Servicios</option>
                                         <option value="4">Centro de Biotecnología Industrial</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-6 mb-1">
-                                    <label for="estado_programa"
-                                        class="form-label fw-semibold text-success">Estado</label>
-                                    <select id="estado_programa" name="estado_programa"
-                                        class="form-select bg-white text-success border-success"
-                                        style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
-                                        <option value="1">Activo</option>
-                                        <option value="0">Inactivo</option>
                                     </select>
                                 </div>
                             </div>
@@ -315,7 +306,8 @@ session_start();
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
@@ -401,7 +393,9 @@ session_start();
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Librería de alertas SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="../../js/programas/program-management.js" defer></script>
     <script type="text/javascript" src="../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../js/reveal.js" defer></script>
 </body>

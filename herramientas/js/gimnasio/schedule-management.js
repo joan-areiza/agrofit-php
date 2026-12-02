@@ -1,51 +1,81 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const pista = document.getElementById('carruselPista');
-    const tarjetas = Array.from(pista.children);
-    const btnPrev = document.getElementById('btnPrev');
-    const btnNext = document.getElementById('btnNext');
-    const contenedorIndicadores = document.getElementById('carruselIndicadores');
-    
-    let indiceActual = 0;
-
-    // Crear puntos indicadores
-    tarjetas.forEach((_, idx) => {
-        const punto = document.createElement('span');
-        punto.classList.add('punto-indicador');
-        if (idx === 0) punto.classList.add('activo');
-        punto.addEventListener('click', () => irASlide(idx));
-        contenedorIndicadores.appendChild(punto);
-    });
-
-    const puntos = Array.from(contenedorIndicadores.children);
-
-    function actualizarCarrusel() {
-        // En pantallas pequeñas funciona como carrusel, en grandes mantiene la cuadrícula 2x2
-        if (window.innerWidth <= 850) {
-            pista.style.transform = `translateX(-${indiceActual * 100}%)`;
+$(document).ready(function () {
+    /*https://www.tutorialrepublic.com/faq/how-to-close-a-bootstrap-modal-window-using-jquery.php*/
+    $("#btnGuardarHorario").click(function () {
+        if ($("#id_jornada_horario_fk").val() == "") {
+            Swal.fire({
+                title: "Mensaje del sistema",
+                text: "Debe ingresar el nombre del horario"
+            });
+            $("#id_jornada_horario_fk").focus();
         } else {
-            pista.style.transform = 'translateX(0)';
+            /*alert("Todo listo para enviar el formulario.")*/
+            if ($("#cupo_maximo_horario").val() == "") {
+                Swal.fire({
+                    title: "Mensaje del sistema",
+                    text: "Debe ingresar el cupo máximo del horario"
+                });
+                $("#cupo_maximo_horario").focus();
+            } else {
+                if ($("#hora_inicio_horario").val() == "") {
+                    Swal.fire({
+                        title: "Mensaje del sistema",
+                        text: "Debe ingresar la hora de inicio del horario"
+                    });
+                    $("#hora_inicio_horario").focus();
+                } else {
+                    if ($("#hora_fin_horario").val() == "") {
+                        Swal.fire({
+                            title: "Mensaje del sistema",
+                            text: "Debe ingresar la hora de fin del horario"
+                        });
+                        $("#hora_fin_horario").focus();
+                    } else {
+                        if ($("#id_entrenador_horario_fk").val() == "") {
+                            Swal.fire({
+                                title: "Mensaje del sistema",
+                                text: "Debe ingresar el entrenador del horario"
+                            });
+                            $("#id_entrenador_horario_fk").focus();
+                        } else {
+
+                            $.ajax({
+                                /* Ajustar la ruta según la organización de carpetas del proyecto*/
+                                url: "../../controlador/gimnasio/schedule-management.php",
+                                type: "POST",
+                                data: {
+                                    opcion: "cargarHorarios",
+                                    id_jornada_horario_fk: $("#id_jornada_horario_fk").val(),
+                                    cupo_maximo_horario: $("#cupo_maximo_horario").val(),
+                                    hora_inicio_horario: $("#hora_inicio_horario").val(),
+                                    hora_fin_horario: $("#hora_fin_horario").val(),
+                                    id_entrenador_horario_fk: $("#id_entrenador_horario_fk").val()
+                                },
+                                success: function (response) {
+                                    var estado = String(response).trim();
+                                    if (estado === "0") {
+                                        // Close modal on button click
+                                        $("#modalHorarios").modal('hide');
+                                        Swal.fire({
+                                            title: "Mensaje del Sistema",
+                                            text: "Registro realizado con exito.."
+                                        });
+                                    }
+                                    if (estado === "1") {
+                                        Swal.fire({
+                                            title: "Mensaje del Sistema",
+                                            text: "El horario ya existe."
+                                        });
+                                    }
+                                },
+                                error: function (xhr) {
+                                    alert("Error " + xhr.status + ": " + xhr.responseText);
+                                }
+                            });
+
+                        }
+                    }
+                }
+            }
         }
-
-        puntos.forEach((punto, idx) => {
-            punto.classList.toggle('activo', idx === indiceActual);
-        });
-    }
-
-    function irASlide(indice) {
-        indiceActual = indice;
-        actualizarCarrusel();
-    }
-
-    btnNext.addEventListener('click', () => {
-        indiceActual = (indiceActual + 1) % tarjetas.length;
-        actualizarCarrusel();
     });
-
-    btnPrev.addEventListener('click', () => {
-        indiceActual = (indiceActual - 1 + tarjetas.length) % tarjetas.length;
-        actualizarCarrusel();
-    });
-
-    // Escucha de cambio de tamaño corregida pasándole directamente la función callback
-    window.addEventListener('resize', actualizarCarrusel);
 });

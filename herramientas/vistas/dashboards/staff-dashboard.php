@@ -160,7 +160,8 @@ session_start();
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
@@ -262,7 +263,9 @@ session_start();
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Librería de alertas SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="../../js/dashboards/staff-dashboard.js" defer></script>
     <script type="text/javascript" src="../../../herramientas/js/logout.js" defer></script>
     <script type="text/javascript" src="../../../herramientas/js/reveal.js" defer></script>
 </body>

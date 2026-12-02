@@ -92,9 +92,8 @@ session_start();
 
                     <!-- Opción con submenú: Usuarios -->
                     <li class="nav-item">
-                        <a class="nav-link text-white d-flex align-items-center gap-2"
-                            href="#subUsuarios" role="button" data-bs-toggle="collapse" aria-expanded="false"
-                            aria-controls="subUsuarios">
+                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subUsuarios" role="button"
+                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subUsuarios">
                             <i class="bi bi-people"></i> Usuarios
                             <i class="bi bi-chevron-down ms-auto"></i>
                         </a>
@@ -144,16 +143,20 @@ session_start();
 
                     <!-- Opción con submenú: Configuración -->
                     <li class="nav-item">
-                        <a class="nav-link active bg-white text-success d-flex align-items-center gap-2" href="#subConfig" role="button"
-                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subConfig">
+                        <a class="nav-link active bg-white text-success d-flex align-items-center gap-2"
+                            href="#subConfig" role="button" data-bs-toggle="collapse" aria-expanded="false"
+                            aria-controls="subConfig">
                             <i class="bi bi-gear"></i> Configuración
                             <i class="bi bi-chevron-down ms-auto"></i>
                         </a>
                         <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="../configuracion/areas.php">Áreas</a></li>
-                                <li><a class="nav-link text-white small" href="../configuracion/cargos.php">Cargos</a></li>
-                                <li><a class="nav-link text-white small" href="../configuracion/centros.php">Centros</a></li>
+                                <li><a class="nav-link text-white small" href="../configuracion/areas.php">Áreas</a>
+                                </li>
+                                <li><a class="nav-link text-white small" href="../configuracion/cargos.php">Cargos</a>
+                                </li>
+                                <li><a class="nav-link text-white small" href="../configuracion/centros.php">Centros</a>
+                                </li>
                             </ul>
                         </div>
                     </li>
@@ -184,8 +187,7 @@ session_start();
                             <label for="buscarArea" class="form-label fw-semibold text-success">Buscar
                                 area</label>
                             <input type="search" class="form-control bg-white text-success border-success"
-                                id="buscarArea" name="buscarArea"
-                                placeholder="Buscar area por nombre"
+                                id="buscarArea" name="buscarArea" placeholder="Buscar area por nombre"
                                 title="Escriba el nombre del area para buscar">
                         </div>
                         <div class="col-md-3 d-grid">
@@ -204,9 +206,9 @@ session_start();
             </div>
 
             <!-- Inicio de modal areas -->
-            <div class="modal fade" id="modalArea" tabindex="-1" aria-labelledby="modalAreaLabel"
-                aria-hidden="true">
-                <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal fade" data-bs-backdrop="static" id="modalArea" tabindex="-1"
+                aria-labelledby="modalAreaLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                     <div class="modal-content bg-white text-success border-success">
                         <div class="modal-header bg-white text-success border-success">
                             <h5 class="modal-title text-success" id="modalAreaLabel">Registrar area
@@ -215,12 +217,31 @@ session_start();
                                 aria-label="Cerrar"></button>
                         </div>
                         <div class="modal-body bg-white text-success">
-                            <div class="col-md-8">
-                                <label for="txtArea" class="form-label">Nombre del área</label>
-                                <!-- stopPropagation permite escribir aunque el body tenga onkeydown="return false" -->
-                                <input type="text" class="form-control" id="txtArea" name="txtArea"
-                                        placeholder="Escriba el nombre del área" onkeydown="event.stopPropagation()">
-			                </div>
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="txtArea"
+                                        class="form-label fw-semibold text-success">Nombre del área</label>
+                                    <!-- stopPropagation permite escribir aunque el body tenga onkeydown="return false" -->
+                                    <input type="text" class="form-control bg-white text-success border-success"
+                                        id="txtArea" name="txtArea" placeholder="Escriba el nombre del área"
+                                        onkeydown="event.stopPropagation()">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="codCentro_FK"
+                                        class="form-label fw-semibold text-success">Centro de formación</label>
+                                    <select id="codCentro_FK" name="codCentro_FK"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;" title="Seleccione el centro de formación">
+                                        <option value="" selected>Seleccione un centro de formación</option>
+                                        <option value="9113">Centro Agropecuario</option>
+                                        <option value="9103">Centro para el Desarrollo Agroecológico y Agroindustrial</option>
+                                        <option value="9105">Centro Internacional Náutico, Fluvial y Portuario</option>
+                                        <option value="9111">Centro Minero</option>
+                                        <option value="9114">Centro Biotecnológico del Caribe</option>
+                                    </select>
+                                </div>
+                            </div>
                         </div>
                         <div class="modal-footer bg-white text-success border-success">
                             <button type="button" class="btn btn-danger text-white"
@@ -239,7 +260,8 @@ session_start();
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
@@ -327,7 +349,7 @@ session_start();
     <!-- Librería de alertas SweetAlert2 -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    
+
     <script type="text/javascript" src="../../js/configuracion/areas.js" defer></script>
     <script type="text/javascript" src="../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../js/reveal.js" defer></script>

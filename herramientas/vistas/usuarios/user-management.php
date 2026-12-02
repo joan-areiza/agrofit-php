@@ -151,9 +151,12 @@ session_start();
                         </a>
                         <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="../configuracion/areas.php">Áreas</a></li>
-                                <li><a class="nav-link text-white small" href="../configuracion/cargos.php">Cargos</a></li>
-                                <li><a class="nav-link text-white small" href="../configuracion/centros.php">Centros</a></li>
+                                <li><a class="nav-link text-white small" href="../configuracion/areas.php">Áreas</a>
+                                </li>
+                                <li><a class="nav-link text-white small" href="../configuracion/cargos.php">Cargos</a>
+                                </li>
+                                <li><a class="nav-link text-white small" href="../configuracion/centros.php">Centros</a>
+                                </li>
                             </ul>
                         </div>
                     </li>
@@ -205,9 +208,9 @@ session_start();
             </div>
 
             <!-- Inicio de modal gestion usuario -->
-            <div class="modal fade" id="modalUsuarios" tabindex="-1" aria-labelledby="modalUsuariosLabel"
-                aria-hidden="true">
-                <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal fade" data-bs-backdrop="static" id="modalUsuarios" tabindex="-1"
+                aria-labelledby="modalUsuariosLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                     <div class="modal-content bg-white text-success border-success">
                         <div class="modal-header bg-white text-success border-success">
                             <h5 class="modal-title text-success" id="modalUsuariosLabel">Registrar usuario</h5>
@@ -217,13 +220,25 @@ session_start();
                         <div class="modal-body bg-white text-success">
                             <div class="row g-2">
                                 <div class="col-md-6 mb-3">
+                                    <label for="id_rol_usuario_fk" class="form-label fw-semibold text-success">Tipo de
+                                        cuenta</label>
+                                    <select id="id_rol_usuario_fk" name="id_rol_usuario_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="" selected>Seleccione su tipo de cuenta</option>
+                                        <option value="1">APRENDIZ</option>
+                                        <option value="2">ENTRENADOR</option>
+                                        <option value="3">FUNCIONARIO</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
                                     <label for="cod_tipo_documento_usuario_fk"
-                                        class="form-label fw-semibold text-success">Tipo de
-                                        documento</label>
+                                        class="form-label fw-semibold text-success">Tipo de documento</label>
                                     <select id="cod_tipo_documento_usuario_fk" name="cod_tipo_documento_usuario_fk"
                                         class="form-select bg-white text-success border-success"
                                         style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
+                                        <option value="" selected>Seleccione su tipo de documento</option>
                                         <option value="CC">Cédula de Ciudadanía</option>
                                         <option value="TI">Tarjeta de Identidad</option>
                                         <option value="CE">Cédula de Extranjería</option>
@@ -232,15 +247,24 @@ session_start();
                                         <option value="PEP">Permiso Especial de Permanencia</option>
                                     </select>
                                 </div>
+                            </div>
 
+                            <div class="row g-2">
                                 <div class="col-md-6 mb-3">
                                     <label for="numero_documento_usuario"
-                                        class="form-label fw-semibold text-success">Número de
-                                        documento</label>
+                                        class="form-label fw-semibold text-success">Número de Identificación</label>
                                     <input type="text" id="numero_documento_usuario" name="numero_documento_usuario"
+                                        class="form-control bg-white text-success border-success" inputmode="numeric"
+                                        maxlength="11" title="Digite un número de identificación"
+                                        placeholder="Ej: 1061987654">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="fecha_nacimiento_usuario"
+                                        class="form-label fw-semibold text-success">Fecha de nacimiento</label>
+                                    <input type="date" id="fecha_nacimiento_usuario" name="fecha_nacimiento_usuario"
                                         class="form-control bg-white text-success border-success"
-                                        placeholder="Ingrese número de documento"
-                                        title="Digite el número de documento del usuario">
+                                        style="cursor: pointer;">
                                 </div>
                             </div>
 
@@ -250,7 +274,7 @@ session_start();
                                         class="form-label fw-semibold text-success">Nombres</label>
                                     <input type="text" id="nombres_usuario" name="nombres_usuario"
                                         class="form-control bg-white text-success border-success"
-                                        placeholder="Ingrese los nombres" title="Digite los nombres del usuario">
+                                        title="Digite sus nombres" placeholder="Ej: Santiago">
                                 </div>
 
                                 <div class="col-md-6 mb-3">
@@ -258,100 +282,38 @@ session_start();
                                         class="form-label fw-semibold text-success">Apellidos</label>
                                     <input type="text" id="apellidos_usuario" name="apellidos_usuario"
                                         class="form-control bg-white text-success border-success"
-                                        placeholder="Ingrese los apellidos" title="Digite los apellidos del usuario">
+                                        title="Digite sus apellidos" placeholder="Ej: Gómez López">
                                 </div>
                             </div>
 
                             <div class="row g-2">
                                 <div class="col-md-6 mb-3">
-                                    <label for="correo_usuario" class="form-label fw-semibold text-success">Correo
-                                        electrónico</label>
-                                    <input type="email" id="correo_usuario" name="correo_usuario"
-                                        class="form-control bg-white text-success border-success"
-                                        placeholder="ej: correo@soy.sena.edu.co o correo@sena.edu.co"
-                                        title="Digite el correo electrónico del usuario">
+                                    <span class="form-label d-block fw-semibold text-success small mb-2">Género</span>
+                                    <div class="d-flex gap-4 pt-1">
+                                        <div class="form-check">
+                                            <input class="form-check-input border-success" type="radio"
+                                                name="cod_sexo_usuario_fk" id="cod_sexo_usuario_fk_m" value="M"
+                                                style="cursor: pointer;">
+                                            <label class="form-check-label small text-success"
+                                                for="cod_sexo_usuario_fk_m">Masculino</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input border-success" type="radio"
+                                                name="cod_sexo_usuario_fk" id="cod_sexo_usuario_fk_f" value="F"
+                                                style="cursor: pointer;">
+                                            <label class="form-check-label small text-success"
+                                                for="cod_sexo_usuario_fk_f">Femenino</label>
+                                        </div>
+                                    </div>
                                 </div>
 
-                                <div class="col-md-6 mb-3">
-                                    <label for="clave_usuario"
-                                        class="form-label fw-semibold text-success">Contraseña</label>
-                                    <input type="password" id="clave_usuario" name="clave_usuario"
-                                        class="form-control bg-white text-success border-success"
-                                        placeholder="Ingrese la contraseña" title="Digite la contraseña del usuario">
-                                </div>
-                            </div>
-
-                            <div class="row g-2">
-                                <div class="col-md-6 mb-3">
-                                    <label for="telefono_usuario"
-                                        class="form-label fw-semibold text-success">Teléfono</label>
-                                    <input type="text" id="telefono_usuario" name="telefono_usuario"
-                                        class="form-control bg-white text-success border-success"
-                                        placeholder="Teléfono de contacto" title="Digite el teléfono de contacto">
-                                </div>
-
-                                <div class="col-md-6 mb-3">
-                                    <label for="telefono_emergencia_usuario"
-                                        class="form-label fw-semibold text-success">Teléfono de
-                                        emergencia</label>
-                                    <input type="text" id="telefono_emergencia_usuario"
-                                        name="telefono_emergencia_usuario"
-                                        class="form-control bg-white text-success border-success"
-                                        placeholder="Teléfono de emergencia" title="Digite el teléfono de emergencia">
-                                </div>
-                            </div>
-
-                            <div class="row g-2">
-                                <div class="col-md-4 mb-3">
-                                    <label for="cod_sexo_usuario_fk"
-                                        class="form-label fw-semibold text-success">Sexo</label>
-                                    <select id="cod_sexo_usuario_fk" name="cod_sexo_usuario_fk"
-                                        class="form-select bg-white text-success border-success"
-                                        style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
-                                        <option value="F">Femenino</option>
-                                        <option value="M">Masculino</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-4 mb-3">
-                                    <label for="cod_tipo_sangre_usuario_fk"
-                                        class="form-label fw-semibold text-success">Tipo de
-                                        sangre</label>
-                                    <select id="cod_tipo_sangre_usuario_fk" name="cod_tipo_sangre_usuario_fk"
-                                        class="form-select bg-white text-success border-success"
-                                        style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
-                                        <option value="O-">O Negativo</option>
-                                        <option value="O+">O Positivo</option>
-                                        <option value="AB-">AB Negativo</option>
-                                        <option value="AB+">AB Positivo</option>
-                                        <option value="B-">B Negativo</option>
-                                        <option value="B+">B Positivo</option>
-                                        <option value="A-">A Negativo</option>
-                                        <option value="A+">A Positivo</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-4 mb-3">
-                                    <label for="fecha_nacimiento_usuario"
-                                        class="form-label fw-semibold text-success">Fecha de
-                                        nacimiento</label>
-                                    <input type="date" id="fecha_nacimiento_usuario" name="fecha_nacimiento_usuario"
-                                        class="form-control bg-white text-success border-success" style="cursor:text;"
-                                        title="Seleccione la fecha de nacimiento del usuario">
-                                </div>
-                            </div>
-
-                            <div class="row g-2">
                                 <div class="col-md-6 mb-3">
                                     <label for="id_estado_civil_usuario_fk"
-                                        class="form-label fw-semibold text-success">Estado
-                                        civil</label>
+                                        class="form-label fw-semibold text-success">Estado civil</label>
                                     <select id="id_estado_civil_usuario_fk" name="id_estado_civil_usuario_fk"
                                         class="form-select bg-white text-success border-success"
                                         style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
+                                        <option value="" selected>Seleccione su estado civil</option>
                                         <option value="1">Soltero(a)</option>
                                         <option value="2">Casado(a)</option>
                                         <option value="3">Viudo(a)</option>
@@ -359,19 +321,92 @@ session_start();
                                         <option value="5">Divorciado(a)</option>
                                     </select>
                                 </div>
+                            </div>
 
+                            <div class="row g-2">
                                 <div class="col-md-6 mb-3">
-                                    <label for="id_rol_usuario_fk"
-                                        class="form-label fw-semibold text-success">Rol</label>
-                                    <select id="id_rol_usuario_fk" name="id_rol_usuario_fk"
+                                    <label for="cod_tipo_sangre_usuario_fk"
+                                        class="form-label fw-semibold text-success">Tipo de sangre</label>
+                                    <select id="cod_tipo_sangre_usuario_fk" name="cod_tipo_sangre_usuario_fk"
                                         class="form-select bg-white text-success border-success"
                                         style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
-                                        <option value="1">ADMINISTRADOR</option>
-                                        <option value="2">FUNCIONARIO</option>
-                                        <option value="3">ENTRENADOR</option>
-                                        <option value="4">APRENDIZ</option>
+                                        <option value="" selected>Seleccione su tipo de sangre</option>
+                                        <option value="A+">A Positivo</option>
+                                        <option value="A-">A Negativo</option>
+                                        <option value="B+">B Positivo</option>
+                                        <option value="B-">B Negativo</option>
+                                        <option value="AB+">AB Positivo</option>
+                                        <option value="AB-">AB Negativo</option>
+                                        <option value="O+">O Positivo</option>
+                                        <option value="O-">O Negativo</option>
                                     </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_antedecente_medico_fk"
+                                        class="form-label fw-semibold text-success">¿Presenta algún antecedente
+                                        médico?</label>
+                                    <select id="id_antedecente_medico_fk" name="id_antedecente_medico_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="" selected>Seleccione su antecedente médico</option>
+                                        <option value="1">Ninguno</option>
+                                        <option value="2">Hipertensión</option>
+                                        <option value="3">Diabetes tipo 2</option>
+                                        <option value="4">Asma</option>
+                                        <option value="5">Lesión articular previa</option>
+                                        <option value="6">Problemas cardíacos</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-md-12 mb-3">
+                                    <label for="correo_usuario" class="form-label fw-semibold text-success">Correo
+                                        electrónico institucional</label>
+                                    <input type="email" id="correo_usuario" name="correo_usuario"
+                                        class="form-control bg-white text-success border-success"
+                                        title="Digite un correo institucional @soy.sena.edu.co o @sena.edu.co"
+                                        placeholder="Ej: santiago.gomez@soy.sena.edu.co">
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="clave_usuario"
+                                        class="form-label fw-semibold text-success">Contraseña</label>
+                                    <input type="password" id="clave_usuario" name="clave_usuario"
+                                        class="form-control bg-white text-success border-success"
+                                        title="Digite una contraseña" placeholder="Ej: Mínimo 8 caracteres">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="confirmar_clave_usuario"
+                                        class="form-label fw-semibold text-success">Confirmar contraseña</label>
+                                    <input type="password" id="confirmar_clave_usuario" name="confirmar_clave_usuario"
+                                        class="form-control bg-white text-success border-success"
+                                        title="Confirme la contraseña" placeholder="Ej: Repita su contraseña">
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-3">
+                                    <label for="telefono_usuario" class="form-label fw-semibold text-success">Número de
+                                        teléfono</label>
+                                    <input type="number" id="telefono_usuario" name="telefono_usuario"
+                                        class="form-control bg-white text-success border-success" inputmode="numeric"
+                                        maxlength="11" title="Digite un número de teléfono"
+                                        placeholder="Ej: 3124567890">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="telefono_emergencia_usuario"
+                                        class="form-label fw-semibold text-success">Teléfono de emergencia</label>
+                                    <input type="number" id="telefono_emergencia_usuario"
+                                        name="telefono_emergencia_usuario"
+                                        class="form-control bg-white text-success border-success" inputmode="numeric"
+                                        maxlength="11" title="Digite un teléfono de emergencia"
+                                        placeholder="Ej: 3159876543">
                                 </div>
                             </div>
 
@@ -382,8 +417,11 @@ session_start();
                                     <select id="cod_departamento_usuario_fk" name="cod_departamento_usuario_fk"
                                         class="form-select bg-white text-success border-success"
                                         style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
+                                        <option value="" selected>Seleccione su departamento</option>
                                         <option value="000019">Cauca</option>
+                                        <option value="000005">Antioquia</option>
+                                        <option value="000011">Bogotá D.C.</option>
+                                        <option value="000076">Valle del Cauca</option>
                                     </select>
                                 </div>
 
@@ -393,61 +431,90 @@ session_start();
                                     <select id="cod_municipio_usuario_fk" name="cod_municipio_usuario_fk"
                                         class="form-select bg-white text-success border-success"
                                         style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
+                                        <option value="" selected>Seleccione su municipio</option>
                                         <option value="019001">Popayán</option>
+                                        <option value="005001">Medellín</option>
+                                        <option value="011001">Bogotá D.C.</option>
+                                        <option value="076001">Cali</option>
                                     </select>
                                 </div>
                             </div>
 
                             <div class="mb-3">
-                                <label for="direccion_usuario"
-                                    class="form-label fw-semibold text-success">Dirección</label>
+                                <label for="direccion_usuario" class="form-label fw-semibold text-success">Dirección de
+                                    residencia</label>
                                 <input type="text" id="direccion_usuario" name="direccion_usuario"
                                     class="form-control bg-white text-success border-success"
-                                    placeholder="Ingrese la dirección de residencia"
-                                    title="Digite la dirección de residencia del usuario">
+                                    title="Digite su dirección de residencia"
+                                    placeholder="Ej: Calle 5 # 10-25 Barrio Centro">
                             </div>
 
                             <div class="row g-2">
-                                <div class="col-md-4 mb-3">
-                                    <label for="cod_eps_usuario_fk"
-                                        class="form-label fw-semibold text-success">EPS</label>
-                                    <select id="cod_eps_usuario_fk" name="cod_eps_usuario_fk"
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_cargo_usuario_fk"
+                                        class="form-label fw-semibold text-success">Cargo</label>
+                                    <select id="id_cargo_usuario_fk" name="id_cargo_usuario_fk"
                                         class="form-select bg-white text-success border-success"
                                         style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
+                                        <option value="" selected>Seleccione su cargo</option>
+                                        <option value="51">Aprendiz</option>
+                                        <option value="31">Instructor(a) de planta</option>
+                                        <option value="32">Instructor(a) contratista</option>
+                                        <option value="28">Coordinador(a) Académico(a)</option>
                                     </select>
                                 </div>
 
-                                <div class="col-md-4 mb-3">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_area_usuario_fk"
+                                        class="form-label fw-semibold text-success">Área</label>
+                                    <select id="id_area_usuario_fk" name="id_area_usuario_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="" selected>Seleccione su área</option>
+                                        <option value="1">Agroindustria y alimentos</option>
+                                        <option value="2">Transversal</option>
+                                        <option value="3">Pecuaria</option>
+                                        <option value="4">Agrícola</option>
+                                        <option value="5">Gestión agropecuaria</option>
+                                        <option value="6">Construcción rural</option>
+                                        <option value="7">Minería</option>
+                                        <option value="8">Sistemas</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-md-6 mb-1">
                                     <label for="cod_hospital_usuario_fk"
                                         class="form-label fw-semibold text-success">Hospital</label>
                                     <select id="cod_hospital_usuario_fk" name="cod_hospital_usuario_fk"
                                         class="form-select bg-white text-success border-success"
                                         style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
+                                        <option value="" selected>Seleccione su hospital</option>
+                                        <option value="HOS001">Hospital Universitario San José E.S.E.</option>
+                                        <option value="HOS002">Hospital Susana López de Valencia E.S.E.</option>
+                                        <option value="HOS003">Clínica La Estancia S.A.</option>
                                     </select>
                                 </div>
 
-                                <div class="col-md-4 mb-3">
-                                    <label for="estado_usuario"
-                                        class="form-label fw-semibold text-success">Estado</label>
-                                    <select id="estado_usuario" name="estado_usuario"
+                                <div class="col-md-6 mb-1">
+                                    <label for="cod_eps_usuario_fk"
+                                        class="form-label fw-semibold text-success">EPS</label>
+                                    <select id="cod_eps_usuario_fk" name="cod_eps_usuario_fk"
                                         class="form-select bg-white text-success border-success"
                                         style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
-                                        <option value="1">Activo</option>
-                                        <option value="0">Inactivo</option>
+                                        <option value="" selected>Seleccione su EPS</option>
+                                        <option value="EPS001">Nueva EPS</option>
+                                        <option value="EPS002">Sanitas</option>
+                                        <option value="EPS003">Sura EPS</option>
+                                        <option value="EPS004">Compensar</option>
+                                        <option value="EPS005">Famisanar</option>
+                                        <option value="EPS006">Salud Total</option>
+                                        <option value="EPS007">Coomeva EPS</option>
+                                        <option value="EPS008">Emssanar</option>
+                                        <option value="EPS009">Coordinación Misional</option>
                                     </select>
                                 </div>
-                            </div>
-
-                            <div class="mb-1">
-                                <label for="foto_usuario" class="form-label fw-semibold text-success">Foto de
-                                    usuario</label>
-                                <input type="file" id="foto_usuario" name="foto_usuario" accept="image/*"
-                                    class="form-control bg-white text-success border-success"
-                                    title="Seleccione la foto del usuario">
                             </div>
                         </div>
                         <div class="modal-footer bg-white text-success border-success">
@@ -466,7 +533,8 @@ session_start();
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
@@ -556,7 +624,9 @@ session_start();
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Librería de alertas SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="../../js/usuarios/user-management.js" defer></script>
     <script type="text/javascript" src="../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../js/reveal.js" defer></script>
 </body>

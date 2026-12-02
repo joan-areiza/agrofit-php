@@ -179,9 +179,9 @@ session_start();
             </div>
 
             <!-- Inicio de modal crear rutina y detalles -->
-            <div class="modal fade" id="modalRutinas" tabindex="-1" aria-labelledby="modalRutinasLabel"
-                aria-hidden="true">
-                <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal fade" data-bs-backdrop="static" id="modalRutinas" tabindex="-1"
+                aria-labelledby="modalRutinasLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                     <div class="modal-content bg-white text-success border-success">
                         <div class="modal-header bg-white text-success border-success">
                             <h5 class="modal-title text-success" id="modalRutinasLabel">Registrar rutina y detalle</h5>
@@ -199,7 +199,7 @@ session_start();
                             </div>
 
                             <div class="row g-2">
-                                <div class="col-md-4 mb-3">
+                                <div class="col-md-6 mb-3">
                                     <label for="id_objetivo_rutina_fk"
                                         class="form-label fw-semibold text-success">Objetivo</label>
                                     <select id="id_objetivo_rutina_fk" name="id_objetivo_rutina_fk"
@@ -214,7 +214,7 @@ session_start();
                                     </select>
                                 </div>
 
-                                <div class="col-md-4 mb-3">
+                                <div class="col-md-6 mb-3">
                                     <label for="id_nivel_rutina_fk"
                                         class="form-label fw-semibold text-success">Nivel</label>
                                     <select id="id_nivel_rutina_fk" name="id_nivel_rutina_fk"
@@ -225,62 +225,6 @@ session_start();
                                         <option value="2">Intermedio</option>
                                         <option value="3">Avanzado</option>
                                     </select>
-                                </div>
-
-                                <div class="col-md-4 mb-3">
-                                    <label for="id_estado_rutina_fk"
-                                        class="form-label fw-semibold text-success">Estado</label>
-                                    <select id="id_estado_rutina_fk" name="id_estado_rutina_fk"
-                                        class="form-select bg-white text-success border-success"
-                                        style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
-                                        <option value="1">ACTIVA</option>
-                                        <option value="2">INACTIVA</option>
-                                        <option value="3">BORRADOR</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="id_ejercicio_rutina_fk"
-                                    class="form-label fw-semibold text-success">Ejercicio</label>
-                                <select id="id_ejercicio_rutina_fk" name="id_ejercicio_rutina_fk"
-                                    class="form-select bg-white text-success border-success" style="cursor: pointer;">
-                                    <option value="">Seleccione...</option>
-                                </select>
-                            </div>
-
-                            <div class="row g-2">
-                                <div class="col-md-3 mb-1">
-                                    <label for="series_rutina"
-                                        class="form-label fw-semibold text-success">Series</label>
-                                    <input type="number" id="series_rutina" name="series_rutina"
-                                        class="form-control bg-white text-success border-success" placeholder="Ej. 4"
-                                        title="Digite el número de series">
-                                </div>
-
-                                <div class="col-md-3 mb-1">
-                                    <label for="repeticiones_rutina"
-                                        class="form-label fw-semibold text-success">Repeticiones</label>
-                                    <input type="number" id="repeticiones_rutina" name="repeticiones_rutina"
-                                        class="form-control bg-white text-success border-success" placeholder="Ej. 12"
-                                        title="Digite el número de repeticiones">
-                                </div>
-
-                                <div class="col-md-3 mb-1">
-                                    <label for="carga_rutina" class="form-label fw-semibold text-success">Carga
-                                        (kg)</label>
-                                    <input type="number" id="carga_rutina" name="carga_rutina"
-                                        class="form-control bg-white text-success border-success"
-                                        placeholder="Ej. 40.00" title="Digite la carga en kilogramos (opcional)">
-                                </div>
-
-                                <div class="col-md-3 mb-1">
-                                    <label for="descanso_segundos" class="form-label fw-semibold text-success">Descanso
-                                        (s)</label>
-                                    <input type="number" id="descanso_segundos" name="descanso_segundos"
-                                        class="form-control bg-white text-success border-success" placeholder="Ej. 60"
-                                        title="Digite el tiempo de descanso en segundos">
                                 </div>
                             </div>
                         </div>
@@ -300,7 +244,8 @@ session_start();
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
@@ -396,7 +341,9 @@ session_start();
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Librería de alertas SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="../../js/rutinas/routine-management.js" defer></script>
     <script type="text/javascript" src="../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../js/reveal.js" defer></script>
 </body>

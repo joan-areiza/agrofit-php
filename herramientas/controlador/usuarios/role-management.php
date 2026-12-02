@@ -1,0 +1,107 @@
+<?php
+if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
+    // Cabeceras de seguridad ----------
+    header('Content-Type: text/html; charset=utf-8');
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: DENY');
+    header('Referrer-Policy: same-origin');
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    // ---------- Sesión ----------
+    // 'secure' solo se activa si hay HTTPS, para que siga funcionando en localhost por HTTP.
+    $esHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => $esHttps,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    function cerrarSesion(): void
+    {
+        $_SESSION = [];
+        if (ini_get('session.use_cookies')) {
+            $p = session_get_cookie_params();
+            setcookie(session_name(), '', [
+                'expires' => time() - 42000,
+                'path' => $p['path'],
+                'domain' => $p['domain'],
+                'secure' => $p['secure'],
+                'httponly' => $p['httponly'],
+                'samesite' => $p['samesite'] ?: 'Lax',
+            ]);
+        }
+        session_destroy();
+    }
+    /** Devuelve el parámetro solo si es texto (evita arreglos como correoUsu[]=x). */
+    function entrada(array $origen, string $clave): string
+    {
+        $valor = $origen[$clave] ?? '';
+        return is_string($valor) ? $valor : '';
+    }
+    function redirigirInicio(): void
+    {
+        /* Ajustar la ruta según la organización de carpetas del proyecto */
+        header('Location: ../../../index.php');
+        exit;
+    }
+    /* Ajustar la ruta según la organización de carpetas del proyecto */
+    include('../../include/conex.php');
+    ini_set('session.cookie_httponly', 1);
+    ini_set('session.use_strict_mode', 1);
+    ini_set('session.cookie_secure', 1);
+    session_start();
+    $opcion = entrada($_POST, 'opcion');
+    if ($opcion === '') {
+        $opcion = entrada($_GET, 'opcion');
+    }
+    $txtArea = trim(entrada($_POST, 'txtArea'));
+    $codCentro = trim(entrada($_POST, 'codCentro_FK'));
+    if (isset($opcion) && isset($txtArea) && isset($codCentro)) {
+        try {
+            switch ($opcion) {
+                case 'cargarAreas':
+                    // Las credenciales solo se aceptan por POST (nunca en la URL)
+                    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                        http_response_code(405);
+                        echo '0';
+                        break;
+                    }
+                    $estado = '0';
+                    /*$codCentro = $_SESSION['cod_centroSesion'];*/
+                    $query = "SELECT nombreArea 
+                                FROM areas
+                                WHERE nombreArea = ?";
+                    $resultQuery = $conexion->prepare($query);
+                    $resultQuery->bind_param("s", $txtArea);
+                    $resultQuery->execute();
+                    $vector = $resultQuery->get_result();
+                    while ($datos_fila = $vector->fetch_assoc()) {    $estado = '1';     }
+                    if ($estado == '0') {
+                        $query = "INSERT INTO areas (nombreArea, codCentro_FK) VALUES (?, ?)";
+                        $resultQuery = $conexion->prepare($query);
+                        $resultQuery->bind_param("ss", $txtArea, $codCentro);
+                        $resultQuery->execute();
+                        $vector = $resultQuery->get_result();
+                    }
+                    echo $estado;
+                    $resultQuery->close();
+                break;
+                default:
+                    echo "<br>Error de selección";
+                    break;
+            }
+        } catch (Throwable $e) {
+            // El detalle va al log del servidor, nunca al navegador
+            error_log('loginControl.php: ' . $e->getMessage());
+            http_response_code(500);
+            echo '0';
+        }
+    } else {
+        redirigirInicio();
+    }
+} else {
+    redirigirInicio();
+}
+?>

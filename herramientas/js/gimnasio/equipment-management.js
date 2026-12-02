@@ -1,65 +1,70 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const track = document.getElementById('carruselTrack');
-    const btnPrev = document.getElementById('btnPrev');
-    const btnNext = document.getElementById('btnNext');
-    const tarjetas = document.querySelectorAll('.tarjeta-maquina');
-
-    let currentIndex = 0;
-
-    function getVisibleCards() {
-        if (window.innerWidth <= 600) return 1;
-        if (window.innerWidth <= 992) return 2;
-        return 3;
-    }
-
-    function updateCarrusel() {
-        const visibleCards = getVisibleCards();
-        const maxIndex = tarjetas.length - visibleCards;
-        
-        if (currentIndex > maxIndex) currentIndex = maxIndex;
-        if (currentIndex < 0) currentIndex = 0;
-
-        const cardWidth = tarjetas[0].getBoundingClientRect().width;
-        const gap = 20; // Coincide con el gap definido en el CSS
-        const amountToMove = (cardWidth + gap) * currentIndex;
-
-        track.style.transform = `translateX(-${amountToMove}px)`;
-    }
-
-    btnNext.addEventListener('click', () => {
-        const visibleCards = getVisibleCards();
-        if (currentIndex < tarjetas.length - visibleCards) {
-            currentIndex++;
-            updateCarrusel();
-        }
-    });
-
-    btnPrev.addEventListener('click', () => {
-        if (currentIndex > 0) {
-            currentIndex--;
-            updateCarrusel();
-        }
-    });
-
-    window.addEventListener('resize', updateCarrusel);
-
-    // Cambio de estado de máquinas
-    document.querySelectorAll('.btn-accion').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            const card = e.target.closest('.tarjeta-maquina');
-            const estadoTag = card.querySelector('.etiqueta-estado');
-
-            if (estadoTag.classList.contains('estado-operativa')) {
-                estadoTag.classList.remove('estado-operativa');
-                estadoTag.classList.add('estado-preventivo');
-                estadoTag.textContent = 'Mantenimiento Preventivo';
-                e.target.textContent = 'Cambiar a Operativa';
+$(document).ready(function () {
+/*https://www.tutorialrepublic.com/faq/how-to-close-a-bootstrap-modal-window-using-jquery.php*/ 
+    $("#btnGuardarMaquina").click(function () {
+        if ($("#cod_inventario").val() == "") {
+            Swal.fire({
+                title: "Mensaje del sistema",
+                text: "Debe ingresar el código del inventario"
+            });
+            $("#cod_inventario").focus();
+        } else {
+            /*alert("Todo listo para enviar el formulario.")*/
+            if ($("#nombre_maquina").val() == "") {
+                Swal.fire({
+                    title: "Mensaje del sistema",
+                    text: "Debe ingresar el nombre de la máquina"
+                });
+                $("#nombre_maquina").focus();
             } else {
-                estadoTag.classList.remove('estado-preventivo');
-                estadoTag.classList.add('estado-operativa');
-                estadoTag.textContent = 'Operativa';
-                e.target.textContent = 'Cambiar a Mantenimiento';
+                if ($("#id_tipo_maquina_fk").val() == "") {
+                    Swal.fire({
+                        title: "Mensaje del sistema",
+                        text: "Debe ingresar del tipo de máquina"
+                    });
+                    $("#id_tipo_maquina_fk").focus();
+                } else {
+                    if ($("#descripcion_maquina").val() == "") {
+                        Swal.fire({
+                            title: "Mensaje del sistema",
+                            text: "Debe ingresar una descripción"
+                        });
+                        $("#descripcion_maquina").focus();
+                    } else {
+                        $.ajax({
+                            /* Ajustar la ruta según la organización de carpetas del proyecto*/
+                            url: "../../controlador/gimnasio/equipment-management.php",
+                            type: "POST",
+                            data: {
+                                opcion: "cargarMaquinas",
+                                cod_inventario: $("#cod_inventario").val(),
+                                nombre_maquina: $("#nombre_maquina").val(),
+                                id_tipo_maquina_fk: $("#id_tipo_maquina_fk").val(),
+                                descripcion_maquina: $("#descripcion_maquina").val()
+                            },
+                            success: function (response) {
+                                var estado = String(response).trim();
+                                if (estado === "0") {
+                                    // Close modal on button click
+                                    $("#modalMaquinas").modal('hide');
+                                    Swal.fire({
+                                        title: "Mensaje del Sistema",
+                                        text: "Registro realizado con exito.."
+                                    });
+                                }
+                                if (estado === "1") {
+                                    Swal.fire({
+                                        title: "Mensaje del Sistema",
+                                        text: "La máquina ya existe."
+                                    });
+                                }
+                            },
+                            error: function (xhr) {
+                                alert("Error " + xhr.status + ": " + xhr.responseText);
+                            }
+                        });
+                    }
+                }
             }
-        });
+        }
     });
 });

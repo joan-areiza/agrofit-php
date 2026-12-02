@@ -132,24 +132,6 @@ session_start();
                         </div>
                     </li>
 
-
-                    <li class="nav-item">
-                        <a class="nav-link text-white d-flex align-items-center gap-2" href="#subConfig" role="button"
-                            data-bs-toggle="collapse" aria-expanded="false" aria-controls="subConfig">
-                            <i class="bi bi-gear"></i> Configuración
-                            <i class="bi bi-chevron-down ms-auto"></i>
-                        </a>
-                        <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
-                            <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="../../configuracion/areas.php">Áreas</a>
-                                </li>
-                                <li><a class="nav-link text-white small"
-                                        href="../../configuracion/cargos.php">Cargos</a></li>
-                                <li><a class="nav-link text-white small"
-                                        href="../../configuracion/centros.php">Centros</a></li>
-                            </ul>
-                        </div>
-                    </li>
                 </ul>
 
                 <!-- Pie del menú: usuario y salir -->
@@ -197,9 +179,9 @@ session_start();
             </div>
 
             <!-- Inicio de modal gestion evaluacion fisica -->
-            <div class="modal fade" id="modalEvaluacionesFisicas" tabindex="-1"
+            <div class="modal fade" data-bs-backdrop="static" id="modalEvaluacionesFisicas" tabindex="-1"
                 aria-labelledby="modalEvaluacionesFisicasLabel" aria-hidden="true">
-                <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                     <div class="modal-content bg-white text-success border-success">
                         <div class="modal-header bg-white text-success border-success">
                             <h5 class="modal-title text-success" id="modalEvaluacionesFisicasLabel">Registrar evaluación
@@ -209,7 +191,7 @@ session_start();
                         </div>
                         <div class="modal-body bg-white text-success">
                             <div class="row g-2">
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-12 mb-3">
                                     <label for="id_usuario_evaluacion_fk"
                                         class="form-label fw-semibold text-success">Usuario</label>
                                     <select id="id_usuario_evaluacion_fk" name="id_usuario_evaluacion_fk"
@@ -217,14 +199,6 @@ session_start();
                                         style="cursor: pointer;">
                                         <option value="">Seleccione...</option>
                                     </select>
-                                </div>
-
-                                <div class="col-md-6 mb-3">
-                                    <label for="fecha_evaluacion" class="form-label fw-semibold text-success">Fecha de
-                                        evaluación</label>
-                                    <input type="datetime-local" id="fecha_evaluacion" name="fecha_evaluacion"
-                                        class="form-control bg-white text-success border-success" style="cursor:text;"
-                                        title="Seleccione la fecha y hora de la evaluación">
                                 </div>
                             </div>
 
@@ -324,7 +298,7 @@ session_start();
                             </div>
 
                             <div class="row g-2">
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-12 mb-3">
                                     <label for="id_nivel_actividad_fisica_evaluacion_fk"
                                         class="form-label fw-semibold text-success">Nivel de actividad física</label>
                                     <select id="id_nivel_actividad_fisica_evaluacion_fk"
@@ -336,23 +310,6 @@ session_start();
                                         <option value="2">Ligero</option>
                                         <option value="3">Moderado</option>
                                         <option value="4">Intenso</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-6 mb-3">
-                                    <label for="id_antecedente_medico_evaluacion_fk"
-                                        class="form-label fw-semibold text-success">Antecedente médico</label>
-                                    <select id="id_antecedente_medico_evaluacion_fk"
-                                        name="id_antecedente_medico_evaluacion_fk"
-                                        class="form-select bg-white text-success border-success"
-                                        style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
-                                        <option value="1">Ninguno</option>
-                                        <option value="2">Hipertensión</option>
-                                        <option value="3">Diabetes tipo 2</option>
-                                        <option value="4">Asma</option>
-                                        <option value="5">Lesión articular previa</option>
-                                        <option value="6">Problemas cardíacos</option>
                                     </select>
                                 </div>
                             </div>
@@ -381,7 +338,8 @@ session_start();
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
@@ -477,7 +435,9 @@ session_start();
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Librería de alertas SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="../../../js/seguimiento/measures/coach-measurements.js" defer></script>
     <script type="text/javascript" src="../../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../../js/reveal.js" defer></script>
 </body>

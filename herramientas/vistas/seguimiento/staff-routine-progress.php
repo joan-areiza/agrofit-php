@@ -160,7 +160,8 @@ session_start();
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
@@ -232,7 +233,7 @@ session_start();
                             Emergencia / Acudiente</label>
                         <input type="tel" id="contactoEmergencia" class="form-control border-success text-success">
                     </div>
-                    
+
 
                     <div class="border border-success rounded-4 p-3">
                         <div class="d-flex align-items-center gap-2 fw-bold text-success mb-1">
@@ -262,7 +263,9 @@ session_start();
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Librería de alertas SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="../../js/seguimiento/staff-routine-progress.js" defer></script>
     <script type="text/javascript" src="../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../js/reveal.js" defer></script>
 </body>

@@ -181,12 +181,12 @@ session_start();
             </div>
 
             <!-- Inicio de modal asignar rutina -->
-            <div class="modal fade" id="modalAsignarRutina" tabindex="-1" aria-labelledby="modalAsignarRutinaLabel"
-                aria-hidden="true">
-                <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal fade" data-bs-backdrop="static" id="modalAsignarRutina" tabindex="-1"
+                aria-labelledby="modalAsignarRutinaLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                     <div class="modal-content bg-white text-success border-success">
                         <div class="modal-header bg-white text-success border-success">
-                            <h5 class="modal-title text-success" id="modalAsignarRutinaLabel">Asignar rutina a aprendiz
+                            <h5 class="modal-title text-success" id="modalAsignarRutinaLabel">Asignar rutina a usuario
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"
                                 aria-label="Cerrar"></button>
@@ -196,19 +196,21 @@ session_start();
                                 <div class="col-md-6 mb-3">
                                     <label for="id_rutina_fk" class="form-label fw-semibold text-success">Rutina</label>
                                     <select id="id_rutina_fk" name="id_rutina_fk"
-                                        class="form-select bg-white text-success border-success"
-                                        style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
+                                        class="form-select bg-white text-success border-success">
+                                        <option value="" selected>Seleccione...</option>
+                                        <option value="1">Full Body Adaptación</option>
+                                        <option value="2">Hipertrofia Tren Superior</option>
+                                        <option value="3">Fuerza Tren Inferior</option>
                                     </select>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
-                                    <label for="id_usuario_fk"
-                                        class="form-label fw-semibold text-success">Aprendiz</label>
+                                    <label for="id_usuario_fk" class="form-label fw-semibold text-success">Usuario</label>
                                     <select id="id_usuario_fk" name="id_usuario_fk"
-                                        class="form-select bg-white text-success border-success"
-                                        style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
+                                        class="form-select bg-white text-success border-success">
+                                        <option value="" selected>Seleccione...</option>
+                                        <option value="1">Santiago Gómez López (1061987654)</option>
+                                        <option value="3">Marta Elena Pérez Quintero (25289012)</option>
                                     </select>
                                 </div>
                             </div>
@@ -233,37 +235,11 @@ session_start();
                                         style="cursor: text;">
                                 </div>
                             </div>
-
-                            <div class="row g-2">
-                                <div class="col-md-6 mb-1">
-                                    <label for="id_entrenador_asigna_rutina_fk"
-                                        class="form-label fw-semibold text-success">Entrenador que asigna</label>
-                                    <select id="id_entrenador_asigna_rutina_fk" name="id_entrenador_asigna_rutina_fk"
-                                        class="form-select bg-white text-success border-success"
-                                        style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-6 mb-1">
-                                    <label for="id_estado_asignacion_rutina_fk"
-                                        class="form-label fw-semibold text-success">Estado de asignación</label>
-                                    <select id="id_estado_asignacion_rutina_fk" name="id_estado_asignacion_rutina_fk"
-                                        class="form-select bg-white text-success border-success"
-                                        style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
-                                        <option value="1">Activo</option>
-                                        <option value="2">En Pausa</option>
-                                        <option value="3">Finalizado</option>
-                                        <option value="4">Cancelado</option>
-                                    </select>
-                                </div>
-                            </div>
                         </div>
                         <div class="modal-footer bg-white text-success border-success">
                             <button type="button" class="btn btn-danger text-white"
                                 data-bs-dismiss="modal">Cerrar</button>
-                            <button type="button" id="btnGuardarAsignacion"
+                            <button type="button" id="btnGuardarAsignacionRutina"
                                 class="btn btn-success text-white">Guardar</button>
                         </div>
                     </div>
@@ -276,7 +252,8 @@ session_start();
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
@@ -372,7 +349,9 @@ session_start();
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Librería de alertas SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="../../js/rutinas/coach-assign-routines.js" defer></script>
     <script type="text/javascript" src="../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../js/reveal.js" defer></script>
 </body>

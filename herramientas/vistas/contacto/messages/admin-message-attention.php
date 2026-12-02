@@ -156,9 +156,12 @@ session_start();
                         </a>
                         <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="../../configuracion/areas.php">Áreas</a></li>
-                                <li><a class="nav-link text-white small" href="../../configuracion/cargos.php">Cargos</a></li>
-                                <li><a class="nav-link text-white small" href="../../configuracion/centros.php">Centros</a></li>
+                                <li><a class="nav-link text-white small" href="../../configuracion/areas.php">Áreas</a>
+                                </li>
+                                <li><a class="nav-link text-white small"
+                                        href="../../configuracion/cargos.php">Cargos</a></li>
+                                <li><a class="nav-link text-white small"
+                                        href="../../configuracion/centros.php">Centros</a></li>
                             </ul>
                         </div>
                     </li>
@@ -209,9 +212,9 @@ session_start();
             </div>
 
             <!-- Inicio de modal respuesta mensaje de contacto -->
-            <div class="modal fade" id="modalRespuestaMensaje" tabindex="-1"
+            <div class="modal fade" data-bs-backdrop="static" id="modalRespuestaMensaje" tabindex="-1"
                 aria-labelledby="modalRespuestaMensajeLabel" aria-hidden="true">
-                <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                     <div class="modal-content bg-white text-success border-success">
                         <div class="modal-header bg-white text-success border-success">
                             <h5 class="modal-title text-success" id="modalRespuestaMensajeLabel">Registrar atención de
@@ -220,40 +223,14 @@ session_start();
                                 aria-label="Cerrar"></button>
                         </div>
                         <div class="modal-body bg-white text-success">
-            
-                                <div class="mb-1">
-                                    <label for="id_mensaje_contacto_fk"
-                                        class="form-label fw-semibold text-success">Mensaje de contacto</label>
-                                    <select id="id_mensaje_contacto_fk" name="id_mensaje_contacto_fk"
-                                        class="form-select bg-white text-success border-success"
-                                        style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
-                                    </select>
-                                </div>
 
-                            <div class="row g-2">
-                                <div class="col-md-6 mb-3">
-                                    <label for="fecha_atencion_mensaje"
-                                        class="form-label fw-semibold text-success">Fecha de atención</label>
-                                    <input type="datetime-local" id="fecha_atencion_mensaje"
-                                        name="fecha_atencion_mensaje"
-                                        class="form-control bg-white text-success border-success"
-                                        title="Seleccione la fecha y hora de atención del mensaje" style="cursor:text;">
-                                </div>
-
-                                <div class="col-md-6 mb-3">
-                                    <label for="estado_atencion_mensaje"
-                                        class="form-label fw-semibold text-success">Estado de atención</label>
-                                    <select id="estado_atencion_mensaje" name="estado_atencion_mensaje"
-                                        class="form-select bg-white text-success border-success"
-                                        style="cursor: pointer;">
-                                        <option value="">Seleccione...</option>
-                                        <option value="1">Atendido</option>
-                                        <option value="2">En seguimiento</option>
-                                        <option value="3">Resuelto</option>
-                                        <option value="0">Pendiente</option>
-                                    </select>
-                                </div>
+                            <div class="mb-1">
+                                <label for="id_mensaje_contacto_fk" class="form-label fw-semibold text-success">Mensaje
+                                    de contacto</label>
+                                <select id="id_mensaje_contacto_fk" name="id_mensaje_contacto_fk"
+                                    class="form-select bg-white text-success border-success" style="cursor: pointer;">
+                                    <option value="">Seleccione...</option>
+                                </select>
                             </div>
 
                             <div class="mb-1">
@@ -281,7 +258,8 @@ session_start();
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
@@ -367,7 +345,9 @@ session_start();
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Librería de alertas SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="../../../js/contacto/messages/admin-message-attention.js" defer></script>
     <script type="text/javascript" src="../../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../../js/reveal.js" defer></script>
 </body>

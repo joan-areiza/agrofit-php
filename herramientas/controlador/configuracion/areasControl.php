@@ -57,7 +57,8 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
         $opcion = entrada($_GET, 'opcion');
     }
     $txtArea = trim(entrada($_POST, 'txtArea'));
-    if (isset($opcion) && isset($txtArea)) {
+    $codCentro = trim(entrada($_POST, 'codCentro_FK'));
+    if (isset($opcion) && isset($txtArea) && isset($codCentro)) {
         try {
             switch ($opcion) {
                 case 'cargarAreas':

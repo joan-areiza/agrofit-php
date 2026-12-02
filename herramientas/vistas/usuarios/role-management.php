@@ -151,9 +151,12 @@ session_start();
                         </a>
                         <div class="collapse" id="subConfig" data-bs-parent="#listaMenu">
                             <ul class="nav flex-column gap-1 mt-1 ps-4">
-                                <li><a class="nav-link text-white small" href="../configuracion/areas.php">Áreas</a></li>
-                                <li><a class="nav-link text-white small" href="../configuracion/cargos.php">Cargos</a></li>
-                                <li><a class="nav-link text-white small" href="../configuracion/centros.php">Centros</a></li>
+                                <li><a class="nav-link text-white small" href="../configuracion/areas.php">Áreas</a>
+                                </li>
+                                <li><a class="nav-link text-white small" href="../configuracion/cargos.php">Cargos</a>
+                                </li>
+                                <li><a class="nav-link text-white small" href="../configuracion/centros.php">Centros</a>
+                                </li>
                             </ul>
                         </div>
                     </li>
@@ -203,8 +206,9 @@ session_start();
             </div>
 
             <!-- Inicio de modal gestion rol -->
-            <div class="modal fade" id="modalRoles" tabindex="-1" aria-labelledby="modalRolesLabel" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
+            <div class="modal fade" data-bs-backdrop="static" id="modalRoles" tabindex="-1"
+                aria-labelledby="modalRolesLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                     <div class="modal-content bg-white text-success border-success">
                         <div class="modal-header bg-white text-success border-success">
                             <h5 class="modal-title text-success" id="modalRolesLabel">Registrar rol</h5>
@@ -212,13 +216,28 @@ session_start();
                                 aria-label="Cerrar"></button>
                         </div>
                         <div class="modal-body bg-white text-success">
-                            <div class="mb-1">
+                            <div class="mb-3">
                                 <label for="nombre_rol" class="form-label fw-semibold text-success">Nombre del
                                     rol</label>
                                 <input type="text" id="nombre_rol" name="nombre_rol"
                                     class="form-control bg-white text-success border-success"
                                     placeholder="Ej. ADMINISTRADOR, FUNCIONARIO, ENTRENADOR o APRENDIZ"
                                     title="Digite el nombre del rol que desea registrar">
+                            </div>
+                            <div class="mb-1">
+                                <label for="cod_centro_fk" class="form-label fw-semibold text-success">Centro de
+                                    formación</label>
+                                <select id="cod_centro_fk" name="cod_centro_fk"
+                                    class="form-select bg-white text-success border-success" style="cursor: pointer;"
+                                    title="Seleccione el centro de formación">
+                                    <option value="" selected>Seleccione un centro de formación</option>
+                                    <option value="9113">Centro Agropecuario</option>
+                                    <option value="9103">Centro para el Desarrollo Agroecológico y Agroindustrial
+                                    </option>
+                                    <option value="9105">Centro Internacional Náutico, Fluvial y Portuario</option>
+                                    <option value="9111">Centro Minero</option>
+                                    <option value="9114">Centro Biotecnológico del Caribe</option>
+                                </select>
                             </div>
                         </div>
                         <div class="modal-footer bg-white text-success border-success">
@@ -236,7 +255,8 @@ session_start();
     <!-- ============================================================ -->
     <!-- MODAL DE PERFIL & DATOS DE CONTACTO -->
     <!-- ============================================================ -->
-    <div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content bg-white text-success rounded-4 shadow border border-success">
                 <div class="modal-header bg-success text-white rounded-top-4">
@@ -322,7 +342,9 @@ session_start();
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Librería de alertas SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="../../js/usuarios/role-management.js" defer></script>
     <script type="text/javascript" src="../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../js/reveal.js" defer></script>
 </body>
