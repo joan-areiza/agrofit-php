@@ -259,7 +259,7 @@ session_start();
     <!-- Librería de alertas SweetAlert2 -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script type="text/javascript" src="../../../js/seguimiento/attendance/coach-attendance.js" defer></script>
+    <script type="text/javascript" src="../../../js/seguimiento/attendance/attendance-management.js" defer></script>
     <script type="text/javascript" src="../../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../../js/reveal.js" defer></script>
 </body>

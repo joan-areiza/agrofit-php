@@ -199,6 +199,32 @@ session_start();
                 </div>
             </div>
 
+            <div class="card bg-white text-success border-success shadow-sm mt-4">
+                <div class="card-body">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-5">
+                            <label for="buscarAsistencia" class="form-label fw-semibold text-success">Buscar
+                                asistencia</label>
+                            <input type="search" class="form-control bg-white text-success border-success"
+                                id="buscarAsistencia" name="buscarAsistencia"
+                                placeholder="Buscar por aprendiz, entrenador, rutina o fecha..."
+                                title="Digite el nombre del aprendiz, entrenador, rutina o fecha para buscar la asistencia">
+                        </div>
+                        <div class="col-md-3 d-grid">
+                            <button type="button" id="btnBuscarAsistencia" class="btn btn-success text-white">
+                                Buscar
+                            </button>
+                        </div>
+                        <div class="col-md-4 d-grid">
+                            <button type="button" class="btn btn-success text-white" data-bs-toggle="modal"
+                                data-bs-target="#modalAsistencias">
+                                Registrar asistencia
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Inicio de modal registro asistencia -->
             <div class="modal fade" data-bs-backdrop="static" id="modalAsistencias" tabindex="-1"
                 aria-labelledby="modalAsistenciasLabel" aria-hidden="true">
@@ -217,6 +243,9 @@ session_start();
                                 <select id="id_rutina_asistencia_fk" name="id_rutina_asistencia_fk"
                                     class="form-select bg-white text-success border-success" style="cursor: pointer;">
                                     <option value="">Seleccione...</option>
+                                    <option value="1">Full Body Adaptación</option>
+                                    <option value="2">Hipertrofia Tren Superior</option>
+                                    <option value="3">Fuerza Tren Inferior</option>
                                 </select>
                             </div>
 
@@ -226,6 +255,9 @@ session_start();
                                 <select id="id_horario_asistencia_fk" name="id_horario_asistencia_fk"
                                     class="form-select bg-white text-success border-success" style="cursor: pointer;">
                                     <option value="">Seleccione...</option>
+                                    <option value="1">Diurna</option>
+                                    <option value="2">Tarde</option>
+                                    <option value="3">Nocturna</option>
                                 </select>
                             </div>
                         </div>
@@ -350,7 +382,7 @@ session_start();
     <!-- Librería de alertas SweetAlert2 -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script type="text/javascript" src="../../../js/seguimiento/attendance/staff-attendance.js" defer></script>
+    <script type="text/javascript" src="../../../js/seguimiento/attendance/user-attendance.js" defer></script>
     <script type="text/javascript" src="../../../js/logout.js" defer></script>
     <script type="text/javascript" src="../../../js/reveal.js" defer></script>
 </body>

@@ -18,7 +18,7 @@ $(document).ready(function () {
             } else {
                 $.ajax({
                     /* Ajustar la ruta según la organización de carpetas del proyecto*/
-                    url: "../../../controlador/seguimiento/attendance/learner-attendance.php",
+                    url: "../../../controlador/seguimiento/attendance/user-attendance.php",
                     type: "POST",
                     data: {
                         opcion: "cargarAsistencia",
