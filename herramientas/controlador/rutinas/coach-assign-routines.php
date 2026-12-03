@@ -71,8 +71,8 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         break;
                     }
                     $estado = '0';
-                    $estadoAsigRutina = $_SESSION['id_estado_asignacion_rutina_fk'];
-                    $entrenador = $_SESSION['id_entrenador_asigna_rutina_fk'];
+                    $estadoAsigRutina = '1';
+                    /*$entrenador = $_SESSION['id_entrenador_asigna_rutina_fk'];*/
                     $query = "SELECT id_asignacion_rutina_usuario_pk
                     FROM asignaciones_rutina_usuario
                     WHERE id_rutina_fk = ? AND id_usuario_fk = ?";

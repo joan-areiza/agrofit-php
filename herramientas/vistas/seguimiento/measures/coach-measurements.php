@@ -198,6 +198,8 @@ session_start();
                                         class="form-select bg-white text-success border-success"
                                         style="cursor: pointer;">
                                         <option value="">Seleccione...</option>
+                                        <option value="1">Santiago Gómez López (1061987654)</option>
+                                        <option value="3">Marta Elena Pérez Quintero (25289012)</option>
                                     </select>
                                 </div>
                             </div>
@@ -310,6 +312,20 @@ session_start();
                                         <option value="2">Ligero</option>
                                         <option value="3">Moderado</option>
                                         <option value="4">Intenso</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-md-12 mb-3">
+                                    <label for="id_antecedente_medico_evaluacion_fk"
+                                        class="form-label fw-semibold text-success">Antecedente médico</label>
+                                    <select id="id_antecedente_medico_evaluacion_fk"
+                                        name="id_antecedente_medico_evaluacion_fk"
+                                        class="form-select bg-white text-success border-success"
+                                        style="cursor: pointer;">
+                                        <option value="">Seleccione...</option>
+                                        <option value="4">Asma</option>
                                     </select>
                                 </div>
                             </div>

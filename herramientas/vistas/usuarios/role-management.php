@@ -224,21 +224,6 @@ session_start();
                                     placeholder="Ej. ADMINISTRADOR, FUNCIONARIO, ENTRENADOR o APRENDIZ"
                                     title="Digite el nombre del rol que desea registrar">
                             </div>
-                            <div class="mb-1">
-                                <label for="cod_centro_fk" class="form-label fw-semibold text-success">Centro de
-                                    formación</label>
-                                <select id="cod_centro_fk" name="cod_centro_fk"
-                                    class="form-select bg-white text-success border-success" style="cursor: pointer;"
-                                    title="Seleccione el centro de formación">
-                                    <option value="" selected>Seleccione un centro de formación</option>
-                                    <option value="9113">Centro Agropecuario</option>
-                                    <option value="9103">Centro para el Desarrollo Agroecológico y Agroindustrial
-                                    </option>
-                                    <option value="9105">Centro Internacional Náutico, Fluvial y Portuario</option>
-                                    <option value="9111">Centro Minero</option>
-                                    <option value="9114">Centro Biotecnológico del Caribe</option>
-                                </select>
-                            </div>
                         </div>
                         <div class="modal-footer bg-white text-success border-success">
                             <button type="button" class="btn btn-danger text-white"

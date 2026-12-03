@@ -1,5 +1,5 @@
 $(document).ready(function () {
-/*https://www.tutorialrepublic.com/faq/how-to-close-a-bootstrap-modal-window-using-jquery.php*/ 
+
     $("#btnGuardarArea").click(function () {
         if ($("#txtArea").val() == "") {
             Swal.fire({
@@ -29,7 +29,7 @@ $(document).ready(function () {
                         var estado = String(response).trim();
                         if (estado === "0") {
                             // Close modal on button click
-                            $("#modalArea").modal('hide');
+                            $("#modalArea .btn-close").trigger("click");
                             Swal.fire({
                                 title: "Mensaje del Sistema",
                                 text: "Registro realizado con exito.."

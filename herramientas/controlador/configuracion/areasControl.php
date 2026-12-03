@@ -69,7 +69,7 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         break;
                     }
                     $estado = '0';
-                    $codCentro = $_SESSION['cod_centroSesion'];
+                    /*$codCentro = $_SESSION['cod_centroSesion'];*/
                     $query = "SELECT nombreArea 
                                 FROM areas
                                 WHERE nombreArea = ?";

@@ -71,7 +71,7 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         break;
                     }
                     $estado = '0';
-                    $estadoMaquina = $_SESSION['id_estado_maquina_fk'];
+                    $estadoMaquina = '1';
                     $query = "SELECT nombre_maquina
                                 FROM maquinas
                                 WHERE nombre_maquina = ?";

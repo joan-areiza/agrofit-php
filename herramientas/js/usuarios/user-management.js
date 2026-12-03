@@ -1,5 +1,5 @@
 $(document).ready(function () {
-    /*https://www.tutorialrepublic.com/faq/how-to-close-a-bootstrap-modal-window-using-jquery.php*/
+
     $("#btnGuardarUsuario").click(function () {
         if ($("#id_rol_usuario_fk").val() == "") {
             Swal.fire({
@@ -44,12 +44,12 @@ $(document).ready(function () {
                                 });
                                 $("#apellidos_usuario").focus();
                             } else {
-                                if ($("#cod_sexo_usuario_fk").val() == "") {
+                                if (!$('input[name="cod_sexo_usuario_fk"]:checked').val()) {
                                     Swal.fire({
                                         title: "Mensaje del sistema",
                                         text: "Debe ingresar el sexo"
                                     });
-                                    $("#cod_sexo_usuario_fk").focus();
+                                    $("#cod_sexo_usuario_fk_m").focus();
                                 } else {
                                     if ($("#id_estado_civil_usuario_fk").val() == "") {
                                         Swal.fire({
@@ -65,12 +65,12 @@ $(document).ready(function () {
                                             });
                                             $("#cod_tipo_sangre_usuario_fk").focus();
                                         } else {
-                                            if ($("#antecedente_usuario").val() == "") {
+                                            if ($("#id_antecedente_medico_fk").val() == "") {
                                                 Swal.fire({
                                                     title: "Mensaje del sistema",
                                                     text: "Debe ingresar el antecedente médico"
                                                 });
-                                                $("#antecedente_usuario").focus();
+                                                $("#id_antecedente_medico_fk").focus();
                                             } else {
                                                 if ($("#correo_usuario").val() == "") {
                                                     Swal.fire({
@@ -168,10 +168,10 @@ $(document).ready(function () {
                                                                                                         fecha_nacimiento_usuario: $("#fecha_nacimiento_usuario").val(),
                                                                                                         nombres_usuario: $("#nombres_usuario").val(),
                                                                                                         apellidos_usuario: $("#apellidos_usuario").val(),
-                                                                                                        cod_sexo_usuario_fk: $("#cod_sexo_usuario_fk").val(),
+                                                                                                        cod_sexo_usuario_fk: $('input[name="cod_sexo_usuario_fk"]:checked').val(),
                                                                                                         id_estado_civil_usuario_fk: $("#id_estado_civil_usuario_fk").val(),
                                                                                                         cod_tipo_sangre_usuario_fk: $("#cod_tipo_sangre_usuario_fk").val(),
-                                                                                                        antecedente_usuario: $("#antecedente_usuario").val(),
+                                                                                                        id_antecedente_medico_fk: $("#id_antecedente_medico_fk").val(),
                                                                                                         correo_usuario: $("#correo_usuario").val(),
                                                                                                         clave_usuario: $("#clave_usuario").val(),
                                                                                                         confirmar_clave_usuario: $("#confirmar_clave_usuario").val(),
@@ -189,7 +189,7 @@ $(document).ready(function () {
                                                                                                         var estado = String(response).trim();
                                                                                                         if (estado === "0") {
                                                                                                             // Close modal on button click
-                                                                                                            $("#modalUsuarios").modal('hide');
+                                                                                                            $("#modalUsuarios .btn-close").trigger("click");
                                                                                                             Swal.fire({
                                                                                                                 title: "Mensaje del Sistema",
                                                                                                                 text: "Registro realizado con exito.."

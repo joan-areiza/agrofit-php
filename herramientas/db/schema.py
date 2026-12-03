@@ -1,6 +1,7 @@
 import sqlite3
 from mysql_to_sqlite import mysql_to_sqlite
 
+
 def init_db():
     # Conexión directa a la BD SQLite
     conn = sqlite3.connect("herramientas/db/agrofit.db")
@@ -184,7 +185,7 @@ CREATE TABLE IF NOT EXISTS `centros_formacion` (
 CREATE TABLE IF NOT EXISTS `areas` (
 	`idArea` int(11) NOT NULL AUTO_INCREMENT,
 	`nombreArea` varchar(150) NOT NULL,
-	`codCentro_FK` char(6) DEFAULT NULL,
+	`codCentro_FK` char(6) NOT NULL,
 	PRIMARY KEY (`idArea`),
 	UNIQUE KEY `uk_nombre_area` (`nombreArea`),
 	KEY `codCentro_FK` (`codCentro_FK`),
@@ -224,47 +225,46 @@ CREATE TABLE IF NOT EXISTS `centro_cargos` (
 	CONSTRAINT `fk_centro_cargos_cargo` FOREIGN KEY (`id_cargo_fk`) REFERENCES `cargos` (`idCargo`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 CREATE TABLE IF NOT EXISTS `usuarios` (
-	`id_usuario_pk` int(11) NOT NULL AUTO_INCREMENT,
-	`numero_documento_usuario` varchar(11) NOT NULL,
-	`cod_tipo_documento_usuario_fk` char(6) NOT NULL,
-	`correo_usuario` varchar(120) NOT NULL,
-	`telefono_usuario` varchar(11) DEFAULT NULL,
-	`telefono_emergencia_usuario` varchar(11) DEFAULT NULL,
-	`clave_usuario` varchar(64) NOT NULL,
-	`nombres_usuario` varchar(100) NOT NULL,
-	`apellidos_usuario` varchar(100) NOT NULL,
-	`cod_sexo_usuario_fk` char(6) NOT NULL,
-	`cod_tipo_sangre_usuario_fk` char(6) NOT NULL,
-	`fecha_nacimiento_usuario` date NOT NULL,
-	`id_estado_civil_usuario_fk` int(11) NOT NULL,
-	`cod_departamento_usuario_fk` char(6) NOT NULL,
-	`cod_municipio_usuario_fk` char(6) NOT NULL,
-	`direccion_usuario` varchar(150) NOT NULL,
-	`foto_usuario` blob DEFAULT NULL,
-	`fecha_registro_usuario` datetime NOT NULL,
-	`estado_usuario` tinyint(1) NOT NULL,
-	`id_antedecente_medico_fk` int(11) DEFAULT NULL,
-	`id_rol_usuario_fk` int(11) NOT NULL,
-	`id_cargo_usuario_fk` int(11) NOT NULL,
-	`id_area_usuario_fk` int(11) NOT NULL,
-	`cod_hospital_usuario_fk` char(6) NOT NULL,
-	`cod_eps_usuario_fk` char(6) NOT NULL,
-	PRIMARY KEY (`id_usuario_pk`, `numero_documento_usuario`),
-	UNIQUE KEY `correo_usuario` (`correo_usuario`),
-	KEY `cod_tipo_documento_usuario_fk` (`cod_tipo_documento_usuario_fk`),
-	KEY `cod_sexo_usuario_fk` (`cod_sexo_usuario_fk`),
-	KEY `cod_tipo_sangre_usuario_fk` (`cod_tipo_sangre_usuario_fk`),
-	KEY `id_estado_civil_usuario_fk` (`id_estado_civil_usuario_fk`),
-	KEY `cod_departamento_usuario_fk` (`cod_departamento_usuario_fk`),
-	KEY `cod_municipio_usuario_fk` (`cod_municipio_usuario_fk`),
-	KEY `id_antedecente_medico_fk` (`id_antedecente_medico_fk`),
-	KEY `id_rol_usuario_fk` (`id_rol_usuario_fk`),
-	KEY `id_cargo_usuario_fk` (`id_cargo_usuario_fk`),
-	KEY `id_area_usuario_fk` (`id_area_usuario_fk`),
-	KEY `cod_hospital_usuario_fk` (`cod_hospital_usuario_fk`),
-	KEY `cod_eps_usuario_fk` (`cod_eps_usuario_fk`),
-	CONSTRAINT `fk_usuario_antecedente_medico` FOREIGN KEY (`id_antedecente_medico_fk`) REFERENCES `antecedentes_medicos` (`id_antecedente_medico_pk`) ON DELETE
-	SET NULL ON UPDATE CASCADE,
+		`id_usuario_pk` int(11) NOT NULL AUTO_INCREMENT,
+		`numero_documento_usuario` varchar(11) NOT NULL,
+		`cod_tipo_documento_usuario_fk` char(6) NOT NULL,
+		`correo_usuario` varchar(120) NOT NULL,
+		`telefono_usuario` varchar(11) DEFAULT NULL,
+		`telefono_emergencia_usuario` varchar(11) DEFAULT NULL,
+		`clave_usuario` varchar(64) NOT NULL,
+		`nombres_usuario` varchar(100) NOT NULL,
+		`apellidos_usuario` varchar(100) NOT NULL,
+		`cod_sexo_usuario_fk` char(6) NOT NULL,
+		`cod_tipo_sangre_usuario_fk` char(6) NOT NULL,
+		`fecha_nacimiento_usuario` date NOT NULL,
+		`id_estado_civil_usuario_fk` int(11) NOT NULL,
+		`cod_departamento_usuario_fk` char(6) NOT NULL,
+		`cod_municipio_usuario_fk` char(6) NOT NULL,
+		`direccion_usuario` varchar(150) NOT NULL,
+		`foto_usuario` blob DEFAULT NULL,
+		`fecha_registro_usuario` datetime NOT NULL,
+		`estado_usuario` tinyint(1) NOT NULL,
+		`id_antecedente_medico_fk` int(11) DEFAULT NULL,
+		`id_rol_usuario_fk` int(11) NOT NULL,
+		`id_cargo_usuario_fk` int(11) NOT NULL,
+		`id_area_usuario_fk` int(11) NOT NULL,
+		`cod_hospital_usuario_fk` char(6) NOT NULL,
+		`cod_eps_usuario_fk` char(6) NOT NULL,
+		PRIMARY KEY (`id_usuario_pk`, `numero_documento_usuario`),
+		UNIQUE KEY `correo_usuario` (`correo_usuario`),
+		KEY `cod_tipo_documento_usuario_fk` (`cod_tipo_documento_usuario_fk`),
+		KEY `cod_sexo_usuario_fk` (`cod_sexo_usuario_fk`),
+		KEY `cod_tipo_sangre_usuario_fk` (`cod_tipo_sangre_usuario_fk`),
+		KEY `id_estado_civil_usuario_fk` (`id_estado_civil_usuario_fk`),
+		KEY `cod_departamento_usuario_fk` (`cod_departamento_usuario_fk`),
+		KEY `cod_municipio_usuario_fk` (`cod_municipio_usuario_fk`),
+		KEY `id_antecedente_medico_fk` (`id_antecedente_medico_fk`),
+		KEY `id_rol_usuario_fk` (`id_rol_usuario_fk`),
+		KEY `id_cargo_usuario_fk` (`id_cargo_usuario_fk`),
+		KEY `id_area_usuario_fk` (`id_area_usuario_fk`),
+		KEY `cod_hospital_usuario_fk` (`cod_hospital_usuario_fk`),
+		KEY `cod_eps_usuario_fk` (`cod_eps_usuario_fk`),
+		CONSTRAINT `fk_usuario_antecedente_medico` FOREIGN KEY (`id_antecedente_medico_fk`) REFERENCES `antecedentes_medicos` (`id_antecedente_medico_pk`) ON DELETE SET NULL ON UPDATE CASCADE,
 		CONSTRAINT `cod_departamento_usuario_fk` FOREIGN KEY (`cod_departamento_usuario_fk`) REFERENCES `departamentos` (`cod_departamento_pk`) ON UPDATE CASCADE,
 		CONSTRAINT `cod_municipio_usuario_fk` FOREIGN KEY (`cod_municipio_usuario_fk`) REFERENCES `municipios` (`cod_municipio_pk`) ON UPDATE CASCADE,
 		CONSTRAINT `cod_sexo_usuario_fk` FOREIGN KEY (`cod_sexo_usuario_fk`) REFERENCES `sexos` (`cod_sexo_pk`) ON UPDATE CASCADE,
@@ -276,7 +276,7 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
 		CONSTRAINT `id_cargo_usuario_fk` FOREIGN KEY (`id_cargo_usuario_fk`) REFERENCES `cargos` (`idCargo`) ON DELETE NO ACTION ON UPDATE CASCADE,
 		CONSTRAINT `id_area_usuario_fk` FOREIGN KEY (`id_area_usuario_fk`) REFERENCES `areas` (`idArea`) ON DELETE NO ACTION ON UPDATE CASCADE,
 		CONSTRAINT `cod_hospital_usuario_fk` FOREIGN KEY (`cod_hospital_usuario_fk`) REFERENCES `hospitales` (`cod_hospital_pk`) ON DELETE NO ACTION ON UPDATE CASCADE
-) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
+	) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 CREATE TABLE IF NOT EXISTS `mensajes` (
 	`id_mensaje_pk` int(11) NOT NULL AUTO_INCREMENT,
 	`id_remitente_fk` int(11) NOT NULL,
@@ -582,7 +582,7 @@ CREATE TABLE IF NOT EXISTS `evaluaciones_fisicas` (
 	`id_evaluacion_fisica_pk` int(11) NOT NULL AUTO_INCREMENT,
 	`peso_evaluacion` decimal(5, 2) NOT NULL,
 	`id_nivel_actividad_fisica_evaluacion_fk` int(11) NOT NULL,
-	`antecedente_medico_evaluacion_fk` int(11) DEFAULT NULL,
+	`id_antecedente_medico_evaluacion_fk` int(11) DEFAULT NULL,
 	`fecha_evaluacion` datetime NOT NULL,
 	`grasa_corporal_evaluacion` decimal(4, 2) NOT NULL,
 	`grasa_muscular_evaluacion` decimal(5, 2) NOT NULL,
@@ -600,14 +600,13 @@ CREATE TABLE IF NOT EXISTS `evaluaciones_fisicas` (
 	KEY `id_nivel_actividad_fisica_evaluacion_fk` (`id_nivel_actividad_fisica_evaluacion_fk`),
 	KEY `id_usuario_evaluacion_fk` (`id_usuario_evaluacion_fk`),
 	KEY `id_entrenador_encargado_evaluacion_fk` (`id_entrenador_encargado_evaluacion_fk`),
-	KEY `antecedente_medico_evaluacion_fk` (`antecedente_medico_evaluacion_fk`),
+	KEY `id_antecedente_medico_evaluacion_fk` (`id_antecedente_medico_evaluacion_fk`),
 	KEY `id_complexion_fisica_evaluacion_fk` (`id_complexion_fisica_evaluacion_fk`),
-	CONSTRAINT `fk_eval_antedecente_medico` FOREIGN KEY (`antecedente_medico_evaluacion_fk`) REFERENCES `usuarios` (`id_antedecente_medico_fk`) ON DELETE
-	SET NULL ON UPDATE CASCADE,
-		CONSTRAINT `id_complexion_fisica_evaluacion_fk` FOREIGN KEY (`id_complexion_fisica_evaluacion_fk`) REFERENCES `complexiones_fisicas` (`id_complexion_fisica_pk`) ON DELETE NO ACTION ON UPDATE CASCADE,
-		CONSTRAINT `id_usuario_evaluacion_fk` FOREIGN KEY (`id_usuario_evaluacion_fk`) REFERENCES `usuarios` (`id_usuario_pk`) ON DELETE NO ACTION ON UPDATE CASCADE,
-		CONSTRAINT `id_entrenador_encargado_evaluacion_fk` FOREIGN KEY (`id_entrenador_encargado_evaluacion_fk`) REFERENCES `entrenadores` (`id_entrenador_pk`) ON DELETE NO ACTION ON UPDATE CASCADE,
-		CONSTRAINT `id_nivel_actividad_fisica_evaluacion_fk` FOREIGN KEY (`id_nivel_actividad_fisica_evaluacion_fk`) REFERENCES `niveles_actividad_fisica` (`id_nivel_actividad_fisica_pk`) ON DELETE NO ACTION ON UPDATE CASCADE
+	CONSTRAINT `fk_eval_antecedente_medico` FOREIGN KEY (`id_antecedente_medico_evaluacion_fk`) REFERENCES `usuarios` (`id_antecedente_medico_fk`) ON DELETE SET NULL ON UPDATE CASCADE,
+	CONSTRAINT `id_complexion_fisica_evaluacion_fk` FOREIGN KEY (`id_complexion_fisica_evaluacion_fk`) REFERENCES `complexiones_fisicas` (`id_complexion_fisica_pk`) ON DELETE NO ACTION ON UPDATE CASCADE,
+	CONSTRAINT `id_usuario_evaluacion_fk` FOREIGN KEY (`id_usuario_evaluacion_fk`) REFERENCES `usuarios` (`id_usuario_pk`) ON DELETE NO ACTION ON UPDATE CASCADE,
+	CONSTRAINT `id_entrenador_encargado_evaluacion_fk` FOREIGN KEY (`id_entrenador_encargado_evaluacion_fk`) REFERENCES `entrenadores` (`id_entrenador_pk`) ON DELETE NO ACTION ON UPDATE CASCADE,
+	CONSTRAINT `id_nivel_actividad_fisica_evaluacion_fk` FOREIGN KEY (`id_nivel_actividad_fisica_evaluacion_fk`) REFERENCES `niveles_actividad_fisica` (`id_nivel_actividad_fisica_pk`) ON DELETE NO ACTION ON UPDATE CASCADE
 ) ENGINE = InnoDB CHARSET = utf8mb4 COLLATE = utf8mb4_spanish2_ci;
 CREATE TABLE IF NOT EXISTS `estados_seguimiento` (
 	`id_estado_seguimiento_pk` int(11) NOT NULL AUTO_INCREMENT,
@@ -3090,13 +3089,14 @@ INSERT IGNORE INTO `usuarios` (
 		`foto_usuario`,
 		`fecha_registro_usuario`,
 		`estado_usuario`,
+		`id_antecedente_medico_fk`,
 		`id_rol_usuario_fk`,
 		`id_cargo_usuario_fk`,
 		`id_area_usuario_fk`,
 		`cod_hospital_usuario_fk`,
 		`cod_eps_usuario_fk`
 	)
-VALUES (
+	VALUES (
 		1,
 		'1061987654',
 		'TI',
@@ -3116,6 +3116,7 @@ VALUES (
 		NULL,
 		'2026-02-10',
 		1,
+		4,
 		1,
 		51,
 		8,
@@ -3142,6 +3143,7 @@ VALUES (
 		NULL,
 		'2026-01-15',
 		1,
+		NULL,
 		2,
 		31,
 		8,
@@ -3168,6 +3170,7 @@ VALUES (
 		NULL,
 		'2026-01-10',
 		1,
+		4,
 		3,
 		28,
 		5,
@@ -3194,6 +3197,7 @@ VALUES (
 		NULL,
 		'2026-01-05',
 		1,
+		NULL,
 		4,
 		15,
 		8,
@@ -3211,6 +3215,23 @@ VALUES (1, 'Pendiente'),
 	(3, 'Respondido'),
 	(4, 'Archivado'),
 	(5, 'Spam');
+INSERT IGNORE INTO `mensajes_contacto` (
+    `id_mensaje_pk`,
+    `nombres_remitente`,
+    `correo_remitente`,
+    `titulo_mensaje`,
+    `contenido_mensaje`,
+    `fecha_envio`,
+    `id_estado_contacto_fk`
+) VALUES (
+    2,
+    'Laura Valentina Ríos',
+    'laura.rios.externa@gmail.com',
+    'Información de inscripción externa',
+    'Buenas tardes, quisiera saber qué requisitos piden para solicitar acceso al gimnasio.',
+    '2026-12-02 19:24:00',
+    1
+);
 INSERT IGNORE INTO `entrenadores` (
 		`id_entrenador_pk`,
 		`id_usuario_entrenador_fk`,
@@ -4227,18 +4248,6 @@ INSERT IGNORE INTO `ejercicios_musculo` (
 		`id_musculo_fk`,
 		`id_tipo_participacion_musculo_fk`
 	)
-
-INSERT IGNORE INTO `rutinas` (
-    `id_rutina_pk`,
-    `nombre_rutina`,
-    `id_objetivo_rutina_fk`,
-    `id_nivel_rutina_fk`,
-    `id_estado_rutina_fk`
-) VALUES
-    (1, 'Full Body Adaptación', 3, 1, 1),
-    (2, 'Hipertrofia Tren Superior', 1, 2, 1),
-    (3, 'Fuerza Tren Inferior', 2, 3, 1);
-    
 VALUES (1, 1, 1, 1),
 	(2, 1, 5, 2),
 	(3, 1, 3, 2),
@@ -4273,6 +4282,28 @@ VALUES (1, 1, 1, 1),
 	(32, 19, 7, 1),
 	(33, 19, 9, 2),
 	(34, 20, 2, 1);
+INSERT IGNORE INTO `rutinas` (
+    `id_rutina_pk`,
+    `nombre_rutina`,
+    `id_objetivo_rutina_fk`,
+    `id_nivel_rutina_fk`,
+    `id_estado_rutina_fk`
+) VALUES
+    (1, 'Full Body Adaptación', 3, 1, 1),
+    (2, 'Hipertrofia Tren Superior', 1, 2, 1),
+    (3, 'Fuerza Tren Inferior', 2, 3, 1);
+INSERT IGNORE INTO `horarios` (
+    `id_horario_pk`,
+    `id_jornada_horario_fk`,
+    `hora_inicio_horario`,
+    `hora_fin_horario`,
+    `cupo_maximo_horario`,
+    `id_entrenador_horario_fk`,
+    `estado_horario`
+) VALUES
+    (1, 1, '07:00:00', '08:30:00', 20, 1, 1),
+    (2, 2, '14:00:00', '15:30:00', 20, 1, 1),
+    (3, 3, '18:00:00', '19:30:00', 15, 1, 1);
 INSERT IGNORE INTO `estados_asignacion` (
 		`id_estado_asignacion_pk`,
 		`nombre_estado_asignacion`
@@ -4288,16 +4319,17 @@ INSERT IGNORE INTO `estados_seguimiento` (
 VALUES (1, 'Activo'),
 	(2, 'En Pausa'),
 	(3, 'Finalizado'),
-	(4, 'Cancelado');    
-	"""
+	(4, 'Cancelado');
+    """
 
     # Convertir y ejecutar
     sqlite_script = mysql_to_sqlite(mysql_script)
     cursor.executescript(sqlite_script)
-    
+
     conn.commit()
     conn.close()
     # print("Base de datos creada con éxito.")
+
 
 if __name__ == "__main__":
     init_db()

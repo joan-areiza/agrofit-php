@@ -56,12 +56,11 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
     if ($opcion === '') {
         $opcion = entrada($_GET, 'opcion');
     }
-    $txtArea = trim(entrada($_POST, 'txtArea'));
-    $codCentro = trim(entrada($_POST, 'codCentro_FK'));
-    if (isset($opcion) && isset($txtArea) && isset($codCentro)) {
+    $nombreRol = trim(entrada($_POST, 'nombre_rol'));
+    if (isset($opcion) && isset($nombreRol)) {
         try {
             switch ($opcion) {
-                case 'cargarAreas':
+                case 'cargarRoles':
                     // Las credenciales solo se aceptan por POST (nunca en la URL)
                     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                         http_response_code(405);
@@ -69,19 +68,18 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         break;
                     }
                     $estado = '0';
-                    /*$codCentro = $_SESSION['cod_centroSesion'];*/
-                    $query = "SELECT nombreArea 
-                                FROM areas
-                                WHERE nombreArea = ?";
+                    $query = "SELECT nombre_rol 
+                                FROM roles
+                                WHERE nombre_rol = ?";
                     $resultQuery = $conexion->prepare($query);
-                    $resultQuery->bind_param("s", $txtArea);
+                    $resultQuery->bind_param("s", $nombreRol);
                     $resultQuery->execute();
                     $vector = $resultQuery->get_result();
                     while ($datos_fila = $vector->fetch_assoc()) {    $estado = '1';     }
                     if ($estado == '0') {
-                        $query = "INSERT INTO areas (nombreArea, codCentro_FK) VALUES (?, ?)";
+                        $query = "INSERT INTO roles (nombre_rol) VALUES ( ?)";
                         $resultQuery = $conexion->prepare($query);
-                        $resultQuery->bind_param("ss", $txtArea, $codCentro);
+                        $resultQuery->bind_param("s", $nombreRol);
                         $resultQuery->execute();
                         $vector = $resultQuery->get_result();
                     }

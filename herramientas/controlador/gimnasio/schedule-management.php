@@ -72,7 +72,7 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         break;
                     }
                     $estado = '0';
-                    $estadoHorario = $_SESSION['estado_horario'];
+                    $estadoHorario = '1';
                     $query = "SELECT id_horario_pk
                                 FROM horarios
                                 WHERE id_entrenador_horario_fk = ?

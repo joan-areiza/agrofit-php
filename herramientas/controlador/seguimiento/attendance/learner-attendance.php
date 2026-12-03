@@ -56,12 +56,12 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
     if ($opcion === '') {
         $opcion = entrada($_GET, 'opcion');
     }
-    $txtArea = trim(entrada($_POST, 'txtArea'));
-    $codCentro = trim(entrada($_POST, 'codCentro_FK'));
-    if (isset($opcion) && isset($txtArea) && isset($codCentro)) {
+    $rutina = trim(entrada($_POST, 'id_rutina_asistencia_fk'));
+    $horario = trim(entrada($_POST, 'id_horario_asistencia_fk'));
+    if (isset($opcion) && isset($rutina) && isset($horario)) {
         try {
             switch ($opcion) {
-                case 'cargarAreas':
+                case 'cargarAsistencia':
                     // Las credenciales solo se aceptan por POST (nunca en la URL)
                     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                         http_response_code(405);
@@ -69,19 +69,28 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         break;
                     }
                     $estado = '0';
-                    /*$codCentro = $_SESSION['cod_centroSesion'];*/
-                    $query = "SELECT nombreArea 
-                                FROM areas
-                                WHERE nombreArea = ?";
+                    /*$usuarioAsistencia = $_SESSION['usuarioSesion'];*/
+                    $estadoAsistencia = '1';
+                    $query = "SELECT id_asistencia_pk
+                                FROM asistencias
+                                WHERE id_usuario_asistencia_fk = ?
+                                    AND id_rutina_asistencia_fk = ?
+                                    AND id_horario_asistencia_fk = ?";
                     $resultQuery = $conexion->prepare($query);
-                    $resultQuery->bind_param("s", $txtArea);
+                    $resultQuery->bind_param("sss", $usuarioAsistencia, $rutina, $horario);
                     $resultQuery->execute();
                     $vector = $resultQuery->get_result();
                     while ($datos_fila = $vector->fetch_assoc()) {    $estado = '1';     }
                     if ($estado == '0') {
-                        $query = "INSERT INTO areas (nombreArea, codCentro_FK) VALUES (?, ?)";
+                        $query = "INSERT INTO asistencias (
+                                        id_usuario_asistencia_fk,
+                                        id_rutina_asistencia_fk,
+                                        id_horario_asistencia_fk,
+                                        fecha_asistencia,
+                                        estado_asistencia
+                                    ) VALUES (?, ?, ?, NOW(), ?)";
                         $resultQuery = $conexion->prepare($query);
-                        $resultQuery->bind_param("ss", $txtArea, $codCentro);
+                        $resultQuery->bind_param("ssss", $usuarioAsistencia, $rutina, $horario, $estadoAsistencia);
                         $resultQuery->execute();
                         $vector = $resultQuery->get_result();
                     }

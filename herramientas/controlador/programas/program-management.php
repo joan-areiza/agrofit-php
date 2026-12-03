@@ -73,7 +73,7 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         break;
                     }
                     $estado = '0';
-                    $estadoPrograma = $_SESSION['estado_programa'];
+                    $estadoPrograma = '1';
                     $query = "SELECT nombre_programa
                                 FROM programas_formacion
                                 WHERE nombre_programa = ?";

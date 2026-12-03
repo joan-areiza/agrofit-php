@@ -56,28 +56,28 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
     if ($opcion === '') {
         $opcion = entrada($_GET, 'opcion');
     }
-    $id_rol_usuario_fk             = trim(entrada($_POST, 'id_rol_usuario_fk'));
+    $id_rol_usuario_fk = trim(entrada($_POST, 'id_rol_usuario_fk'));
     $cod_tipo_documento_usuario_fk = trim(entrada($_POST, 'cod_tipo_documento_usuario_fk'));
-    $numero_documento_usuario      = trim(entrada($_POST, 'numero_documento_usuario'));
-    $fecha_nacimiento_usuario      = trim(entrada($_POST, 'fecha_nacimiento_usuario'));
-    $nombres_usuario               = trim(entrada($_POST, 'nombres_usuario'));
-    $apellidos_usuario             = trim(entrada($_POST, 'apellidos_usuario'));
-    $cod_sexo_usuario_fk           = trim(entrada($_POST, 'cod_sexo_usuario_fk'));
-    $id_estado_civil_usuario_fk    = trim(entrada($_POST, 'id_estado_civil_usuario_fk'));
-    $cod_tipo_sangre_usuario_fk    = trim(entrada($_POST, 'cod_tipo_sangre_usuario_fk'));
-    $id_antedecente_medico_fk      = trim(entrada($_POST, 'id_antedecente_medico_fk'));
-    $correo_usuario                = trim(entrada($_POST, 'correo_usuario'));
-    $clave_usuario                 = trim(entrada($_POST, 'clave_usuario'));
-    $confirmar_clave_usuario       = trim(entrada($_POST, 'confirmar_clave_usuario'));
-    $telefono_usuario              = trim(entrada($_POST, 'telefono_usuario'));
-    $telefono_emergencia_usuario   = trim(entrada($_POST, 'telefono_emergencia_usuario'));
-    $cod_departamento_usuario_fk   = trim(entrada($_POST, 'cod_departamento_usuario_fk'));
-    $cod_municipio_usuario_fk      = trim(entrada($_POST, 'cod_municipio_usuario_fk'));
-    $direccion_usuario             = trim(entrada($_POST, 'direccion_usuario'));
-    $id_cargo_usuario_fk           = trim(entrada($_POST, 'id_cargo_usuario_fk'));
-    $id_area_usuario_fk            = trim(entrada($_POST, 'id_area_usuario_fk'));
-    $cod_hospital_usuario_fk       = trim(entrada($_POST, 'cod_hospital_usuario_fk'));
-    $cod_eps_usuario_fk            = trim(entrada($_POST, 'cod_eps_usuario_fk'));
+    $numero_documento_usuario = trim(entrada($_POST, 'numero_documento_usuario'));
+    $fecha_nacimiento_usuario = trim(entrada($_POST, 'fecha_nacimiento_usuario'));
+    $nombres_usuario = trim(entrada($_POST, 'nombres_usuario'));
+    $apellidos_usuario = trim(entrada($_POST, 'apellidos_usuario'));
+    $cod_sexo_usuario_fk = trim(entrada($_POST, 'cod_sexo_usuario_fk'));
+    $id_estado_civil_usuario_fk = trim(entrada($_POST, 'id_estado_civil_usuario_fk'));
+    $cod_tipo_sangre_usuario_fk = trim(entrada($_POST, 'cod_tipo_sangre_usuario_fk'));
+    $id_antecedente_medico_fk = trim(entrada($_POST, 'id_antecedente_medico_fk'));
+    $correo_usuario = trim(entrada($_POST, 'correo_usuario'));
+    $clave_usuario = trim(entrada($_POST, 'clave_usuario'));
+    $confirmar_clave_usuario = trim(entrada($_POST, 'confirmar_clave_usuario'));
+    $telefono_usuario = trim(entrada($_POST, 'telefono_usuario'));
+    $telefono_emergencia_usuario = trim(entrada($_POST, 'telefono_emergencia_usuario'));
+    $cod_departamento_usuario_fk = trim(entrada($_POST, 'cod_departamento_usuario_fk'));
+    $cod_municipio_usuario_fk = trim(entrada($_POST, 'cod_municipio_usuario_fk'));
+    $direccion_usuario = trim(entrada($_POST, 'direccion_usuario'));
+    $id_cargo_usuario_fk = trim(entrada($_POST, 'id_cargo_usuario_fk'));
+    $id_area_usuario_fk = trim(entrada($_POST, 'id_area_usuario_fk'));
+    $cod_hospital_usuario_fk = trim(entrada($_POST, 'cod_hospital_usuario_fk'));
+    $cod_eps_usuario_fk = trim(entrada($_POST, 'cod_eps_usuario_fk'));
     if (
         isset($opcion) &&
         isset($id_rol_usuario_fk) &&
@@ -89,7 +89,7 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
         isset($cod_sexo_usuario_fk) &&
         isset($id_estado_civil_usuario_fk) &&
         isset($cod_tipo_sangre_usuario_fk) &&
-        isset($id_antedecente_medico_fk) &&
+        isset($id_antecedente_medico_fk) &&
         isset($correo_usuario) &&
         isset($clave_usuario) &&
         isset($confirmar_clave_usuario) &&
@@ -113,8 +113,9 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         break;
                     }
                     $estado = '0';
-                    $fotoUsuario = $_SESSION['foto_usuario'];
-                    $estadoUsuario = $_SESSION['estado_usuario'];
+                    /*$fotoUsuario = $_SESSION['foto_usuario'];*/
+                    $estado_usuario = '1'; // Activo
+                    $clave_hash = hash('sha256', $clave_usuario);
                     $query = "SELECT correo_usuario, numero_documento_usuario
                                 FROM usuarios
                                 WHERE correo_usuario = ? OR numero_documento_usuario = ?";
@@ -126,7 +127,7 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                         $estado = '1';
                     }
                     if ($estado == '0') {
-                            $query = "INSERT INTO usuarios (
+                        $query = "INSERT INTO usuarios (
                             numero_documento_usuario,
                             cod_tipo_documento_usuario_fk,
                             correo_usuario,
@@ -145,7 +146,7 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                             foto_usuario,
                             fecha_registro_usuario,
                             estado_usuario,
-                            id_antedecente_medico_fk,
+                            id_antecedente_medico_fk,
                             id_rol_usuario_fk,
                             id_cargo_usuario_fk,
                             id_area_usuario_fk,
@@ -176,7 +177,7 @@ if (realpath(__FILE__) === realpath($_SERVER["SCRIPT_FILENAME"])) {
                             $direccion_usuario,
                             $foto_usuario,
                             $estado_usuario,
-                            $id_antedecente_medico_fk,
+                            $id_antecedente_medico_fk,
                             $id_rol_usuario_fk,
                             $id_cargo_usuario_fk,
                             $id_area_usuario_fk,

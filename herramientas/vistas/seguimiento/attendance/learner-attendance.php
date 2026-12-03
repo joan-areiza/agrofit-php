@@ -199,6 +199,9 @@ session_start();
                                 <select id="id_rutina_asistencia_fk" name="id_rutina_asistencia_fk"
                                     class="form-select bg-white text-success border-success" style="cursor: pointer;">
                                     <option value="">Seleccione...</option>
+                                    <option value="1">Full Body Adaptación</option>
+                                    <option value="2">Hipertrofia Tren Superior</option>
+                                    <option value="3">Fuerza Tren Inferior</option>
                                 </select>
                             </div>
 
@@ -208,6 +211,9 @@ session_start();
                                 <select id="id_horario_asistencia_fk" name="id_horario_asistencia_fk"
                                     class="form-select bg-white text-success border-success" style="cursor: pointer;">
                                     <option value="">Seleccione...</option>
+                                    <option value="1">Diurna</option>
+                                    <option value="2">Tarde</option>
+                                    <option value="3">Nocturna</option>
                                 </select>
                             </div>
                         </div>

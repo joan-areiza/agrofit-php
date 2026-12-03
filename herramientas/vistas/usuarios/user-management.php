@@ -343,10 +343,10 @@ session_start();
                                 </div>
 
                                 <div class="col-md-6 mb-3">
-                                    <label for="id_antedecente_medico_fk"
+                                    <label for="id_antecedente_medico_fk"
                                         class="form-label fw-semibold text-success">¿Presenta algún antecedente
                                         médico?</label>
-                                    <select id="id_antedecente_medico_fk" name="id_antedecente_medico_fk"
+                                    <select id="id_antecedente_medico_fk" name="id_antecedente_medico_fk"
                                         class="form-select bg-white text-success border-success"
                                         style="cursor: pointer;">
                                         <option value="" selected>Seleccione su antecedente médico</option>

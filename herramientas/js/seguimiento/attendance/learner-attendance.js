@@ -1,35 +1,35 @@
 $(document).ready(function () {
-/*https://www.tutorialrepublic.com/faq/how-to-close-a-bootstrap-modal-window-using-jquery.php*/ 
-    $("#btnGuardarArea").click(function () {
-        if ($("#txtArea").val() == "") {
+
+    $("#btnGuardarAsistencia").click(function () {
+        if ($("#id_rutina_asistencia_fk").val() == "") {
             Swal.fire({
                 title: "Mensaje del sistema",
-                text: "Debe ingresar el nombre del area"
+                text: "Debe ingresar la rutina"
             });
-            $("#txtArea").focus();
+            $("#id_rutina_asistencia_fk").focus();
         } else {
             /*alert("Todo listo para enviar el formulario.")*/
-            if ($("#codCentro_FK").val() == "") {
+            if ($("#id_horario_asistencia_fk").val() == "") {
                 Swal.fire({
                     title: "Mensaje del sistema",
-                    text: "Debe ingresar el código del centro de formación"
+                    text: "Debe ingresar el horario"
                 });
-                $("#codCentro_FK").focus();
+                $("#id_horario_asistencia_fk").focus();
             } else {
                 $.ajax({
                     /* Ajustar la ruta según la organización de carpetas del proyecto*/
                     url: "../../../controlador/seguimiento/attendance/learner-attendance.php",
                     type: "POST",
                     data: {
-                        opcion: "cargarAreas",
-                        txtArea: $("#txtArea").val(),
-                        codCentro_FK: $("#codCentro_FK").val()
+                        opcion: "cargarAsistencia",
+                        id_rutina_asistencia_fk: $("#id_rutina_asistencia_fk").val(),
+                        id_horario_asistencia_fk: $("#id_horario_asistencia_fk").val()
                     },
                     success: function (response) {
                         var estado = String(response).trim();
                         if (estado === "0") {
                             // Close modal on button click
-                            $("#modalAsistencias").modal('hide');
+                            $("#modalAsistencias .btn-close").trigger("click");
                             Swal.fire({
                                 title: "Mensaje del Sistema",
                                 text: "Registro realizado con exito.."
@@ -38,7 +38,7 @@ $(document).ready(function () {
                         if (estado === "1") {
                             Swal.fire({
                                 title: "Mensaje del Sistema",
-                                text: "El area ya existe."
+                                text: "La asistencia ya existe."
                             });
                         }
                     },

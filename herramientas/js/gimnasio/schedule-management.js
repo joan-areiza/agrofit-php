@@ -1,5 +1,5 @@
 $(document).ready(function () {
-    /*https://www.tutorialrepublic.com/faq/how-to-close-a-bootstrap-modal-window-using-jquery.php*/
+
     $("#btnGuardarHorario").click(function () {
         if ($("#id_jornada_horario_fk").val() == "") {
             Swal.fire({
@@ -54,7 +54,7 @@ $(document).ready(function () {
                                     var estado = String(response).trim();
                                     if (estado === "0") {
                                         // Close modal on button click
-                                        $("#modalHorarios").modal('hide');
+                                        $("#modalHorarios .btn-close").trigger("click");
                                         Swal.fire({
                                             title: "Mensaje del Sistema",
                                             text: "Registro realizado con exito.."
